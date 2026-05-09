@@ -1,0 +1,73 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&audioout {
+	status = "okay";
+};
+
+&audioin {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
+
+&dac {
+	status = "okay";
+};
+
+&i2stx0 {
+	status = "okay";
+};
+
+&i2stx1 {
+	status = "okay";
+};
+
+&i2stx2 {
+	status = "okay";
+};
+
+&i2stx3 {
+	status = "okay";
+};
+
+&i2stx4 {
+	status = "okay";
+};
+
+&i2stx5 {
+	status = "okay";
+};
+
+&i2srx0 {
+	status = "okay";
+};
+
+&i2srx1 {
+	status = "okay";
+};
+
+&i2srx2 {
+	status = "okay";
+};
+
+&i2srx3 {
+	status = "okay";
+};
+
+&i2srx4 {
+	status = "okay";
+};
+
+&spdiftx {
+	status = "okay";
+};
+
+&spdifrx {
+	status = "okay";
+};

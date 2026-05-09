@@ -1,0 +1,22 @@
+#ifndef APP_MSG_H
+#define APP_MSG_H
+
+/*main custom msg type*/
+enum {
+	MSG_BT_POWEROFF_RESULT = MSG_APP_MESSAGE_START,
+	MSG_KEY_FUNCTION,
+	MSG_DC5V_IO_CMD,
+	MSG_APP_MESSAGE_MAX_INDEX,
+	MSG_ENTER_OTA,
+	MSG_OTA_START,
+	MSG_OTA_EXIT,
+};
+
+#endif
+
+
+
+
+
+
+

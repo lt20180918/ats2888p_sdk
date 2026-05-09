@@ -1,0 +1,53 @@
+# Kconfig - Actions iterarator
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig FILE_ITERATOR
+	bool
+	prompt "Actions File Iterator Support"
+	default n
+	help
+	This option enables actions file iterator .
+
+config NORMAL_FILE_ITERATOR
+	bool
+	prompt "Normal File Iterator Support"
+        depends on FILE_ITERATOR
+	depends on ITERATOR
+	select FILE_SYSTEM
+	default n
+	help
+	  This option enables actions normal file iterator.
+
+config BKG_SCAN_FILE_ITERATOR
+	bool
+	prompt "Background scan disk File Iterator Support"
+        depends on FILE_ITERATOR
+	depends on ITERATOR
+	select FILE_SYSTEM
+	default n
+	help
+	  This option enables actions background scan disk file iterator.
+
+config PLIST_SUPPORT_FOLDER_CNT
+	int
+	prompt "Play list folder count support"
+        depends on FILE_ITERATOR
+	depends on ITERATOR
+	default 100
+	help
+	  This option set the folder count support by the play list.
+
+config SUPPORT_FILE_FULL_NAME
+	bool
+	prompt "Play list support file full name"
+        depends on FILE_ITERATOR
+	depends on ITERATOR
+	default n
+	help
+	  This option enables the file full name support.
+

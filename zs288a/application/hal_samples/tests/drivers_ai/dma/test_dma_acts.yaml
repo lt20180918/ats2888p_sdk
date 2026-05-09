@@ -1,0 +1,70 @@
+# DMA Acts Driver Test Configuration
+# Test Framework: Ztest
+# Test Priority: P0 (Critical Functions)
+
+tests:
+  # P0: Transfer Type Tests
+  dma_p0_transfer:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Channel Allocation Tests
+  dma_p0_channel:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Burst Mode Tests
+  dma_p0_burst:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Data Width Tests
+  dma_p0_width:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Interrupt Tests
+  dma_p0_interrupt:
+    tags: dma p0 interrupt
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Channel Range Tests
+  dma_p0_channel_range:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Reload Mode Tests
+  dma_p0_reload:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Address Mode Tests
+  dma_p0_addr_mode:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Error Handling Tests
+  dma_p0_error:
+    tags: dma p0 error
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Status Tests
+  dma_p0_status:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim
+
+  # P0: Reload API Tests
+  dma_p0_reload_api:
+    tags: dma p0
+    harness: ztest
+    platform_allow: native_sim

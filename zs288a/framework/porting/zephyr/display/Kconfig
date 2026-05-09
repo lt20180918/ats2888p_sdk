@@ -1,0 +1,44 @@
+# Configuration options for Actions OSAL
+
+# Copyright (c) 2020 Actions Technology Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+if DISPLAY
+
+menuconfig DISPLAY_COMPOSER
+	bool "Display Composer"
+	default y if UI_SERVICE
+	help
+	  Enable Display composer
+
+if DISPLAY_COMPOSER
+
+config DISPLAY_COMPOSER_DEBUG_FPS
+	bool "Debug Post Frame Rate (fps) in Display Composer"
+	default y
+	help
+	  Debug post frame rate (fps) in Display Composer
+
+config DISPLAY_COMPOSER_DEBUG_VSYNC
+	bool "Debug VSYNC/TE Signal Period in Display Composer"
+	default y
+	help
+	  Debug VSYNC/TE signal period in Display Composer
+
+config DISPLAY_COMPOSER_NUM_ROUND_SCREEN_AREAS
+	int "Number of automatically splited screen areas for round screen"
+	default 1
+	help
+	  Set number of automatically splited screen areas for round screen.
+	  Acceptable values are 1, 3 or 7.
+
+endif # DISPLAY_COMPOSER
+
+config GUI_API_BROM
+	bool "GUI ROM API"
+	help
+	  Enable GUI ROM API
+
+rsource "dma2d/Kconfig"
+
+endif # DISPLAY

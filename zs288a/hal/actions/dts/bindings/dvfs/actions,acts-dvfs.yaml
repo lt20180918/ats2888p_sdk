@@ -1,0 +1,25 @@
+description: |
+  Actions Acts family DVFS.
+
+compatible: "actions,acts-dvfs"
+
+properties:
+  dvfs-level-num:
+    type: int
+    description:
+      DVFS level number for application.
+      
+  level-id-array:
+    type: array
+    description:
+      DVFS level ID for application.
+      
+  cpu-freq-array:
+    type: array
+    description:
+      cpu freq MHz for each level.
+      
+  dvfs-fade-step:
+    type: boolean
+    description:
+      Adjust dvfs step by step.      

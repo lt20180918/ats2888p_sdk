@@ -1,0 +1,4 @@
+name: boards_acts
+build:
+  cmake-ext: True
+  kconfig-ext: True

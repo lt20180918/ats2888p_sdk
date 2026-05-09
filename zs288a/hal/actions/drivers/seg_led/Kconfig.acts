@@ -1,0 +1,52 @@
+# SEG_LED configuration options
+
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+config SEGLED_ACTS_EAGLE
+	bool "Actions eagle SEG_LED driver"
+	depends on SOC_SERIES_EAGLE
+	default n
+	help
+	  Support the SEGLED functions for the Actions eagle chipset.	  
+	  
+config SEGLED_DIGIT_TYPE
+	bool "Support digital seg led"
+	depends on SEGLED_ACTS_EAGLE
+	default n
+	help
+	  Support digital seg led.
+
+config SEGLED_MATRIX_TYPE
+	bool "Support matrix seg led"
+	depends on SEGLED_ACTS_EAGLE
+	default n
+	help
+	  Support matrix seg led.	  
+
+config SEGLED_DZ_VAL
+	int "the width of the dead zone"
+	range 0 7
+	default 0
+	help
+	  The width of the dead zone. 0 means no dead zone.	
+
+config SEGLED_BIAS_CURRENT
+	int "led seg bias setting"
+	range 0 7
+	default 1
+	help
+	  LED bias current setting, 0: 1.5mA 1: 3mA, each step 1.5mA.		  
+
+config SEGLED_USE_DEFAULT_MAP
+	bool "Seg LED use default map"
+	default y
+	help
+	  Seg LED use default map.	
+	  
+config SEGLED_USE_1P2INCH_MAP
+	bool "Seg LED use 1p2inch map"
+	default n
+	help
+	  Seg LED use 1p2inch map.
+

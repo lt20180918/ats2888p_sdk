@@ -1,0 +1,35 @@
+include: [base.yaml]
+
+description: |
+  Actions Falcon family DE.
+
+compatible: "actions,acts-de"
+
+properties:
+  label:
+    default: dma2d
+    const: dma2d
+
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    required: true
+    description:
+      clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    required: true
+    description:
+      reset bit in RMU Device module.
+
+  clock-frequency:
+    type: int
+    required: true
+    description:
+      output clock frequency in Hz.

@@ -1,0 +1,29 @@
+# CMU configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+#
+# CMU options
+#
+menuconfig CMU
+	bool "CMU drivers"
+	help
+	  Enable CMU (Clock Manager Unit) driver configuration.
+
+if CMU
+
+config CMU_SHELL
+	bool "Enable CMU Shell"
+	default n
+	depends on SHELL
+	help
+	  Enable CMU Shell for testing.
+
+module = CMU
+module-str = CMU
+source "subsys/logging/Kconfig.template.log_config"
+
+rsource "./Kconfig.acts"
+
+endif # CMU

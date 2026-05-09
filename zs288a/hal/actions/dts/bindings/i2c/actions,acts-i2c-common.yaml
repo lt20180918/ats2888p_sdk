@@ -1,0 +1,32 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      I2c controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      I2c controller reset bit in RMU Device module.  
+
+  use-dma:
+    type: boolean
+    description:
+      I2c  use dma or not.
+  
+  dma-id:
+    type: int
+    description:
+      if use  dma, dma destination select I2c FIFO, refence DMACTL.
+
+  clock-frequency:
+    type: int
+    description: Initial clock frequency in Hz

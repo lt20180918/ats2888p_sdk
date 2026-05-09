@@ -1,0 +1,136 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-lineindet"
+
+properties:    
+  lradc-num:
+    type: int
+    description:
+      NUMBER OF LRADC.
+
+  lradc-chan:
+    type: array
+    description:
+      LRADC channels. 
+
+  lradc-chan-aux:
+    type: int
+    description:
+      LRADC channel used for AUX detection
+      
+  lradc-chan-earphone:
+    type: int
+    description:
+      LRADC channel used for earphone detection
+
+  lradc-chan-mic:
+    type: int
+    description:
+      LRADC channel used for MIC detection
+
+  lradc-chan-guitar:
+    type: int
+    description:
+      LRADC channel used for guitar detection
+
+  aux-ear-det:
+    type: int
+    description:
+      detection state, both aux & earphone pluged in
+
+  aux-det:
+    type: int
+    description:
+      detection state, only aux pluged in
+
+  ear-det:
+    type: int
+    description:
+      detection state, only earphone pluged in
+
+  dev-state-array1:
+    type: array
+    description:
+      lradc1 state array
+
+  lradc-value-array1:
+    type: array
+    description:
+      lradc1 sample value array
+
+  length-array1:
+    type: int 
+    description:
+      length of array1
+
+  mic-guitar-det:
+    type: int
+    description:
+      detection state, both mic & guitar pluged in
+
+  mic-det:
+    type: int
+    description:
+      detection state, only mic pluged in
+
+  guitar-det:
+    type: int
+    description:
+      detection state, only guitar pluged in
+
+  dev-state-array2:
+    type: array
+    description:
+      lradc2 state array
+
+  lradc-value-array2:
+    type: array
+    description:
+      lradc2 sample value array
+
+  length-array2:
+    type: int 
+    description:
+      length of array2
+
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+
+  det-switch:
+    type: int
+    description:
+      gpio status switch or not
+
+  aux-dev-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of aux gpio irq signal.
+
+  earphone-dev-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of earphone gpio irq signal.
+  
+  mic-dev-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of mic gpio irq signal.
+
+  guitar-dev-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of guitar gpio irq signal.
+      
+
+
+        

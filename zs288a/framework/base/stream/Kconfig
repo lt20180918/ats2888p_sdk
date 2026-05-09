@@ -1,0 +1,14 @@
+# Kconfig - Actions stream function
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig STREAM
+	bool
+	prompt "Actions Stream Support"
+	default n
+	help
+	This option enables actions stream .

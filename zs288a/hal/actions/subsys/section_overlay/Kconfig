@@ -1,0 +1,17 @@
+# Kconfig - Firmware version options
+#
+# Copyright (c) 2019 Actions Semiconductor Co.,Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menu "Section overlay"
+
+config SECTION_OVERLAY
+	bool
+	prompt "Enable section overlay"
+	default y
+	help
+	  This option enable section overlay
+
+endmenu

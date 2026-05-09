@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&audioout {
+	status = "okay";
+};
+
+&audioin {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
+
+&dac {
+	status = "okay";
+};

@@ -1,0 +1,34 @@
+
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions Acts family cec.
+
+compatible: "actions,acts-cec"
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    required: true
+    description:
+      clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    required: true
+    description:
+      reset bit in RMU Device module.
+
+  dma-id:
+    type: array
+    description: |
+      DMA to transfer.
+      Index 0 indicates the DMA channel id.
+      Index 1 indicates the DMA line id.
+

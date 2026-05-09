@@ -1,0 +1,40 @@
+# Kconfig - Power supply configuration options
+#
+#
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig POWER_CHARGER
+    bool
+    prompt "Power charge drivers"
+    default n
+    help
+      Enable power charge drivers configuration
+
+if POWER_CHARGER
+
+module = POWER_CHARGER
+module-str = power_charger
+source "subsys/logging/Kconfig.template.log_config"
+
+config CHARGER_INIT_PRIORITY
+	int "Charger init priority"
+	default 30
+	help
+	  Charger initialization priority.
+
+config CHARGER_SHELL
+    bool "ext battery charger support shell"
+	default y
+    help
+        Support extern charger driver use shell.
+
+config CHARGER_DETECT_DC5V_INPUT
+    bool "ext charger detect dc5v in/out"
+	default y
+    help
+        Support extern charger detect dc5v in/out.
+
+endif # POWER_CHARGER

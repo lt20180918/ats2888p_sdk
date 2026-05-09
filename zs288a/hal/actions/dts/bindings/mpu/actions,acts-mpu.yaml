@@ -1,0 +1,13 @@
+
+include: base.yaml
+
+description: |
+  Actions Acts family mpu.
+
+compatible: "actions,acts-mpu"
+
+properties:
+  reg:
+    required: true
+
+

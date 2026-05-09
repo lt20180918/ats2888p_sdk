@@ -1,0 +1,44 @@
+# EAGLE MCU configuration options
+
+# Copyright (c) 2016 Linaro Limited.
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_SERIES_EAGLE
+
+config SOC
+	default "eagle"
+
+config NUM_IRQS
+	default 48
+
+config SOC_SPICACHE_PROFILE
+	bool "Enable SPI cache profile"
+	default n
+	help
+	  Enable SPI cache profile for actions SoC
+
+config SOC_SPICACHE_PROFILE_STAT
+	bool "Enable SPI cache profile stat"
+	default n
+	help
+	  Enable SPI cache profile stat for actions SoC
+
+config MEM_TOTAL
+	int "ram numbers used by cpu"
+	default 14
+	help
+	  the ram numbers used by cpu
+
+config CPU_MEM_START
+	int "the start memory index which used by cpu, 0 means RAM0"
+	default 0
+	help
+	  the start memory index which used by cpu, 0 means RAM0
+
+config CPU_MEM_NUM
+	int "the memory block number which cpu needs, 2 means cpu need RAMx and RAMx+1"
+    default 2
+	help
+	  the memory block number which cpu needs, 2 means cpu need RAMx and RAMx+1
+
+endif # SOC_SERIES_EAGLE

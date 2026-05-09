@@ -1,0 +1,73 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig SYSTEM
+	bool
+	prompt "System"
+	default n
+	help
+	This option enables actions system manager.
+
+config AUTO_STANDBY_TIME_SEC
+    int "delay how long (second) to enter standby"
+    depends on SYS_STANDBY
+	default 0
+    help
+    This option set the time to enter standby when system idle
+
+config AUTO_POWEDOWN_TIME_SEC
+    int "delay how long (second) to auto power down"
+    depends on SYS_STANDBY
+	default 1800
+    help
+    This option set the time to enter auto power down
+
+config AUTO_POWEDOWN_UNCONNECTED
+    bool 
+    prompt "Poweroff When No Device Connected Support"
+	depends on SYSTEM
+    help
+        allow poweroff when no device connected
+
+config AUTO_POWEDOWN_NOPLAYING
+    bool
+    prompt "Poweroff When Not Playing Support"
+	depends on SYSTEM
+    help
+        allow poweroff when not playing   
+
+config MONITOR_PERIOD
+    int "delay how long (second) to monitor running"
+	depends on SYSTEM
+	default 100
+    help
+    This option set the time to monitor running
+
+config SYSTEM_SHELL
+	bool "System Shell Support"
+	depends on SYSTEM
+	default n
+	select CONSOLE_SHELL
+	help
+	  This shell provides to  modify system config.
+
+config ACTS_EBERGY_STATISTICS
+	bool
+	prompt "Actions Energy statistics"
+	default n
+	help
+	Enable usage of actsions Enable actions Energy statistics.
+
+if SYSTEM
+rsource "hotplug/Kconfig"
+rsource "plist/Kconfig"
+rsource "tts/Kconfig"
+rsource "power/Kconfig"
+orsource "monkey/Kconfig"
+endif
+

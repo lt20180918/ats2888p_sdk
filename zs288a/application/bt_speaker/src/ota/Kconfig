@@ -1,0 +1,55 @@
+menuconfig OTA_APP
+	bool
+	prompt "OTA App Support"
+	select OTA_UPGRADE
+	select STREAM
+	default n
+	help
+	This option enable or disable ota app
+
+config ENABLE_VERSION_CONTROL
+	int
+	prompt "OTA version control"
+	depends on OTA_APP
+	default 0
+	help
+	    OTA version control.
+
+config OTA_BACKEND_DISK
+    bool "OTA upgrade by Disk Support"
+    select MMC
+	select MUTIPLE_VOLUME_MANAGER
+	select FILE_SYSTEM
+	select FAT_FILESYSTEM_ELM
+	select FILE_STREAM
+	select STREAM
+    default n
+    help
+      This option enables OTA upgrade by Disk.
+
+config OTA_BACKEND_BLUETOOTH
+    bool "OTA upgrade by Bluetooth Support"
+	depends on BT_MANAGER
+	select STREAM
+    select BT_SPPBLE_STREAM
+    default n
+    help
+      This option enables OTA upgrade by Bluetooth SPP/BLE.
+
+config OTA_BACKEND_UART
+    	bool 
+    	prompt "OTA upgrade by UART Support"
+    	depends on OTA_APP
+    	select STREAM
+    	default n
+    	help
+      	   This option enables OTA upgrade by UART.
+
+config OTA_FAIL_REBOOT
+    	bool 
+    	prompt "OTA fail to reboot"
+    	depends on OTA_APP
+    	default n
+    	help
+      	   This option enables OTA fail to reboot.
+

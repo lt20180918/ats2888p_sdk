@@ -1,0 +1,34 @@
+description: |
+  Actions family TP.
+
+compatible: "actions,acts-tp"
+
+include: pinctrl-device.yaml
+
+properties:
+
+  i2c-bus:
+    type: int
+    description:
+      I2c bus number
+      
+  i2c-addr:
+      type: int
+      description:  
+        I2c dev addr
+
+  pwr-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of tp power signal.
+
+  reset-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of tp reset signal.
+
+  irq-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of tp irq signal.
+

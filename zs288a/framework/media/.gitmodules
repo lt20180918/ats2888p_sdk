@@ -1,0 +1,4 @@
+[submodule "libmedia"]
+	path = libmedia
+	url = ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_MEDIA
+	branch = ZS286A_dev_FOR_eagle

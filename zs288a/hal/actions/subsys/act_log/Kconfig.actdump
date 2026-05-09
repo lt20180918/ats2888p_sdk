@@ -1,0 +1,35 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2024 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+
+config ACTDUMP_TEST
+	bool "Enable actdump test"
+	depends on ACTDBG_REF
+	default n
+	help
+	  Enable actdump test
+
+config ACTDUMP_SECTION
+	bool "Enable actdump data use sepcical data section for reduce ram size"
+	depends on ACTDBG_REF
+	default n
+	help
+	  Enable actdump test	  
+#import kconfig template
+if ACTLOG2
+#specify module name
+
+module = ACTDUMP
+
+#specify module name str
+module-str = logging_actdump
+
+#import kconfig template
+rsource "./Kconfig.template.actlog_config"
+endif
+  					

@@ -1,0 +1,74 @@
+description: |
+  When the USB controller configuration is set to "host" or "both" mode, the USB device is already enabled for host functionality. This requires opening the usbdisk configuration item.
+  - Enable USB host functionality
+  - Configure the USB storage device
+
+compatible: "actions,aotg-usb"
+
+include: [base.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      USB controller clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    description:
+      USB controller reset bit in RMU Device module.
+
+  dma-id:
+    type: int
+    description:
+      USB controller dma id value.
+
+  ram-clk-en:
+    type: int
+    description:
+      USB controller ram clock enable bit.
+
+  ram-clk-src:
+    type: int
+    description:
+      USB controller ram clock src bit.
+
+  config-mode:
+    type: int
+    description: |
+      Configuration option for the USB controller's operating mode. Possible values are:
+      - 0 (Host Mode): The controller operates as a USB host.
+      - 1 (Device Mode): The controller operates as a USB device.
+      - 2 (Dual Role Mode): Supports dynamic role switching, automatically switching between host and device roles based on the connected device.
+
+  hotplug-detect-mode:
+    type: int
+    description: |
+      Configuration option for the USB controller's hotplug detection method. Possible values are:
+      - 0 (DPDM Detection): Uses D+/D- pins (Data Plus/Data Minus) for hotplug detection.
+      - 1 (VBUS Detection): Uses the VBUS (Power) line for hotplug detection.
+
+  usbh-vbus-gpios:
+    type: phandle-array
+    description:
+      GPIO pin used to control the USB Host VBUS power switch.
+
+  dpdm-switch-gpios:
+      type: phandle-array
+      description:
+        GPIO pin used to control the DPDM (Differential Pair Data Mode)
+        switch between host and device mode. 
+
+  "#gpio-cells":
+    type: int
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

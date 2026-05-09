@@ -1,0 +1,30 @@
+description: |
+  Actions Acts family INPUT.
+
+compatible: "actions,acts-gpiokey"
+
+properties:
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+
+  keymapsize:
+    type: int
+    description:
+      number of gpio key.
+
+  keycode-array:
+    type: array
+    description:
+      LRADC pin mfp.
+      
+  pinnum-array:
+    type: array
+    description:
+      gpio pin number.

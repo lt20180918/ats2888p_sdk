@@ -1,0 +1,51 @@
+# Copyright (c) 2023 Actions
+# SPDX-License-Identifier: Apache-2.0
+
+config DISK_DRIVER_SDMMC_ACTS
+	bool "SDMMC card driver"
+	default y if DT_HAS_ACTIONS_SDMMC_DISK_ENABLED
+	help
+	  SDMMC card driver.
+
+if DISK_DRIVER_SDMMC_ACTS
+
+config SD_INIT_PRIORITY
+	int "Init priority"
+	default 90
+	help
+	  SDMMC controller driver initialization priority.
+
+config SDMMC_VOLUME_NAME
+	string "SDMMC Disk mount point or drive name"
+	default "SD" if FAT_FILESYSTEM_ELM
+	default "SDMMC"
+	help
+	  Disk name as per file system naming guidelines.
+
+config SDMMC_VOLUME0_NAME
+	string "SDMMC Disk mount point or drive name"
+	default "SD" if FAT_FILESYSTEM_ELM
+	default "SDMMC"
+	help
+	  Disk name as per file system naming guidelines.
+
+config SDMMC_VOLUME1_NAME
+	string "SDMMC2 Disk mount point or drive name"
+	default "SD2" if FAT_FILESYSTEM_ELM
+	default "SDMMC2"
+	help
+	  Disk name as per file system naming guidelines.
+
+config SDMMC_SUBSYS_ACTS
+	bool "ACTIONS SDMMC access via SD subsystem"
+	select SDMMC_STACK_ACTS
+	default y
+	depends on DT_HAS_ACTIONS_SDMMC_DISK_ENABLED
+	help
+	  Enable ACTIONS SDMMC access via SD subsystem.
+
+module = SDMMC
+module-str = sdmmc
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # DISK_DRIVER_SDMMC_ACTS

@@ -1,0 +1,805 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include <mem.h>
+#include "csky.dtsi"
+#include "eagle_common.dtsi"
+#include "../../../soc/csky/actions/eagle/dev_eagle.h"
+
+/ {
+	chosen {
+		zephyr,display = &lcd_panel;
+		zephyr,entropy = &trng;
+	};
+
+	aliases {
+		wio = &gpio4;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "csky,ck802";
+			reg = <0>;
+		};
+		power-states {
+				state0: state0 {
+						compatible = "zephyr,power-state";
+						power-state-name = "suspend-to-idle";
+						min-residency-us = <10000>;
+						exit-latency-us = <100>;
+				};
+
+				state1: state1 {
+						compatible = "zephyr,power-state";
+						power-state-name = "standby";
+						min-residency-us = <20000>;
+						exit-latency-us = <200>;
+				};
+
+				state2: state2 {
+						compatible = "zephyr,power-state";
+						power-state-name = "suspend-to-ram";
+						min-residency-us = <50000>;
+						exit-latency-us = <500>;
+				};
+
+				state3: state3 {
+						compatible = "zephyr,power-state";
+						power-state-name = "suspend-to-ram";
+						status = "disabled";
+				};
+		};
+	};
+
+	soc {
+
+		sram0: memory@21000400 {
+			compatible = "actions,acts-sram";
+		};
+
+		pmu: pmu@c0004000 {
+			compatible = "actions,acts-pmu-v1";
+			reg = <0xc0004000 0x400>;
+			interrupts = <45 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "okay";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			pmuvdd: pmuvdd@c0004000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				compatible = "actions,acts-pmuvdd-v1";
+				reg = <0xc0004000 0x40>,	/* PMU VDD */
+					  <0xc0004030 0x10>;	/* PWRGATE & RAM */
+				status = "okay";
+			};
+
+			pmusvcc: pmusvcc@c0004100 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				compatible = "actions,acts-pmusvcc-v1";
+				reg = <0xc0004100 0x40>;
+				status = "okay";
+			};
+
+			pmuadc: pmuadc@c0004200 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				compatible = "actions,acts-pmuadc-v1";
+				reg = <0xc0004200 0x70>;
+				clock-id = <57>;
+				reset-id = <57>;
+				clock-source = <3>;
+				clock-div = <0>;
+				status = "okay";
+			};
+		};
+
+		vbus: vbus {
+			compatible = "actions,acts-vbus";
+			status = "okay";
+		};
+
+		cmu: cmu@c0000100 {
+			compatible = "actions,acts-cmu-v1";
+			reg = 	<0xc0000100 0x80>,	/* CMU Analog */
+					<0xc0001000 0x140>;	/* CMU Digital */
+			corepll-freq = <472>;
+			core-clock = <79>;
+			nor-clock = <79>;
+			shareram-clock = <32>;
+			status = "okay";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			cmudpwm0: cmudpwm@c0001050 {
+				reg = <0xc0001050 0x1>;
+			};
+			cmudpwm1: cmudpwm@c0001054 {
+				reg = <0xc0001054 0x1>;
+			};
+			cmudpwm2: cmudpwm@c0001058 {
+				reg = <0xc0001058 0x1>;
+			};
+			cmudpwm3: cmudpwm@c000105c {
+				reg = <0xc000105c 0x1>;
+			};
+			cmudpwm4: cmudpwm@c0001060 {
+				reg = <0xc0001060 0x1>;
+			};
+			cmudpwm5: cmudpwm@c0001064 {
+				reg = <0xc0001064 0x1>;
+			};
+		};
+
+		mpu: mpu@c0010100 {
+			compatible = "actions,acts-mpu";
+			reg = <0xc0010100 0x50>;
+			interrupts = <37 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "okay";
+		};
+
+		rmu: rmu@c0000000 {
+			compatible = "actions,acts-rmu";
+			reg = <0xc0000000 0x10>;
+			set-bit-to-deassert;
+			status = "okay";
+		};
+
+		uart0: uart@c0038000 {
+			compatible = "actions,acts-uart";
+			reg = <0xc0038000 0x20>;
+			clock-id = <48>;
+			reset-id = <48>;
+			use-tx-dma;
+			tx-dma-id = <1>;
+			tx-dma-chan = <4>;
+			use-rx-dma;
+			rx-dma-id = <1>;
+			rx-dma-chan = <255>;
+			interrupts = <21 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "okay";
+		};
+
+		uart1: uart@c003C000 {
+			compatible = "actions,acts-uart";
+			reg = <0xc003C000 0x20>;
+			clock-id = <49>;
+			reset-id = <49>;
+			use-tx-dma;
+			tx-dma-id = <2>;
+			tx-dma-chan = <255>;
+			use-rx-dma;
+			rx-dma-id = <2>;
+			rx-dma-chan = <255>;
+			interrupts = <22 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "disabled";
+		};
+
+		uart2: uart@c0040000 {
+			compatible = "actions,acts-uart";
+			reg = <0xc0040000 0x20>;
+			clock-id = <50>;
+			reset-id = <50>;
+			use-tx-dma;
+			tx-dma-id = <3>;
+			tx-dma-chan = <255>;
+			use-rx-dma;
+			rx-dma-id = <3>;
+			rx-dma-chan = <255>;
+			interrupts = <23 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "disabled";
+		};
+
+	    i2c0: i2c@c0044000 {
+	      compatible = "actions,acts-i2c";
+	      reg = <0xc0044000 0x30>;
+	      clock-id = <52>;
+	      reset-id = <52>;
+	      interrupts = <17 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      status = "disabled";
+	    };
+
+	    i2c1: i2c@c0048000 {
+	      compatible = "actions,acts-i2c";
+	      reg = <0xc0048000 0x30>;
+	      clock-id = <53>;
+	      reset-id = <53>;
+	      interrupts = <18 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      status = "disabled";
+	    };
+
+	    spi2: spi@c0030000 {
+	      compatible = "actions,acts-spi";
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      reg = <0xc0030000 0x38>;
+        clock-id = <8>;
+        reset-id = <8>;
+        use-tx-dma;
+        tx-dma-id = <7>;
+        tx-dma-chan = <255>;
+        use-rx-dma;
+        rx-dma-id = <7>;
+        rx-dma-chan = <255>;
+	      interrupts = <13 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      status = "disabled";
+	    };
+
+	    spi3: spi@c0034000 {
+	      compatible = "actions,acts-spi";
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      reg = <0xc0034000 0x28>;
+        clock-id = <9>;
+        reset-id = <9>;
+        use-tx-dma;
+        tx-dma-id = <8>;
+        tx-dma-chan = <255>;
+        use-rx-dma;
+        rx-dma-id = <8>;
+        rx-dma-chan = <255>;
+        status = "disabled";
+	      interrupts = <14 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      status = "disabled";
+	    };
+
+		timer0: timer@c000C100 {
+			compatible = "actions,acts-timer";
+			status = "okay";
+			reg = <0xc000C100 0x20>;
+			max-bit-width = <32>;
+			interrupts = <2 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		timer1: timer@c000C120 {
+			compatible = "actions,acts-timer";
+			status = "okay";
+			reg = <0xc000C120 0x20>;
+			max-bit-width = <32>;
+			interrupts = <3 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		timer2: timer@c000C140 {
+			compatible = "actions,acts-timer";
+			status = "okay";
+			reg = <0xc000C140 0x20>;
+			max-bit-width = <32>;
+			interrupts = <4 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		timer3: timer@c000C160 {
+			compatible = "actions,acts-timer";
+			status = "disabled";
+			reg = <0xc000C160 0x20>;
+			max-bit-width = <32>;
+			interrupts = <5 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		timer4: timer@c000C180 {
+			compatible = "actions,acts-timer";
+			status = "disabled";
+			reg = <0xc000C180 0x20>;
+			max-bit-width = <32>;
+			interrupts = <6 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		timer5: timer@c000C1A0 {
+			compatible = "actions,acts-timer";
+			status = "disabled";
+			reg = <0xc000C1A0 0x20>;
+			max-bit-width = <32>;
+			interrupts = <7 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			prescaler = <0>;
+		};
+
+		rtc0: rtc@c000c000 {
+			compatible = "actions,acts-rtc";
+			reg = <0xc000c000 0x200>;
+			cc-num = <3>;
+			interrupts = <8 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "disabled";
+			clock-frequency = <32768>;
+			prescaler = <1>;
+		};
+
+		alarm0: alarm {
+			compatible = "actions,acts-alarm";
+			status = "disabled";
+		};
+
+		pdma: pdma0: pdma@c001c000 {
+			compatible = "actions,acts-pdma";
+			reg = <0xc001c000 0x1420>;
+			clock-id = <0>;
+			reset-id = <0>;
+			dma-channels = <20>;
+			group-channel-num = <10>;
+			interrupts = <24 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			#dma-cells = <2>;
+			status = "okay";
+		};
+
+		vdma: vdma0: vdma@c001c000 {
+			compatible = "actions,acts-vdma";
+			reg = <0xc001c000 0x1420>;
+			clock-id = <0>;
+			reset-id = <0>;
+			dma-channels = <20>;
+			group-channel-num = <10>;
+			interrupts = <24 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			#dma-cells = <2>;
+			status = "disabled";
+		};
+
+		wdt: wdt0: watchdog@c000c020 {
+			compatible = "actions,acts-wdt";
+			reg = <0xc000c020 0x4>;
+			interrupts = <1 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			status = "okay";
+		};
+
+	    tp: tp {
+	      compatible = "actions,acts-tp";
+	      status = "disabled";
+	    };
+
+	    linein: linein {
+	      compatible = "actions,acts-linein";
+	      status = "disabled";
+	    };
+
+	    audioout:  audioout{
+	      compatible = "actions,acts-audioout";
+		    #address-cells = <1>;
+	      #size-cells = <1>;
+	      status = "disabled";
+	    };
+
+	    dac: dac@c005C000 {
+	        #address-cells = <1>;
+	        #size-cells = <1>;
+	        compatible = "actions,acts-dac";
+	        reg = <0xc005c000 0x9c>;
+	        status = "disabled";
+	        };
+
+	    i2stx0: i2stx@c005C400 {
+	        compatible = "actions,acts-i2stx";
+	        reg = <0xc005C400 0x14>;
+	        clock-id = <72>;
+	        reset-id = <72>;
+	        status = "disabled";
+	    };
+
+	    i2stx1: i2stx@c005C480 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-i2stx";
+	      reg = <0xc005C480 0x14>;
+	      clock-id = <73>;
+	      reset-id = <73>;
+	      status = "disabled";
+	    };
+
+	    spdiftx: spdiftx@c005CF00 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-spdiftx";
+	      reg = <0xc005CF00 0x18>;
+	      status = "disabled";
+	    };
+
+	    spinor: flash {
+	      compatible = "actions,acts-spinor";
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      spi-bus = <0>;
+	      clock-frequency = <96000000>;
+	      dma-chan = <2>;
+	      bus-width = <4>;
+	      delay-chain = <28>;
+	      xip-read = <1>;
+	      xip-vaddr = <0x12000000>;
+	      chip-size = <0x2000000>;
+	      status = "okay";
+	    };
+
+	    battery: battery@0 {
+	      compatible = "actions,acts-battery";
+	      bat-capacity-mah = <2200>;
+	      bat-level-array = <6400 7000 7200 7320 7420 7520 7620 7760 7920 8100 8300>;
+	      bat-cells = <3>;
+	      reg = <0x0 0x1>;
+	      status = "okay";
+	    };
+
+	    charger: charger {
+	      compatible = "actions,acts-charger";
+	      default-charge-current = <450>;
+	      max-charge-current = <450>;
+	      status = "disabled";
+	    };
+
+	    powerservice: powerservice {
+	      compatible = "actions,acts-powerservice";
+	      power-mode = "dcdc";
+	      status = "disabled";
+	    };
+
+	    audioin: audioin{
+	      compatible = "actions,acts-audioin";
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      status = "disabled";
+	    };
+
+	    adc: adc@c005C100 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-adc";
+	      clock-id = <69>;
+	      reset-id = <69>;
+	      reg = <0xc005C100 0x154>;
+	      status = "disabled";
+	      };
+	    i2srx0: i2srx@c005C900 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-i2srx";
+	      reg = <0xc005C900 0x10>;
+	      clock-id = <80>;
+	      reset-id = <80>;
+	      status = "disabled";
+	    };
+
+	    i2srx1: i2srx@c005C980 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-i2srx";
+	      reg = <0xc005C980 0x10>;
+	      clock-id = <81>;
+	      reset-id = <81>;
+	      status = "disabled";
+	    };
+
+	    spdifrx: spdifrx@c005CF80 {
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      compatible = "actions,acts-spdifrx";
+				reg = <0xc005CF80 0x18>;
+	     status = "disabled";
+	    };
+
+	    trng: trng@c0020400 {
+	      reg = <0xc0020400 0x14>;
+	    };
+
+	    mmc0: mmc@c0054000 {
+	      compatible = "actions,acts-sdhc";
+	      reg = <0xc0054000 0x38>;
+	      interrupts = <15 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <4>;
+	      reset-id = <4>;
+	      use-dma;
+	      dma-id = <27>;
+	      dma-chan = <255>;
+	      data-reg-width = <4>;
+	      rdelay = <0x8>;
+	      wdelay = <0x8>;
+	      status = "disabled";
+	    };
+
+	    mmc1: mmc@c0058000 {
+	      compatible = "actions,acts-sdhc";
+	      reg = <0xc0058000 0x38>;
+	      interrupts = <16 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <5>;
+	      reset-id = <5>;
+	      use-dma;
+	      dma-id = <28>;
+	      dma-chan = <255>;
+	      data-reg-width = <1>;
+	      rdelay = <0x8>;
+	      wdelay = <0x8>;
+	      status = "disabled";
+	    };
+
+	    pwm0: pwm@c0060000 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060000 0xc08>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <32>;
+	      reset-id = <32>;
+	      channels = <4>;
+	      support-program-mode;
+	      dma-id = <17>;
+	      dma-chan = <255>;
+	      status = "disabled";
+	    };
+
+	    pwm1: pwm@c0060100 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060100 0x190>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <33>;
+	      reset-id = <33>;
+	      channels = <4>;
+	      support-program-mode;
+	      dma-id = <17>;
+	      dma-chan = <255>;
+	      status = "disabled";
+	    };
+
+	    pwm2: pwm@c0060300 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060300 0x70>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <34>;
+	      reset-id = <34>;
+	      channels = <1>;
+	      support-breath-mode;
+	      support-program-mode;
+	      dma-id = <17>;
+	      dma-chan = <255>;
+	      status = "disabled";
+	    };
+
+	    pwm3: pwm@c0060400 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060400 0x70>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <35>;
+	      reset-id = <35>;
+	      channels = <1>;
+	      status = "disabled";
+	    };
+
+	    pwm4: pwm@c0060500 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060500 0x70>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <36>;
+	      reset-id = <36>;
+	      channels = <1>;
+	      status = "disabled";
+	    };
+
+	    pwm5: pwm@c0060600 {
+	      compatible = "actions,acts-pwm";
+	      reg = <0xc0060600 0x608>;
+	      #address-cells = <1>;
+	      #size-cells = <1>;
+	      #pwm-cells = <1>;
+	      interrupts = <29 EAGLE_DEFAULT_IRQ_PRIORITY>;
+	      clock-id = <37>;
+	      reset-id = <37>;
+	      channels = <1>;
+	      support-ir-mode;
+	      status = "disabled";
+	    };
+
+		bluetooth:bluetooth{
+			compatible = "actions,acts-bluetooth";
+			bqbuart-id = <1>;
+			status = "disabled";
+		};
+
+		dvfs:dvfs{
+			compatible = "actions,acts-dvfs-v1";
+
+			#define DVFS_LEVEL_S2                 10
+			#define DVFS_LEVEL_SYS                20
+			#define DVFS_LEVEL_NORMAL             30
+			#define DVFS_LEVEL_PERFORMANCE        40
+			#define DVFS_LEVEL_MID_PERFORMANCE    50
+			#define DVFS_LEVEL_HIGH_PERFORMANCE   60
+			#define DVFS_LEVEL_ULTRA_PERFORMANCE  70
+
+			dvfs-level-num = <7>;
+			level-id-array = <DVFS_LEVEL_S2 DVFS_LEVEL_SYS DVFS_LEVEL_NORMAL DVFS_LEVEL_PERFORMANCE DVFS_LEVEL_MID_PERFORMANCE DVFS_LEVEL_HIGH_PERFORMANCE DVFS_LEVEL_ULTRA_PERFORMANCE>;
+			cpu-freq-array = <118 157 188 236 314 314 314>;
+
+			dsp-dvfs-level-num = <6>;
+			dsp-level-id-array = <DVFS_LEVEL_S2 DVFS_LEVEL_SYS DVFS_LEVEL_NORMAL DVFS_LEVEL_PERFORMANCE DVFS_LEVEL_MID_PERFORMANCE DVFS_LEVEL_HIGH_PERFORMANCE>;
+			dsp-freq-array = <118 157 188 236 314 472>;
+
+			dvfs-fade-step;
+			status = "okay";
+		};
+
+		tempcomp:tempcomp {
+			compatible = "actions,acts-tempcomp";
+			tempcomp-level-num = <10>;
+
+			#define TEMP_N_40                 0xD8
+			#define TEMP_N_20                 0xEC
+			#define TEMP_N_10                 0xF6
+			#define TEMP_0                    0
+			#define TEMP_P_10                 10
+			#define TEMP_P_20                 20
+			#define TEMP_P_40                 40
+			#define TEMP_P_60                 60
+			#define TEMP_P_80                 80
+			#define TEMP_P_85                 85
+
+			temp-level-array = <TEMP_N_40 TEMP_N_20 TEMP_N_10 TEMP_0 TEMP_P_10 TEMP_P_20 TEMP_P_40 TEMP_P_60 TEMP_P_80 TEMP_P_85>;
+			/*comp-level-array = <-11 6 8 8 5 1 -7 -10 -2 3>;*/
+			comp-level-array = <0xFFF5 0x6 0x8 0x8 0x5 0x1 0xFFF9 0xFFF6 0xFFFE 0x3>;
+
+			handle-interval =  <1000>;
+
+			status = "okay";
+		};
+
+		pinctrl: pin-controller@c0068000 {
+			compatible = "actions,acts-pinctrl";
+			reg = <0xc0068000 0x43c>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			status = "okay";
+
+			gpio0: gpioa@c0068000 {
+				compatible = "actions,acts-gpio-v1";
+				gpio-controller;
+				#gpio-cells = <2>;
+				reg = <0xc0068000 0x300>;
+				interrupts = <30 EAGLE_DEFAULT_IRQ_PRIORITY>;
+				group = <0>;
+				status = "okay";
+			};
+
+			gpio1: gpiob@c0068000 {
+				compatible = "actions,acts-gpio-v1";
+				gpio-controller;
+				#gpio-cells = <2>;
+				reg = <0xc0068000 0x300>;
+				interrupts = <30 EAGLE_DEFAULT_IRQ_PRIORITY>;
+				group = <1>;
+				status = "okay";
+			};
+
+			gpio2: gpioc@c0068000 {
+				compatible = "actions,acts-gpio-v1";
+				gpio-controller;
+				#gpio-cells = <2>;
+				reg = <0xc0068000 0x300>;
+				interrupts = <30 EAGLE_DEFAULT_IRQ_PRIORITY>;
+				group = <2>;
+				status = "okay";
+			};
+
+			gpio3: gpiod@c0068000 {
+				compatible = "actions,acts-gpio-v1";
+				gpio-controller;
+				#gpio-cells = <2>;
+				reg = <0xc0068000 0x300>;
+				interrupts = <30 EAGLE_DEFAULT_IRQ_PRIORITY>;
+				group = <3>;
+				status = "okay";
+			};
+
+			gpio4: wio@c0068300 {
+				compatible = "actions,acts-gpio-v1";
+				gpio-controller;
+				#gpio-cells = <2>;
+				reg = <0xc0068300 0x14>;
+				interrupts = <30 EAGLE_DEFAULT_IRQ_PRIORITY>;
+				group = <4>;
+				status = "okay";
+			};
+		};
+
+		usb: usb@c0050000 {
+			compatible = "actions,aotg-usb";
+			reg = <0xc0050000 0x44e>;
+			interrupts = <10 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			clock-id = <14>;
+	      	reset-id = <14>;
+			dma-id = <30>;
+			ram-clk-en = <16>;
+	      	ram-clk-src = <16>;
+			status = "disabled";
+		};
+
+		usb1: usb@c0084000 {
+			compatible = "actions,aotg-usb";
+			reg = <0xc0084000 0x44e>;
+			interrupts = <11 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			clock-id = <16>;
+	      	reset-id = <16>;
+			dma-id = <31>;
+			ram-clk-en = <24>;
+	      	ram-clk-src = <24>;
+			status = "disabled";
+		};
+
+		irkey: irkey@c008c000 {
+			compatible = "actions,acts-irkey";
+			reg = <0xc008c000 0x0118>;
+			interrupts = <43 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			clock-id = <60>;
+	    		reset-id = <60>;
+			status = "disabled";
+		};
+
+		lcdc: lcdc@c0064000 {
+			compatible = "actions,acts-lcdc";
+			reg = <0xc0064000 0xB0>;
+			interrupts = <36 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			clock-id = <18>;
+			reset-id = <18>;
+			dma-id = <0 0>;
+			status = "okay";
+		};
+
+		lcd_panel: panel@0 {
+			compatible = "actions,acts-panel";
+			reg = <0x0 0x4>;
+			status = "disabled";
+		};
+
+		segled: segled@c0090000 {
+			compatible = "actions,acts-segled";
+			reg = <0xc0090000 0x30>;
+			clock-id = <19>;
+			reset-id = <19>;
+			clock-source = <1>;
+			clock-pre-div = <1>;
+			clock-div = <3>;
+			bitmap-max = <56>;
+			icons-number = <8>;
+			items-number = <4>;
+			com-number = <7>;
+			com-type = <0>;
+			status = "disabled";
+		};
+    led0: led0@0 {
+        compatible = "actions,acts-led0";
+		reg = <0x0 1>;
+        status = "disabled";
+    };
+    led1: led1@0 {
+        compatible = "actions,acts-led1";
+		reg = <0x0 1>;
+        status = "disabled";
+    };
+    cec: cec@c005C000 {
+			compatible = "actions,acts-cec";
+			reg = <0xc0088000 0x30>;
+			interrupts = <0 EAGLE_DEFAULT_IRQ_PRIORITY>;
+			clock-id = <92>;
+			reset-id = <92>;
+			dma-id = <0 0>;
+			status = "disabled";
+	  };
+	};
+};
+
+&nvic {
+	csky,num-irq-priority-bits = <2>;
+};
+
+/delete-node/ &systick;

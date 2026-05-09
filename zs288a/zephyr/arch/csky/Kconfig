@@ -1,0 +1,20 @@
+#
+# Copyright (c) 2014-2015 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+
+menu "CSKY Options"
+	depends on CSKY
+
+config ARCH
+	default "csky"
+
+config NUM_IRQS
+	int
+
+source "arch/csky/core/Kconfig"
+
+
+endmenu

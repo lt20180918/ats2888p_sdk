@@ -1,0 +1,27 @@
+description: |
+  Actions Acts family GPIO.
+
+compatible: "actions,acts-gpio"
+
+include: [gpio-controller.yaml]
+
+properties:
+  reg:
+    type: array
+    required: true
+
+  interrupts:
+    type: array
+    required: true
+
+  group:
+    type: int
+    description:
+      gpio/wio group, group0 contain gpio0~gpio31, group1 contain gpio32~gpio63 and so on.    
+
+  "#gpio-cells":
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

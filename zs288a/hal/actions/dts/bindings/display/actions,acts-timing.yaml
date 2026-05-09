@@ -1,0 +1,104 @@
+# Common fields for panel ports
+
+include: [base.yaml]
+
+description: |
+  Common ports settings for display panels. These timings can be added to
+  a panel under display-timings node. For example:
+
+  &lcdif {
+    display-timings {
+      compatible = "actions,panel-timing";
+      pixel-format = <PANEL_PIXEL_FORMAT_BGR_565>;
+      clock-frequency = <50000000>;
+      refresh-rate-hz = <60>;
+      te-scan-line = <300>;
+      hactive = <466>;
+      vactive = <466>;
+    };
+  };
+
+compatible: "actions,panel-timing"
+
+properties:
+  pixel-format:
+    type: int
+    required: true
+    description: |
+      Initial Pixel format for panel.
+      See dt-bindings/display/actions-panel.h for a list.
+
+  clock-frequency:
+    type: int
+    required: true
+    description: |
+      Pixel clock for display controller in Hz. Must be at least as large as:
+      (height + vsync-len + vfront-porch + vback-porch) *
+      (width + hsync-len + hfront-porch + hback-porch) *
+      desired frame rate
+
+  refresh-frequency:
+    type: int
+    default: 60
+    description: |
+      Frequency of refreshing the panel in Hz.
+
+  te-scan-line:
+    type: int
+    default: 0
+    description: |
+      Panel Scan line to trigger TE signal.
+      For panels with ram, this is the line numbers.
+      For panels without ram, this is the time from the start of vsync in milliseconds.
+
+  hactive:
+    type: int
+    required: true
+    description: |
+      Set to indicate the horizontal active area width for panel.
+
+  vactive:
+    type: int
+    required: true
+    description: |
+      Set to indicate the horizontal active area width for panel.
+
+  hfront-porch:
+    type: int
+    default: 0
+    description: |
+      Horizontal front porch duration of panel driven by this controller,
+      in cycles.
+
+  hback-porch:
+    type: int
+    default: 0
+    description: |
+      Horizontal back porch duration of panel driven by this controller,
+      in cycles.
+
+  hsync-len:
+    type: int
+    default: 0
+    description: |
+      Horizontal synchronization pulse duration of panel driven by this
+      controller, in cycles
+
+  vfront-porch:
+    type: int
+    default: 0
+    description: |
+      Vertical front porch duration of panel driven by this controller, in lines
+
+  vback-porch:
+    type: int
+    default: 0
+    description: |
+      Vertical back porch duration of panel driven by this controller, in lines
+
+  vsync-len:
+    type: int
+    default: 0
+    description: |
+      Vertical synchronization pulse duration of panel driven by this
+      controller, in lines

@@ -1,0 +1,41 @@
+# Kconfig - Actions perperty manager
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+menuconfig PROPERTY
+	bool
+	prompt "Property"
+	default n
+	help
+	This option enables actions property manager.
+	
+config PROPERTY_CACHE
+	bool
+	prompt "property cache"
+	depends on PROPERTY
+	default n
+	help
+	This option enables actions property manager.
+
+
+config PROPERTY_CACHE_NUM
+	int
+	prompt "property cache item num"
+	depends on PROPERTY_CACHE
+	default 20
+	help
+	This option enables actions property manager.
+
+
+config PROPERTY_FLUSH_REQ_DEAL_ENABLE
+	bool
+	prompt "enable property flush req deal"
+	depends on PROPERTY
+	default y
+	help
+	This option enables property flush req deal.
+
+

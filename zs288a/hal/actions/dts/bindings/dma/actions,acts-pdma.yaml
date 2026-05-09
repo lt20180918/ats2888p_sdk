@@ -1,0 +1,30 @@
+description: |
+  Actions Acts family PDMA.
+
+compatible: "actions,acts-pdma"
+
+include: [dma-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      DMA controller clock enable bit in CMU Device module.    
+      
+  reset-id:
+    type: int
+    description:
+      DMA controller reset bit in RMU Device module. 
+
+  group-channel-num:
+    type: int
+    description:
+      dma channel number in one DMAIP/DMAIE register.      
+
+

@@ -1,0 +1,537 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd. <mikeyang@actions-semi.com>
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <actions/eagle.dtsi>
+#include "hal_ats2887_dvb-pinctrl.dtsi"
+
+/ {
+	model = "Actions Eagle-BTBOX";
+	compatible = "Actions,Eagle-BTBOX";
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,sram = &sram0;
+	};
+
+	/* These aliases are provided for compatibility with samples */
+	aliases {
+		watchdog0 = &wdt0;
+	};
+
+	input:input{
+    	  #address-cells = <1>;
+	  #size-cells = <0>;
+
+	  adckey:adckey {
+	    compatible = "actions,acts-adckey";
+	    /*LRADC1:5; LRADC2:6; LRADC3:7; LRADC4:8; LRADC5:9; LRADC6:10; LRADC7:11; LRADC8:12; LRADC9:13; LRADC10:14; LRADC11:15; LRADC12:16; LRADC13:17*/
+      lradc-chan = <17>;
+      filter-dep = <3>;                   /* depth of the moving average filter (length of filter queue) */
+      poll-interval =  <20>;              /* sample period, in ms */
+
+      keymapsize = <10>;                   /* number of ADC key */
+      #define KEY_RESERVED			    0
+      #define KEY_POWER           	1
+      #define KEY_PREVIOUSSONG    	2
+      #define KEY_NEXTSONG        	3
+      #define KEY_VOLUMEUP        	5
+      #define KEY_VOLUMEDOWN      	6
+      #define KEY_MENU            	7
+      #define KEY_TBD	            	9
+      #define KEY_MUTE            	10
+      #define KEY_ADFU            	46
+      #define KEY_PAIR              47
+      #define KEY_TWS               48
+      #define KEY_ACAST             49
+      #define KEY_RECORD            50
+      #define KEY_PLAY              51
+
+      keycode-array = <KEY_RESERVED KEY_MENU KEY_PAIR KEY_TWS KEY_ACAST KEY_PREVIOUSSONG KEY_NEXTSONG KEY_PLAY KEY_RECORD KEY_TBD>;
+      /* for key code translator, each value defines a lower bound of ADC value of a key */
+      adcval-array = <0x400 0xc00 0x1100 0x1600 0x1b00 0x1f50 0x2300 0x2800 0xd00 0x3100>;
+      pin-num = <30>;
+      pin-mfp = <0x1a>;
+      status = "okay";
+    };
+    
+    onoffkey:onoffkey {
+	    compatible = "actions,acts-onoffkey-v1";
+      /* The time threshold in millisecond to estimate the on-off key press is a long time pressed */
+	    longpress-time = <3>;
+	    /* ON-OFF key function selection*/
+	    onoffkey-function = <1>;
+	    onoffrst-time = <0>;
+      filter-dep = <3>;                   /* depth of the moving average filter (length of filter queue) */
+      poll-interval =  <20>;              /* sample period, in ms */
+      /* onoff below the volt-threshold means press down
+       * 0: <0.45V
+       * 1: <1.1V
+       * 2: <1.25V
+       * 3: <1.5V
+       */
+      volt-threshold = <1>;
+	  status = "okay";
+    };
+
+    gpiokey:gpiokey{
+      compatible = "actions,acts-gpiokey";
+    };
+
+    lineindet: lineindet@0{
+      compatible = "actions,acts-lineindet";
+      status = "okay";
+      reg = <0x0>;
+
+      pinctrl-0 = <&lineindet_default>;
+      pinctrl-1 = <&lineindet_sleep>;
+      pinctrl-names = "default", "sleep";
+
+      /*Numbers of LRADC*/
+      lradc-num = <2>;
+      /*LRADC1:5; LRADC2:6; LRADC3:7; LRADC4:8; LRADC5:9; LRADC6:10; LRADC7:11; LRADC8:12; LRADC9:13; LRADC10:14; LRADC11:15; LRADC12:16*/
+      lradc-chan = <16 18>;
+      /* assign lradc channels to each device. 0 means that this device do not use lradc for dectection */
+      lradc-chan-aux      = <16>;
+      lradc-chan-earphone = <16>;
+      lradc-chan-mic      = <18>;
+      lradc-chan-guitar   = <18>;
+
+      poll-interval = <20>;
+      filter-dep = <3>;                   /* depth of the moving average filter (length of filter queue) */
+
+      /******************************  datailed configuration for each LRADC detection  ******************************/
+      #define AUX_EAR_DET  1
+      #define AUX_DET      2
+      #define EAR_DET      3
+      aux-ear-det  = <AUX_EAR_DET>;
+      aux-det      = <AUX_DET>;
+      ear-det      = <EAR_DET>;
+      dev-state-array1    = <AUX_EAR_DET AUX_DET EAR_DET>;
+      lradc-value-array1  = <0x1900 0x2000 0x3000>;
+      length-array1 = <3>;
+
+      #define MIC_GUITAR_DET  4
+      #define MIC_DET         5
+      #define GUITAR_DET      6
+      mic-guitar-det  = <MIC_GUITAR_DET>;
+      mic-det         = <MIC_DET>;
+      guitar-det      = <GUITAR_DET>;
+      dev-state-array2    = <MIC_GUITAR_DET MIC_DET GUITAR_DET>;
+      lradc-value-array2  = <0x1900 0x2000 0x3000>;
+      length-array2 = <3>;
+
+      /******************************  datailed configuration for each GPIO detection  ******************************/
+      //aux-dev-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
+      //earphone-dev-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
+      //guitar-dev-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
+      //mic-dev-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
+      det-switch = <0>;         /*gpio status switch */
+    };
+
+    dipswitch: dipswitch@0{
+			compatible = "actions,acts-dipswitch";
+      status = "okay";
+      reg = <0x0>;
+
+      dipsw_code = <31>;
+
+      poll-interval =  <20>;              /* sample period, in ms */
+      /*LRADC1:5; LRADC2:6; LRADC3:7; LRADC4:8; LRADC5:9; LRADC6:10; LRADC7:11; LRADC8:12; LRADC9:13; LRADC10:14; LRADC11:15; LRADC12:16*/
+      lradc-chan = <12>;                   /*LRADC8 corresponding to channel 12*/
+      filter-dep = <3>;
+      pinctrl-0 = <&dipswitch_default>;
+      pinctrl-1 = <&dipswitch_sleep>;
+      pinctrl-names = "default", "sleep";
+
+      keymapsize = <6>;                   /* number of ADC key */
+
+      #define DIPSW_SYSTEM_VOL			34
+      #define DIPSW_MIC_VOL      		35
+      #define DIPSW_GUITAR_VOL    	36
+      #define DIPSW_MIC_RVB       	37
+      #define DIPSW_MIC_BL       	  38
+      #define DIPSW_MIC_HL				  39
+
+      dipsw_system_vol  = <DIPSW_SYSTEM_VOL>;
+      dipsw_mic_vol     = <DIPSW_MIC_VOL>;
+      dipsw_guitar_vol  = <DIPSW_GUITAR_VOL>;
+      dipsw_mic_rvb     = <DIPSW_MIC_RVB>;
+      dipsw_mic_bl      = <DIPSW_MIC_BL>;
+      dipsw_mic_hl      = <DIPSW_MIC_HL>;
+
+      
+      /* for key code translator, each value defines a lower bound of ADC value of a key */
+      //adcval-array = <0x400 0x878 0xcc0 0xf70 0x12b0 0x0300 0x0900 0x1300 0x1a00 0x23f8>;
+      //dipswitch-array = <DIPSW_SYSTEM_VOL DIPSW_MIC_VOL DIPSW_GUITAR_VOL DIPSW_MIC_RVB KEY_MIC_BL DIPSW_MIC_HL>;
+
+      adcval-array = <0x00f0 0x03d0 0x0a88 0x1358 0x1a88 0x2a20>;
+      dipswitch-array = <DIPSW_MIC_HL DIPSW_MIC_BL DIPSW_MIC_RVB DIPSW_GUITAR_VOL DIPSW_MIC_VOL DIPSW_SYSTEM_VOL>;
+		};
+
+    digrotary: digrotary{
+      compatible = "actions,acts-digrotary";
+      status = "okay";
+      
+      rotary_code = <30>;
+      
+      pin-left-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;  /*GPIO13*/
+      pin-right-gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;    /*GPIO14*/
+    };
+
+    anarotary: anarotary@0{
+
+      compatible = "actions,acts-anarotary";
+      status = "disabled";
+      reg = <0>;
+
+      poll-interval =  <20>;              /* sample period, in ms */
+      filter-dep = <1>;    
+
+      rotary-num = <6>;
+      #define ROTARY_CODE_0     70
+      #define ROTARY_CODE_1     71
+      #define ROTARY_CODE_2     72
+      #define ROTARY_CODE_3     73
+      #define ROTARY_CODE_4     74
+      #define ROTARY_CODE_5     75
+      #define ROTARY_CODE_6     76
+
+      rotary-code-0 = <ROTARY_CODE_0>;
+      rotary-code-1 = <ROTARY_CODE_1>;
+      rotary-code-2 = <ROTARY_CODE_2>;
+      rotary-code-3 = <ROTARY_CODE_3>;
+      rotary-code-4 = <ROTARY_CODE_4>;
+      rotary-code-5 = <ROTARY_CODE_5>;
+      rotary-code-6 = <ROTARY_CODE_6>;
+      /*rotary-code-array = <70 71 72 73 74>; */
+      rotary-code-array = <ROTARY_CODE_0 ROTARY_CODE_1 ROTARY_CODE_2 ROTARY_CODE_3 ROTARY_CODE_4 ROTARY_CODE_5 ROTARY_CODE_6>; /*need perf*/
+
+      /*according to: lradc 12*/
+      lradc-chan-array = <16>;
+      pin-num-array = <29 >;
+      pin-mfp-array = <0x1A>;
+
+      pinctrl-0 = <&anarotary_default>;
+      pinctrl-1 = <&anarotary_sleep>;
+      pinctrl-names = "default", "sleep";
+    };
+
+    gpiodet: gpiodet{
+      compatible = "actions,acts-gpiodet";
+
+      guitar-det-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;  /*GPIO23*/
+      mic-det-gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;    /*GPIO23*/
+      det-switch = <0>;         /* status switch */
+      poll-interval = <500>;    /* det time */
+      status = "disabled";
+    };
+
+	};
+};
+
+&vbus {
+	vbus-det-gpios  = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+};
+
+&sram0 {
+	reg = <0x21000400 DT_SIZE_K(159)>;
+};
+
+&uart0 {
+	current-speed = <3000000>;
+	status = "okay";
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-1 = <&uart0_sleep>;
+	pinctrl-names = "default", "sleep";	
+};
+
+&uart1 {
+	current-speed = <3000000>;
+	status = "okay";
+	pinctrl-0 = <&uart1_default>;
+	pinctrl-1 = <&uart1_sleep>;
+	pinctrl-names = "default", "sleep";	
+};
+
+&uart2 {
+	current-speed = <115200>;
+	status = "okay";
+	pinctrl-0 = <&uart2_default>;
+	pinctrl-1 = <&uart2_sleep>;
+	pinctrl-names = "default", "sleep";	
+};
+
+
+&linein{
+  det-gpios = <&gpio2 25 GPIO_ACTIVE_HIGH>;
+  det-switch = <0>;         /* status switch */
+  poll-interval = <500>;    /* det time */
+  status = "disabled";
+};
+
+&pdma {
+	status = "okay";
+};
+
+&vdma {
+	channel-start = <8>;
+	channel-virtual = <12>;
+	status = "okay";
+};
+
+&adc {
+  /* chx-input
+  * ADC_CH_INPUT0N      :1 << 0
+  * ADC_CH_INPUT0P      :1 << 1
+  * ADC_CH_INPUT0NP_DIFF:ADC_CH_INPUT0N | ADC_CH_INPUT0P
+  * ADC_CH_INPUT1N      :1 << 2
+  * ADC_CH_INPUT1P      :1 << 3
+  * ADC_CH_INPUT1NP_DIFF:ADC_CH_INPUT1N | ADC_CH_INPUT1P
+  * ADC_CH_INPUT2N      :1 << 4
+  * ADC_CH_INPUT2P      :1 << 5
+  * ADC_CH_INPUT2NP_DIFF:ADC_CH_INPUT2N | ADC_CH_INPUT2P
+  * ADC_CH_INPUT3N      :1 << 6
+  * ADC_CH_INPUT3P      :1 << 7
+  * ADC_CH_INPUT3NP_DIFF:ADC_CH_INPUT3N | ADC_CH_INPUT3P
+  * ADC_CH_DISABLE      :0
+  * ADC_CH_DMIC         :0xff
+  */
+  ch0-input = <3>;
+  ch1-input = <12>;
+  ch2-input = <32>;
+  ch3-input = <128>;
+  ch4-input = <0>;
+  ch5-input = <0>;
+  ch6-input = <0>;
+  ch7-input = <0>;
+  adc0prsu-en = <1>;
+  adc1prsu-en = <1>;
+  adc2prsu-en = <0>;
+  adc3prsu-en = <0>;
+  vmic0-use = <1>;
+  vmic1-use = <1>;
+  vmic2-use = <1>;
+  /* pinctrl-0 = <&adc_default>;*/
+  /* pinctrl-1 = <&adc_sleep>;*/
+  /* pinctrl-names = "default", "sleep";*/
+  status = "okay";
+};
+
+&dac {
+  amp-gpios = <&gpio1 5 GPIO_ACTIVE_HIGH>;   /*GPIO37*/
+  status = "okay";
+};
+
+&i2stx0 {
+  status = "okay";
+	mode = <0>;
+	srd-en = <0>;
+	gxmclk-src= <0>;
+	i2sclk-src = <0>;
+	format = <1>;
+	line = <0>;
+	chanel-number = <2>;
+	data-src= <0>;
+	bclk-width = <0>;
+	delay = <0>;
+	loopback-en = <0>;
+	pinctrl-0 = <&i2stx0_default>;
+  pinctrl-1 = <&i2stx0_sleep>;
+  pinctrl-names = "default", "sleep";
+};
+
+&i2stx1 {
+  status = "disabled";
+	mode = <0>;
+	srd-en = <0>;
+	gxmclk-src= <0>;
+	i2sclk-src = <0>;
+	format = <1>;
+	line = <0>;
+	chanel-number = <2>;
+	data-src= <0>;
+	bclk-width = <0>;
+	delay = <0>;
+	loopback-en = <0>;
+	pinctrl-0 = <&i2stx1_default>;
+  pinctrl-1 = <&i2stx1_sleep>;
+  pinctrl-names = "default", "sleep";
+};
+
+&i2srx0 {
+  status = "disabled";
+	mode = <1>;
+	srd-en = <0>;
+	gxmclk-src= <0>;
+	i2sclk-src = <2>;
+	format = <1>;
+	line = <0>;
+	chanel-number = <2>;
+	data-src= <0>;
+	bclk-width = <0>;
+	delay = <0>;
+	pinctrl-0 = <&i2srx0_default>;
+  pinctrl-1 = <&i2srx0_sleep>;
+  pinctrl-names = "default", "sleep";
+};
+
+&i2srx1 {
+  status = "disabled";
+	mode = <1>;
+	srd-en = <0>;
+	gxmclk-src= <0>;
+	i2sclk-src = <2>;
+	format = <1>;
+	line = <0>;
+	chanel-number = <2>;
+	data-src= <0>;
+	bclk-width = <0>;
+	delay = <0>;
+	pinctrl-0 = <&i2srx1_default>;
+  pinctrl-1 = <&i2srx1_sleep>;
+  pinctrl-names = "default", "sleep";
+};
+
+&mmc0 {
+	status = "okay";
+	clock-sel = <0>;
+	bus-width = <1>;
+	cd-gpios  = <&gpio1 2 GPIO_ACTIVE_LOW>;
+	rdelay = <0xa>;
+	wdelay = <0xa>;
+	mmcdisk0 {
+		compatible = "actions,sdmmc-disk";
+		status = "okay";
+	};
+	pinctrl-0 = <&mmc0_default>;
+	pinctrl-1 = <&mmc0_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&usb {
+	status = "okay";
+
+  config-mode = <2>; /* USB_HOST = 0, USB_DEVICE = 1, USB_BOTH = 2 */
+  usbh-vbus-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+
+	usbdisk0 {
+		compatible = "actions,usbh-disk";
+		status = "okay";
+	};
+  pinctrl-0 = <&usb_default>;
+	pinctrl-1 = <&usb_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&pwm0 {
+	use-program-mode;
+  /* pwm clock-source:
+   * 0 : RC32K
+   * 1 : HOSC <24MHz>
+   * 2 : RC64M
+   */
+
+  /* pwm clock-div:
+   * 0 : /1
+   * 1 : /2
+   * ......
+   * 255: /256
+   * 256: /512
+   * 257: /1024
+   * 258: /2048
+   * 259: /4096
+   * 260: /8192
+   * 261~511: reserved
+   * frequency = clock-source / clock-div
+   */
+	clock-source = <1>;
+	frequency = <1000000>;
+	pinctrl-0 = <&pwm0_default>;
+	pinctrl-1 = <&pwm0_sleep>;
+	pinctrl-names = "default", "sleep";
+	status = "okay";
+};
+
+&pwm2 {
+	clock-source = <1>;
+	frequency = <1000000>;
+	pinctrl-0 = <&pwm2_default>;
+	pinctrl-1 = <&pwm2_sleep>;
+	pinctrl-names = "default", "sleep";
+	status = "disabled";
+};
+
+&segled {
+	clock-source = <1>;
+	clock-pre-div = <1>;
+	clock-div = <3>;
+	bitmap-max = <56>;
+	icons-number = <8>;
+	items-number = <4>;
+	com-number = <7>;
+	com-type = <0>;
+	pinctrl-0 = <&segled_default>;
+	pinctrl-1 = <&segled_sleep>;
+	pinctrl-names = "default", "sleep";
+	status = "disabled";
+};
+
+&rtc0 {
+	status = "okay";
+};
+
+&alarm0 {
+	status = "okay";
+};
+
+&bluetooth {
+	status = "disabled";
+	bqbuart-id = <2>;
+};
+
+&battery {
+  /*LRADC1:5; LRADC2:6; LRADC3:7; LRADC4:8; LRADC5:9; LRADC6:10; LRADC7:11; LRADC8:12; LRADC9:13; LRADC10:14; LRADC11:15; LRADC12:16*/
+  batv-chan = <6>;
+  pinctrl-0 = <&lradc_default>;
+  pinctrl-1 = <&lradc_sleep>;
+  pinctrl-names = "default", "sleep";
+  status = "okay";
+};
+
+&charger {
+  default-charge-current = <1500>;
+  max-charge-current = <1500>;
+  isr-gpios = <&gpio0 28 GPIO_ACTIVE_HIGH>;
+  charge-enable-gpios = <&gpio4 1 GPIO_ACTIVE_HIGH>;
+  status = "okay";
+};
+
+&powerservice {
+ low-power-level = <7000000>;
+ critical-power-level = <6200000>;
+ boot-power-level = <6200000>;
+ recharge-level = <8250000>;
+ report-periods = <60000>;
+ status = "okay";
+};
+
+&led0{
+  status = "disabled";
+  pin-num = <47>;
+  pwm-num = <0xff>;
+  pwm-chan = <0xff>;
+  active-level = <1>;
+};
+
+&led1 {
+  status = "disabled";
+  pin-num = <53>;
+  pwm-num = <5>;
+  pwm-chan = <0>;
+  active-level = <1>;  
+};

@@ -1,0 +1,71 @@
+include: [base.yaml, pinctrl-device.yaml]
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      SPI controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      SPI controller reset bit in RMU Device module.  
+
+  use-tx-dma:
+    type: boolean
+    description:
+      SPI  tx use dma or not.
+  
+  cs-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of cs signal.
+
+  tx-dma-id:
+    type: int
+    description:
+      if use tx dma, dma destination select SPI FIFO, refence DMACTL.
+
+  tx-dma-chan:
+    type: int
+    description:
+      if use tx dma, dma channel select, 255 means allocated by dma driver.
+
+
+  use-rx-dma:
+    type: boolean
+    description:
+      SPI  rx use dma or not.
+  
+  rx-dma-id:
+    type: int
+    description:
+      if use rx dma, dma destination select SPI FIFO, refence DMACTL.
+
+  rx-dma-chan:
+    type: int
+    description:
+      if use rx dma, dma channel select, 255 means allocated by dma driver.
+
+  max-frequency:
+    type: int
+    description: |
+      Maximum data rate the SPI peripheral can be driven at, in Hz. This
+      property must be set at SoC level DTS files.
+
+  easydma-maxcnt-bits:
+    type: int
+    description: |
+      Maximum number of bits available in the EasyDMA MAXCNT register. This
+      property must be set at SoC level DTS files.
+
+  slave-init:
+    type: boolean
+    description: |
+      If set, the SPI controller will be initialized as a slave. This property
+      Default is enable.

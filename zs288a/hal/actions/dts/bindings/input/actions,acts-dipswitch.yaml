@@ -1,0 +1,86 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-dipswitch"
+
+properties:    
+  dipsw_code:
+    type: int
+    description:
+      DIPSWITCH CODE.
+
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+
+  lradc-chan:
+    type: int
+    description:
+      LRADC channel. 
+
+  pin-num:
+    type: int
+    description:
+      LRADC used gpio.
+      
+  pin-mfp:
+    type: int
+    description:
+      LRADC pin mfp value.
+
+  keymapsize:
+    type: int
+    description:
+      number of ADC key.
+
+  dipswitch-array:
+    type: array
+    description:
+      dipswitch code map.
+      
+  adcval-array:
+    type: array
+    description:
+      adc value map.
+
+  dipsw_system_vol:
+    type: int
+    description:
+      DipSwitch value.
+
+  dipsw_mic_vol:
+    type: int
+    description:
+      DipSwitch value.
+
+  dipsw_guitar_vol:
+    type: int
+    description:
+      DipSwitch value.
+
+  dipsw_mic_rvb:
+    type: int
+    description:
+      DipSwitch value.
+
+  dipsw_mic_bl:
+    type: int
+    description:
+      DipSwitch value.
+
+  dipsw_mic_hl:
+    type: int
+    description:
+      DipSwitch value.
+      
+
+
+        

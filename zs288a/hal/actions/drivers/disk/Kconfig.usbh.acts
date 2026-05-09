@@ -1,0 +1,27 @@
+# Copyright (c) 2023 Actions
+# SPDX-License-Identifier: Apache-2.0
+
+config DISK_DRIVER_USBH_ACTS
+	bool "USB host driver"
+	default y
+	depends on CHERRYUSB_HOST_MSC
+	help
+	  USB host driver.
+
+if DISK_DRIVER_USBH_ACTS
+
+config USBH_INIT_PRIORITY
+	int "Init priority"
+	default 90
+	help
+	  USB host controller driver initialization priority.
+
+config USBH_DISK_BUFFER_SIZE
+    int "USBH Msc Buffer Size for Alignment"
+    default 512
+
+module = USBH
+module-str = usbh
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # DISK_DRIVER_USBH_ACTS

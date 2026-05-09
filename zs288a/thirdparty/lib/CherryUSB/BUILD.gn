@@ -1,0 +1,44 @@
+
+# Copyright (C) 2025. Actions Corporation. All rights reserved.
+#import("//build/ohos.gni")
+import("cherryusb.gni")
+import("//kernel/liteos_m/liteos.gni")
+
+kernel_module("cherryusb") {
+  sources = CHERRYUSB_SRCS
+  include_dirs = CHERRYUSB_INC_DIRS
+  defines = CHERRYUSB_DEF
+  configs += [ ":cherryusb_private_config" ]
+  deps = [
+  ]
+}
+
+config("public") {
+  include_dirs = CHERRYUSB_INC_DIRS
+  defines = CHERRYUSB_DEF
+}
+
+config("cherryusb_private_config") {
+  include_dirs = [
+    "//kernel/liteos_m/kernel/include",
+    "//kernel/liteos_m/kernel/include/los",
+    "//kernel/liteos_m/kernel/arch/include/",
+    "//kernel/liteos_m/utils/include",
+    "//utils/native/base/include",
+    "//third_party/bounds_checking_function/include",
+  ]
+  
+  cflags = [
+    "-Wall",
+    "-Wextra", 
+    "-Wno-unused-parameter",
+    "-Wno-sign-compare",
+    "-fno-strict-aliasing",
+  ]
+
+  cflags += [
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-common",
+  ]
+}

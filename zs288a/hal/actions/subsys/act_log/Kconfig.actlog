@@ -1,0 +1,106 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2024 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config ACTLOG_COMPILE_LEVEL
+	int "Default actlog compile level"
+	default 3
+	range 0 4
+	help
+	  Sets log level for modules which don't specify it explicitly. When
+	  set to 0 it means log will not be activated for those modules.
+	  Levels are:
+
+	  - 0 OFF, do not write by default
+	  - 1 ERROR, default to only write LOG_LEVEL_ERR
+	  - 2 WARNING, default to write LOG_LEVEL_WRN
+	  - 3 INFO, default to write LOG_LEVEL_INFO
+	  - 4 DEBUG, default to write LOG_LEVEL_DBG	
+
+config ACTLOG_COMPILE_MODULE_LEVEL
+	bool "Enable actlog compile by module level"
+	default n
+	help
+	  Enable actlog compile by module level or not  	
+
+config ACTLOG_USE_NANOLOG
+	bool "Enable nanolog replace normal log in actlog"
+	default n
+	help
+	  Enable nanolog replace normal log in actlog  	  
+
+config ACTLOG_SHOW_FUNCTION
+	bool "Enable show functions in actlog"
+	default n
+	help
+	  Enable show functions in actlog  
+
+config ACTLOG_SHOW_TIMESTAMP
+	bool "Enable show timestamp in actlog"
+	default n
+	help
+	  Enable show timestamp in actlog 
+
+config ACTLOG_SHOW_RTC
+	bool "Enable show RTC TIMER in actlog"
+	default n
+	help
+	  Enable show RTC TIMER in actlog  
+
+config ACTLOG_OUTPUT_USER
+	bool "Enable actlog output to user-defined flow"
+	default n
+	help
+	  Enable actlog output to user-defined flow
+
+config ACTLOG_LOG_FRONT_COMPACT
+	bool "Enable actlog front data compact"
+	default y
+	help
+	  Enable actlog front compact encoder
+	  
+config ACTLOG_LOG_FRONT_COMPACT_FILTER
+	bool "Enable actlog front data compact filter"
+	depends on ACTLOG_LOG_FRONT_COMPACT
+	default n
+	help
+	  Enable actlog front compact encoder filter
+
+config ACTLOG_LINEBUF_SIZE
+	int "Default actlog line buf size"
+	default 256
+	help
+		Default actlog line buf size	
+
+config ACTLOG_FMT_DATA_SIZE
+	int "Default actlog vsnprintk max buf size"
+	default 128
+	help
+		Default actlog vsnprintk max buf size				
+
+config ACTLOG_PRINT_DROP_COUNT
+	bool "Enable actlog output drop count"
+	default n
+	help
+	  Enable actlog output drop count
+
+config ACTLOG_TEST
+	bool "Enable actlog test"
+	depends on ACTDBG_REF
+	default n
+	help
+	  Enable actlog test
+#import kconfig template
+#specify module name
+module = ACTLOG2
+
+#specify module name str
+module-str = logging_actlog
+
+#import kconfig template
+rsource "./Kconfig.template.actlog_config"
+  					

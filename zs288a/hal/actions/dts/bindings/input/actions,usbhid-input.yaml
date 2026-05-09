@@ -1,0 +1,10 @@
+description: |
+  Actions Acts family INPUT.
+
+compatible: "actions,usbhid-input"
+
+properties:
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.

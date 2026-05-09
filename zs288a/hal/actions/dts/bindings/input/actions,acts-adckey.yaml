@@ -1,0 +1,45 @@
+description: |
+  Actions Acts family INPUT.
+
+compatible: "actions,acts-adckey"
+
+properties:    
+  lradc-chan:
+    type: int
+    description:
+      LRADC chan.   
+      
+  pin-num:
+    type: int
+    description:
+      LRADC used gpio.
+      
+  pin-mfp:
+    type: int
+    description:
+      LRADC pin mfp value.
+
+  keymapsize:
+    type: int
+    description:
+      number of ADC key.
+
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+      
+  keycode-array:
+    type: array
+    description:
+      LRADC pin mfp.
+      
+  adcval-array:
+    type: array
+    description:
+      LRADC pin mfp.

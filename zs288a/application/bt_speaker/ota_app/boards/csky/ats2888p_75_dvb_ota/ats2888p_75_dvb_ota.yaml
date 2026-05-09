@@ -1,0 +1,15 @@
+identifier: ats2888p_75_dvb_ota
+name: ats2888p_75_dvb_ota
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+  - xtools
+ram: 872
+supported:
+  - nor
+testing:
+  ignore_tags:
+    - spinand
+    - emmc    

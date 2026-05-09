@@ -1,0 +1,82 @@
+manifest:
+  projects:
+
+  - name: cmsis
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_HAL_CMSIS
+    revision: 4b96cbb174678dcd3ca86e11e1f24bc5f8726da0
+    path: thirdparty/hal/cmsis
+
+  - name: fatfs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_FATFS
+    revision: DEV_SYS_PLAT
+    path: thirdparty/fs/fatfs
+    groups:
+      - fs
+
+  - name: mbedtls
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_MBEDTLS
+    revision: upstream_v3.7.0
+    path: thirdparty/crypto/mbedtls
+
+  - name: segger
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_DBG_SEGGER
+    revision: 4bfaf28a11c3e5ec29badac744fab6d2f342749e
+    path: thirdparty/debug/segger
+
+  - name: tinycrypt
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_TINYCRYPT
+    revision: DEV_SYS_PLAT
+    path: thirdparty/crypto/tinycrypt
+
+  - name: littlefs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_LITTLEFS
+    revision: ca583fd297ceb48bced3c2548600dc615d67af24
+    path: thirdparty/fs/littlefs
+    groups:
+      - fs
+
+  - name: lvgl
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_LVGL
+    revision: DEV_FALCON_PLT_3.4
+    path: thirdparty/lib/gui/lvgl
+
+  - name: picolibc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_PICOLIBC
+    revision: d07c38ff051386f8e09a143ea0a6c1d6d66dd1d8
+    path: thirdparty/lib/picolibc
+
+  - name: hal_nordic
+    url: ssh://192.168.4.4:29418/ZH/actions/hal_nordic
+    revision: a1c3e0fbaafda091139b8744becd4853ada2f747
+    path: thirdparty/hal/nordic
+
+  - name: fastlz
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FastLZ
+    revision: master
+    path: hal/actions/lib/fastlz
+
+  - name: act_log
+    url: ssh://192.168.4.4:29418/CD/actions/ACTS_LIB_LOG
+    revision: master
+    path: hal/actions/subsys/act_log
+
+  - name: cherryusb
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_LIB_USB
+    revision: 1.4_FALCON_PLAT_3.4
+    path: thirdparty/lib/CherryUSB
+
+  - name: rpmsg_lite
+    url: ssh://192.168.4.4:29418/ZH/actions/ACTS_LIB_RPMSG_LITE
+    revision: master
+    path: thirdparty/lib/rpmsg_lite
+
+  - name: hal_actions
+    url: ssh://192.168.4.4:29418/ZH/actions/hal_actions
+    revision: DEV_SYS_PLAT
+    path: hal/actions
+
+  - name: bootloader
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_BOOT_LOADER
+    revision: DEV_SYS_PLAT
+    path: bootloader
+

@@ -1,0 +1,14 @@
+identifier: hal_ats2888_dvb
+name: hal_ats2888_dvb
+type: mcu
+arch: csky
+toolchain:
+  - zephyr
+  - xtools
+ram: 872
+supported:
+  - nor
+testing:
+  ignore_tags:
+    - spinand
+    - emmc    

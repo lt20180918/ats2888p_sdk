@@ -1,0 +1,94 @@
+description: |
+  When the USB controller configuration is set to "host" or "both" mode, the USB device is already enabled for host functionality. This requires opening the usbdisk configuration item.
+  - Enable USB host functionality
+  - Configure the USB storage device
+
+compatible: "actions,dwc2-usb"
+
+include: [base.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  phy-clock-id:
+    type: int
+    description:
+      This bit also controls the HCLK for accessing the USBPHY registers.
+
+  dwc-hclock-id:
+    type: int
+    description:
+      USB DWC HCLK Enable bit.
+
+  pmu-hclock-id:
+    type: int
+    description:
+      USB PMU HCLK Enable bit.
+
+  dphy-reset-id:
+    type: int
+    description:
+      DPHY reset control ID. Controls the reset state of the DPHY (Display PHY) interface.
+
+  phy-reset-id:
+    type: int
+    description:
+      PHY reset control ID. Controls the reset state of the PHY (Physical layer) interface, typically for communication interfaces like USB or Ethernet.
+
+  dwc-reset1-id:
+    type: int
+    description:
+      DWC (DesignWare Core) reset control ID 1. Controls the reset state of the second instance of the DWC IP core, often used for USB or other high-speed interfaces.
+
+  dwc-reset0-id:
+    type: int
+    description:
+      DWC (DesignWare Core) reset control ID 0. Controls the reset state of the first instance of the DWC IP core, often used for USB or other high-speed interfaces.
+
+  vdd_en:
+    type: int
+    description:
+      DWC IP VDD power enable control. When set high, enables the main power supply for the DWC IP core. Corresponds to GPIO pin 7.
+
+  vdd_pd:
+    type: int
+    description:
+      DWC IP VDD power down control. When set low, puts the DWC IP core into a power-down state. Corresponds to GPIO pin 6.  
+
+  config-mode:
+    type: int
+    description: |
+      Configuration option for the USB controller's operating mode. Possible values are:
+      - 0 (Host Mode): The controller operates as a USB host.
+      - 1 (Device Mode): The controller operates as a USB device.
+      - 2 (Dual Role Mode): Supports dynamic role switching, automatically switching between host and device roles based on the connected device.
+
+  hotplug-detect-mode:
+    type: int
+    description: |
+      Configuration option for the USB controller's hotplug detection method. Possible values are:
+      - 0 (DPDM Detection): Uses D+/D- pins (Data Plus/Data Minus) for hotplug detection.
+      - 1 (VBUS Detection): Uses the VBUS (Power) line for hotplug detection.
+
+  usbh-vbus-gpios:
+    type: phandle-array
+    description:
+      GPIO pin used to control the USB Host VBUS power switch.
+
+  dpdm-switch-gpios:
+      type: phandle-array
+      description:
+        GPIO pin used to control the DPDM (Differential Pair Data Mode)
+        switch between host and device mode. 
+
+  "#gpio-cells":
+    type: int
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

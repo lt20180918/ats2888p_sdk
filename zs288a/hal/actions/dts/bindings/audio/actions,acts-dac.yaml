@@ -1,0 +1,62 @@
+
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions family AUDIO DAC.
+
+compatible: "actions,acts-dac"
+
+properties:
+  reg:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      AUDIO DAC controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      AUDIO DAC controller reset bit in RMU Device module.
+
+  amp-gpios:
+    type: phandle-array
+    description:
+      AUDIO extern pa enable.
+
+  ear-gpios:
+    type: phandle-array
+    description:
+      AUDIO extern headset enable.
+
+  dac0-data-src:
+    type: int
+    description:
+      AUDIO dac0 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  dac1-data-src:
+    type: int
+    description:
+      AUDIO dac1 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  dac-powerperf:
+    type: int
+    description:
+      AUDIO dac power performance mode selection.
+        func               val
+        0-LOW
+        1-HIGH
+        Default-1

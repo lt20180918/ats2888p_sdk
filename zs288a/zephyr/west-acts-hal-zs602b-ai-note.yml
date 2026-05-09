@@ -1,0 +1,91 @@
+manifest:
+  projects:
+
+  - name: bootloader
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_BOOT_LOADER
+    revision: ZS602B_dev
+    path: bootloader
+
+  - name: hal_actions
+    url: ssh://192.168.4.4:29418/ZH/actions/hal_actions
+    revision: DEV_BU2_Cherry_usb
+    path: hal/actions
+
+  - name: fastlz
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FastLZ
+    revision: master
+    path: hal/actions/lib/fastlz
+
+  - name: act_log
+    url: ssh://192.168.4.4:29418/CD/actions/ACTS_LIB_LOG
+    revision: master
+    path: hal/actions/subsys/act_log
+
+  - name: usb
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_USB
+    revision: FALCON_dev_v3.4
+    path: hal/actions/subsys/usb
+
+  - name: cmsis
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_HAL_CMSIS
+    revision: 4b96cbb174678dcd3ca86e11e1f24bc5f8726da0
+    path: thirdparty/hal/cmsis
+
+  - name: hal_nordic
+    url: ssh://192.168.4.4:29418/ZH/actions/hal_nordic
+    revision: a1c3e0fbaafda091139b8744becd4853ada2f747
+    path: thirdparty/hal/nordic
+
+  - name: mbedtls
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_MBEDTLS
+    revision: upstream_v3.7.0
+    path: thirdparty/crypto/mbedtls
+
+  - name: tinycrypt
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_TINYCRYPT
+    revision: DEV_SYS_PLAT
+    path: thirdparty/crypto/tinycrypt
+
+  - name: segger
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_DBG_SEGGER
+    revision: 4bfaf28a11c3e5ec29badac744fab6d2f342749e
+    path: thirdparty/debug/segger
+
+  - name: fatfs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_FATFS
+    revision: DEV_SYS_PLAT
+    path: thirdparty/fs/fatfs
+    groups:
+      - fs
+
+  - name: littlefs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_LITTLEFS
+    revision: ca583fd297ceb48bced3c2548600dc615d67af24
+    path: thirdparty/fs/littlefs
+    groups:
+      - fs
+
+  - name: cherryusb
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_LIB_USB
+    revision: 1.4_FALCON_PLAT_3.4
+    path: thirdparty/lib/CherryUSB
+
+  - name: lvgl
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_LVGL
+    revision: ZS308B_dev_lvgl_v9
+    path: thirdparty/lib/gui/lvgl
+
+  - name: picolibc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_PICOLIBC
+    revision: d07c38ff051386f8e09a143ea0a6c1d6d66dd1d8
+    path: thirdparty/lib/picolibc
+
+  - name: rpc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_RPC
+    revision: ZS602B_dev
+    path: thirdparty/lib/rpc
+
+  - name: unisoc_rpc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_UNISOC_CORE_ACCESS
+    revision: ZS602B_dev
+    path: thirdparty/lib/rpc/unisoc_rpc

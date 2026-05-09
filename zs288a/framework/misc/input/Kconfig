@@ -1,0 +1,61 @@
+# Kconfig - Actions input menager
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig INPUT
+	bool
+	prompt "Input"
+	default n
+	help
+	This option enables actions input 
+
+config INPUT_POINTER
+	bool
+	prompt "INPUT Pointer Support"
+	default n
+	help
+	This option enables actions input pointer.
+
+
+config INPUT_KEYPAD
+	bool
+	prompt "INPUT KEYPAD Support"
+	default n
+	help
+	This option enables actions input keypad.
+
+config INPUT_MUTIPLE_CLICK
+	bool
+	prompt "INPUT mutiple click Support"
+	default n
+	help
+	This option enables actions input manager.
+
+config INPUT_DIPSW
+	bool
+	prompt "INPUT KEYPAD Support"
+	depends on INPUT_DEV_ACTS_DIP_SWITCH
+	default n
+	help
+	This option enables actions input keypad.
+
+config INPUT_DIG_ROTARY
+	bool
+	prompt "INPUT DIGITAL ROTARY Support"
+	depends on INPUT_DEV_ACTS_DIG_ROTARY
+	default n
+	help
+	This option enables actions input digital rotary.
+
+config INPUT_ANA_ROTARY
+	bool
+	prompt "INPUT ANALOG ROTARY Support"
+	depends on INPUT_DEV_ACTS_ANA_ROTARY
+	default n
+	help
+	This option enables actions input analog rotary.
+

@@ -1,0 +1,7 @@
+name: hal_acts
+build:
+  cmake: .
+  kconfig: ./Kconfig
+  settings:
+    soc_root: .
+    dts_root: .

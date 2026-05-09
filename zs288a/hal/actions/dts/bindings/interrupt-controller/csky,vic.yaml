@@ -1,0 +1,21 @@
+description: CSKY VIC (Nested Vectored Interrupt Controller)
+
+compatible: "csky,vic"
+
+include: [interrupt-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  csky,num-irq-priority-bits:
+    required: true
+    type: int
+    description: number of bits of IRQ priorities
+
+  "#interrupt-cells":
+    const: 2
+
+interrupt-cells:
+  - irq
+  - priority

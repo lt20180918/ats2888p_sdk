@@ -1,0 +1,52 @@
+# Copyright (c) 2020 Actions Technology Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig SENSOR_DRV
+	bool "Sensor drivers"
+	depends on I2C
+	help
+	  Enable sensor drivers
+
+if SENSOR_DRV
+
+config SENSOR_DRV_WORKQUEUE
+	bool "Sensor standalone work queue"
+	help
+	  This option is used to enable the sensor work queue.
+
+config SENSOR_DRV_WORKQUEUE_STACK_SIZE
+	int "Sensor workqueue stack size"
+	depends on SENSOR_DRV_WORKQUEUE
+	default 1280
+	help
+	  This option is used to set sensor work queue stack size.
+
+config SENSOR_DRV_WORKQUEUE_PRIORITY
+	int "Sensor workqueue priority"
+	depends on SENSOR_DRV_WORKQUEUE
+	default 1
+	help
+	  This option is used to set sensor work queue priority.
+
+config SENSOR_DRV_I2C_GPIO_SIMULATOR
+	bool "Sensor I2C GPIO simulate"
+	help
+	  This option is used to enable the I2C GPIO simulate.
+
+config SENSOR_DRV_WEAR_SPT5111
+	bool "Wearing Detector SPT5111"
+	help
+	  This option is used to enable the wearing detector SPT5111.
+
+config SENSOR_DRV_ALS_MT3211
+	bool "Ambient Light Sensor MT3211"
+	help
+	  This option is used to enable the ambient light sensor MT3211.
+
+config SENSOR_DRV_PS_W2101
+	bool "Proximity Sensor W2101"
+	help
+	  This option is used to enable the proximity estimation sensor W2101
+	  by an infrared light to digital converter.
+
+endif # SENSOR_DRV

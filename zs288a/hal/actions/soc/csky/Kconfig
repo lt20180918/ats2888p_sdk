@@ -1,0 +1,15 @@
+# General options signifying CPU capabilities of CSKY SoCs
+
+# Copyright (c) 2018 Nordic Semiconductor ASA.
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY
+	string
+	default "actions"
+
+config SOC_FAMILY_ACTS
+	bool
+	#select HAS_SEGGER_RTT
+	select BUILD_OUTPUT_HEX
+
+

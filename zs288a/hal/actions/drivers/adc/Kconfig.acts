@@ -1,0 +1,35 @@
+# ADC configuration options
+
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+config ADC_ACTS_FALCON
+	bool "Actions falcon ADC driver"
+	default n
+	help
+	  Support the ADC functions for the Actions Falcon chipset.	  
+
+config ADC_ACTS_EAGLE
+	bool "Actions eagle ADC driver"
+	default n
+	help
+	  Support the ADC functions for the Actions Eagle chipset.	  
+
+config PMUADC_NAME
+	string "PMU ADC Driver's name"
+	depends on ADC_ACTS_FALCON
+	default "PMUDAC_0"
+
+config ADC_ACTS_ALWAYS_ON
+	bool "Actions ADC function always on"
+	depends on ADC_ACTS_FALCON || ADC_ACTS_EAGLE
+	default n
+	help
+	  Always enable ADC function in normal stage.
+	  
+config PMUADC_SARADC_VREF_SEL
+	int "select saradc vref"
+	range 0 1
+	default 1
+	help
+	  select saradc vref. 0:PMU vref, 1:saradc internal vref.

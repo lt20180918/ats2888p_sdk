@@ -1,0 +1,28 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&dvfs {
+	compatible = "actions,acts-dvfs-v1";
+
+	#define DVFS_LEVEL_S2                 10
+	#define DVFS_LEVEL_SYS                20
+	#define DVFS_LEVEL_NORMAL             30
+	#define DVFS_LEVEL_PERFORMANCE        40
+	#define DVFS_LEVEL_MID_PERFORMANCE    50
+	#define DVFS_LEVEL_HIGH_PERFORMANCE   60
+	#define DVFS_LEVEL_ULTRA_PERFORMANCE  70
+
+	dvfs-level-num = <7>;
+	level-id-array = <DVFS_LEVEL_S2 DVFS_LEVEL_SYS DVFS_LEVEL_NORMAL DVFS_LEVEL_PERFORMANCE DVFS_LEVEL_MID_PERFORMANCE DVFS_LEVEL_HIGH_PERFORMANCE DVFS_LEVEL_ULTRA_PERFORMANCE>;
+	cpu-freq-array = <15 32 69 121 200 252 336>;
+
+	dsp-dvfs-level-num = <7>;
+	dsp-level-id-array = <DVFS_LEVEL_S2 DVFS_LEVEL_SYS DVFS_LEVEL_NORMAL DVFS_LEVEL_PERFORMANCE DVFS_LEVEL_MID_PERFORMANCE DVFS_LEVEL_HIGH_PERFORMANCE DVFS_LEVEL_ULTRA_PERFORMANCE>;
+	dsp-freq-array = <32 100 168 199 203 336 504>;
+
+	dvfs-fade-step;
+	status = "okay";
+};

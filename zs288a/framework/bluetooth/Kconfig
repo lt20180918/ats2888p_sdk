@@ -1,0 +1,116 @@
+# Kconfig - ACTIONS primitive options for sdk version 2.0
+
+#
+# Copyright (c) 2015 Intel Corporation
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+if ACTIONS_FRAMEWORK
+
+config BT_STACK
+	bool
+	prompt "Blutooth Stack Support"
+    select BLUETOOTH_PORTING
+	select ACTS_TRANSCODE
+	default n
+	help
+	This option enables actions Blutooth Stack.
+
+rsource "bt_stack/Kconfig"
+
+menuconfig BLUETOOTH
+	bool
+	prompt "BlueTooth"
+	default n
+	help
+	This option enables actions bluetooth funcion.
+
+config BT_SERVICE
+	bool
+	prompt "Blutooth Service Support"
+	select THREAD_TIMER
+	default n
+	help
+	This option enables actions Blutooth service.
+
+config BTSRV_PRIORITY
+    int
+    prompt "bt Service Thread Priority"
+    default 2
+    depends on BT_SERVICE
+    help
+    This option set bt thread priority 
+
+config BT_SERVICE_PTS
+	bool "BT Service PTS"
+	default n
+	depends on BT_SERVICE
+	help
+	This option enable BT service pts test for profiles
+
+config BTSRV_STACKSIZE
+    int
+    prompt "bt Service Thread Stack Size"
+    default 1536
+    depends on BT_SERVICE
+    help
+    This option set stack size for bt service thread
+
+
+config SNOOP_LINK_TWS
+	bool "Enable bluetooth snoop link TWS"
+	#depends on TWS
+	default n
+	help
+	Support bluetooth snoop link TWS.    
+
+config BT_GMAS_SERVICE
+	bool
+	prompt "BT LE GMAS Service Support"
+	depends on BT_MANAGER
+	default n
+	help
+	  This option enables bt le gmas service.
+
+config BT_GMAS_SERVICE_UGG
+	bool
+	prompt "BT LE GMAS Service UGG role Support"
+	depends on BT_GMAS_SERVICE
+	default n
+	help
+	  This option enables bt le gmas service ugg role.
+
+config BT_GMAS_SERVICE_UGT
+	bool
+	prompt "BT LE GMAS Service UGT role Support"
+	depends on BT_GMAS_SERVICE
+	default n
+	help
+	  This option enables bt le gmas service ugt role.
+
+config BT_GMAS_SERVICE_BGS
+	bool
+	prompt "BT LE GMAS Service BGS role Support"
+	depends on BT_GMAS_SERVICE
+	default n
+	help
+	  This option enables bt le gmas service bgs role.
+config BT_GMAS_SERVICE_BGR
+	bool
+	prompt "BT LE GMAS Service BGR role Support"
+	depends on BT_GMAS_SERVICE
+	default n
+	help
+	  This option enables bt le gmas service bgr role.
+endif #ACTIONS_FRAMEWORK

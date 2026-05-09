@@ -1,0 +1,77 @@
+# CMU configuration options
+
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+config CMU_ACTS_FALCON
+	bool "Actions falcon CMU driver"
+	depends on SOC_SERIES_FALCON
+	default y
+	help
+	  Support the CMU functions for the Actions Falcon chipset.	  
+
+config CMU_ACTS_EAGLE
+	bool "Actions eagle CMU driver"
+	depends on SOC_SERIES_EAGLE
+	default y
+	help
+	  Support the CMU functions for the Actions eagle chipset.	  
+	  
+config CMU_ACTS_HOSC_AMPLMT_EN
+	bool "Actions falcon CMU enable HOSC Amplitude adjust"
+	depends on CMU_ACTS_FALCON
+	default y
+	help
+	  Support the CMU HOSC Amplitude adjust.
+
+config CMU_ACTS_HOSC_AMPLMT
+	int "Actions falcon CMU HOSC Amplitude Level"
+	depends on CMU_ACTS_HOSC_AMPLMT_EN
+	range 0 3
+	default 3
+	help
+	  HOSC Amplitude Level for falcon. 00:450mv; 01:500mv; 10:550mv; 11:600mv.	  
+
+config CMU_ACTS_LOSC_IDX_MIN
+	int "Actions falcon CMU LOSC calibration index min"
+	range 0 31
+	default 0
+	help
+	  LOSC calibration cap index min, multiply by 0.8 to pF.	
+
+config CMU_ACTS_LOSC_IDX_MAX
+	int "Actions falcon CMU LOSC calibration index max"
+	range 0 31
+	default 28
+	help
+	  LOSC calibration cap index max, multiply by 0.8 to pF.		  
+
+config CMU_ACTS_LOSC_CAL_CYCLE_CNT
+	int "Actions falcon CMU LOSC calibration cycle count"
+	default 200
+	help
+	  LOSC calibration process cycle count.	
+	  
+config CMU_ACTS_LOSC_CAL_DELAY_US
+	int "Actions falcon CMU LOSC calibration delay us after cap setting"
+	default 1000
+	help
+	  LOSC calibration delay us after cap setting.		 
+
+config CMU_ACTS_LOSC_READY_TIMEOUT_MS
+	int "Actions falcon CMU LOSC calibration wait LOSC ready timeout ms"
+	default 1000
+	help
+	  LOSC calibration wait LOSC ready timeout ms.		  
+	  
+config CMU_ACTS_LOSC_CAL_TARGET_OFFSET
+	int "Actions falcon CMU LOSC calibration target offset"
+	default 32
+	help
+	  LOSC calibration target offset,unit is 0.01Hz.
+	  
+config CMU_ACTS_LOSC_USE_EXTERN_RES
+	bool "Actions falcon CMU losc use extern 10M resistor"
+	default n
+	help
+	  losc use extern 10M resistor or not.

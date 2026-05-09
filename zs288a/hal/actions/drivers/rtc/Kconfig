@@ -1,0 +1,75 @@
+# Kconfig - RTC configuration options
+#
+#
+# Copyright (c) 2015 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+#
+# Actions Real-Time Clock (RTC) options
+#
+
+config RTC_ACTS
+	bool "Actions SoC RTC Driver"
+	depends on SOC_FAMILY_ACTS
+	default n
+	help
+	Build Actions SoC RTC driver.
+
+config RTC_0_NAME
+	string "RTC0 Driver's name"
+	depends on RTC_ACTS
+	default "RTC_0"
+
+config ALARM8HZ_ACTS
+	bool "Actions SoC ALARM 8HZ Driver"
+	depends on SOC_FAMILY_ACTS
+	default n
+	help
+	Build Actions SoC Alarm 8HZ driver.
+
+config ALARM8HZ_0_NAME
+	string "ALARM8HZ Driver's name"
+	depends on ALARM8HZ_ACTS
+	default "ALARM8HZ_0"
+	
+config RTC_CLK_SOURCE                    
+	int "RTC clock source select"
+	depends on RTC_ACTS
+	default 2
+	help
+	Select RTC clock source, refs to enum acts_rtc_clock_src.
+	
+config RTC_ENABLE_CALIBRATION              
+	bool "eanble The RTC clock calibration in power off"
+	depends on RTC_ACTS
+	default n
+	help
+	Enable RTC clock calibration in power off.
+	
+config RTC_IRQ_PRI
+	int
+	prompt "rtc irq priority config"
+	default 0
+	help
+	config rtc irq priority.	
+	  
+config RTC_BACKUP_TIME_FUNCTION_EN
+	bool "backup RTC time when poweroff"
+	depends on RTC_ACTS
+	default n
+	help
+	Enable or Disable RTC time backup when poweroff.
+	
+config RTC_BACKUP_TIME_NVRAM_NAME
+	string "rtc backup time item name save in nvram"
+	depends on RTC_BACKUP_TIME_FUNCTION_EN
+	default "RTC_BAKTIME"
+	
+config LOSC_CAP_DEFAULT
+	int
+	prompt "LOSCI/LOSCO capacitance default value"
+	default 19
+	help
+	config LOSCI/LOSCO cap default, from 0 to 0x1F, pF is this value multi 0.8.		

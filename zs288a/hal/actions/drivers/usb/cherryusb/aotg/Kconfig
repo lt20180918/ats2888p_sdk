@@ -1,0 +1,48 @@
+# Kconfig - USB aotg configuration options
+
+#
+# Copyright (c) 2024
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config USB_AOTG_DC_FS
+	bool
+	prompt "Actions USB Controller (full-speed)"
+	default n
+	help
+	  Actions USB Controller Driver (full-speed).
+
+config USB_AOTG_OTG_IRQ_PRIO
+    int
+    default 2
+    help
+       IRQ priority of USB Device.
+
+config USB_AOTG_DC_DMA
+	bool
+	prompt "Actions USB Device Controller Driver DMA Support"
+	default n
+	help
+	  Actions OTG USB Device Controller Driver DMA Support.
+
+config USB_AOTG_HC_DMA
+	bool
+	prompt "Actions USB Host Controller Driver DMA Support"
+	default n
+	help
+	  Actions OTG USB Host Controller Driver DMA Support.
+
+config USB_DMA_BUSID
+    int
+    prompt "Busids currently supported using DMA transfers"
+    default 0
+    help
+        Busids currently supported using DMA transfers.
+
+config USB_CDC_BUSID
+    int
+    prompt "Current busid used by the CDC class"
+    default 0
+    help
+        Current busid used by the CDC class.

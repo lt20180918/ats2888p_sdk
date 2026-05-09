@@ -1,0 +1,40 @@
+# Copyright (c) 2016 Linaro Limited
+# SPDX-License-Identifier: Apache-2.0
+
+# Kconfig symbols common to Eagle  series
+
+config SOC_SERIES_EAGLE
+	bool "EAGLE Series MCU"
+	select ARCH_CSKY
+	select HAS_PM
+	select SOC_FAMILY_ACTS
+	help
+	  Enable support for EAGLE  MCU series
+
+
+if SOC_SERIES_EAGLE
+
+config HOSC_CLK_MHZ
+	int "HOSC Clock (MHz)"
+
+rsource "Kconfig.defconfig.eagle*"
+
+config SOC_SERIES
+	default "eagle"
+
+config WAKEUP_DC5VLV_ENABLE
+	bool
+	prompt "enable dc5v low voltage wakeup from deep sleep"
+	default n
+	help
+		enable dc5v low voltage wakeup when deep sleep	
+		
+config WAKEUP_DC5VLV_LEVEL
+	int 
+	depends on WAKEUP_DC5VLV_ENABLE
+	prompt "DC5V low voltage level to wakeup from deep sleep"	
+	default 2
+	help  
+		DC5V low voltage level to wakeup from deep sleep
+
+endif # SOC_SERIES_EAGLE

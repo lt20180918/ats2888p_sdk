@@ -1,0 +1,171 @@
+manifest:
+  projects:
+  - name: cmsis
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_HAL_CMSIS
+    revision: 4b96cbb174678dcd3ca86e11e1f24bc5f8726da0
+    path: thirdparty/hal/cmsis
+
+  - name: fatfs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_FATFS
+    revision: 70a8b2872d9c644c8717f4ae855f52fe7ebb3d1b
+    path: thirdparty/fs/fatfs
+    groups:
+    - fs
+
+  - name: mbedtls
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_MBEDTLS
+    revision: d21a95d163346fcd41bf8e9c920be6e50521b4b2
+    path: thirdparty/crypto/mbedtls
+
+  - name: segger
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_DBG_SEGGER
+    revision: 4bfaf28a11c3e5ec29badac744fab6d2f342749e
+    path: thirdparty/debug/segger
+
+  - name: tinycrypt
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_CRYPTO_TINYCRYPT
+    revision: f33713ced2fbf390d4b902d5ae6a8ebef767c496
+    path: thirdparty/crypto/tinycrypt
+
+  - name: littlefs
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FS_LITTLEFS
+    revision: ca583fd297ceb48bced3c2548600dc615d67af24
+    path: thirdparty/fs/littlefs
+    groups:
+    - fs
+
+  - name: lvgl
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_LVGL
+    revision: a775e56942ed44d21b1951a99736c981f5a90ef4
+    path: thirdparty/lib/gui/lvgl
+
+  - name: picolibc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_PICOLIBC
+    revision: d07c38ff051386f8e09a143ea0a6c1d6d66dd1d8
+    path: thirdparty/lib/picolibc
+
+  - name: hal_nordic
+    url: ssh://192.168.4.4:29418/ZH/actions/hal_nordic
+    revision: a1c3e0fbaafda091139b8744becd4853ada2f747
+    path: thirdparty/hal/nordic
+
+  - name: fastlz
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_FastLZ
+    revision: master
+    path: hal/actions/lib/fastlz
+
+  - name: act_log
+    url: ssh://192.168.4.4:29418/CD/actions/ACTS_LIB_LOG
+    revision: master
+    path: hal/actions/subsys/act_log 
+
+  - name: cherryusb
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_LIB_USB
+    revision: 1.4_FALCON_PLAT_3.4
+    path: thirdparty/lib/CherryUSB
+
+  - name: hal_actions
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_HAL_ACTIONS
+    revision: ZS510B_dev
+    path: hal/actions
+
+  - name: bootloader
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_BOOT_LOADER
+    revision: DEV_SYS_PLAT
+
+  - name: base
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_FRAMEWORK_BASE
+    revision: bcc9ae55b774c592e8454765d8fc812f945b5884
+    path: framework/base
+
+  - name: ota
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_OTA
+    revision: ZS510B_dev
+    path: framework/ota
+
+  - name: audio
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_AUDIO
+    revision: ZS510B_dev
+    path: framework/audio
+
+  - name: media
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_MEDIA_BASE
+    revision: ZS510B_dev
+    path: framework/media
+
+  - name: bluetooth
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_BLUETOOTH
+    revision: ZS510B_dev
+    path: framework/bluetooth
+
+  - name: libbt_stack
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_BTSTACK
+    revision: ZS510B_dev
+    path: framework/bluetooth/bt_stack/libbt_stack
+
+  - name: libbt_service
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_BTSERVICE
+    revision: ZS510B_dev
+    path: framework/bluetooth/bt_service/libbt_service
+
+  - name: angpp
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_ANGPP
+    revision: ZS510B_dev
+    path: framework/angpp
+
+  - name: lib_angpp
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_ANGPP
+    revision: ZS510B_dev
+    path: framework/angpp/lib_angpp
+
+  - name: display
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_DISPLAY
+    revision: 3b4053113e0047e5d578ffcd157f1404e1ea794b
+    path: framework/display
+
+  - name: misc
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_MISC
+    revision: ZS510B_dev
+    path: framework/misc
+
+  - name: porting
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_PORTING
+    revision: ZS510B_dev
+    path: framework/porting
+
+  - name: bt_speaker
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_APPLICATION_ZS510B
+    revision: ZS510B_dev
+    path: application/bt_speaker
+
+  - name: bt_manager_for_bt_speaker
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_BT_MANAGER
+    revision: ZS510B_dev
+    path: application/bt_speaker/src/bt_manager
+
+  - name: bt_application
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_LIB_BTAPPLICATION
+    revision: ZS510B_dev
+    path: application/bt_speaker/src/bt_application
+
+  - name: hal_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_HAL_SAMPLES
+    path: application/hal_samples
+
+  - name: security
+    url: ssh://192.168.4.4:29418/ZH/actions/CRYPTO_TOOLS
+    path: application/hal_samples/build/security
+
+  - name: app_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_DEMO
+    revision: 7d666d5dd2136f879cc6d78c7ef1df1f4fac3056
+    path: application/app_samples
+
+  - name: doc
+    url: ssh://192.168.4.4:29418/ZH/actions/HA_ZSDK_DOC
+    revision: ZS510B_dev
+    path: doc
+
+  self:
+    path: zephyr
+    west-commands: scripts/west-commands.yml

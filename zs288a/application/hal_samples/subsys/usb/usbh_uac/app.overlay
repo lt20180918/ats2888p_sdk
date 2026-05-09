@@ -1,0 +1,6 @@
+&input {
+	usbhid_input: usbhid_input {
+		compatible = "actions,usbhid-input";
+		status = "okay";
+	};
+};

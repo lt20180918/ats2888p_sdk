@@ -1,0 +1,48 @@
+# Copyright (c) 2023 Actions
+# SPDX-License-Identifier: Apache-2.0
+
+config DISK_DRIVER_MMC_ACTS
+	bool "MMC card driver"
+	default y if DT_HAS_ACTIONS_MMC_DISK_ENABLED
+	help
+	  MMC card driver.
+
+if DISK_DRIVER_MMC_ACTS
+
+config SD_INIT_PRIORITY
+	int "Init priority"
+	default 90
+	help
+	  MMC controller driver initialization priority.
+
+config MMC_VOLUME_NAME
+	string "MMC Disk mount point or drive name"
+	default "SD"
+	help
+	  Disk name as per file system naming guidelines.
+
+config MMC_VOLUME0_NAME
+	string "MMC Disk mount point or drive name"
+	default "SD"
+	help
+	  Disk name as per file system naming guidelines.
+
+config MMC_VOLUME1_NAME
+	string "MMC2 Disk mount point or drive name"
+	default "SD2"
+	help
+	  Disk name as per file system naming guidelines.
+
+config MMC_SUBSYS_ACTS
+	bool "MMC access via SD subsystem"
+	select MMC_STACK_ACTS
+	default y
+	depends on DT_HAS_ACTIONS_MMC_DISK_ENABLED
+	help
+	  Enable MMC access via SD subsystem.
+
+module = MMC
+module-str = mmc
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # DISK_DRIVER_MMC_ACTS

@@ -1,0 +1,17 @@
+description: |
+  Actions Acts family RMU.
+
+compatible: "actions,acts-rmu"
+
+properties:  
+  reg:
+    type: array
+    required: true
+    
+  set-bit-to-deassert:
+    type: boolean
+    description: |
+      Indicates if the driver should set bit in register to
+      deassert reset.
+
+      

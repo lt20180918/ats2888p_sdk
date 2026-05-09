@@ -1,0 +1,28 @@
+config IRQ_STAT
+	bool "Collect IRQ statistics"
+	depends on GEN_SW_ISR_TABLE
+	default n
+	help
+	 Collect IRQ statistics, such as IRQ count, the maximum running cycles of IRQ.
+
+config IRQ_LATENCY_STAT
+    bool "monitor IRQ latency time"
+    depends on IRQ_STAT
+    default n
+    help
+     monitor IRQ latency time
+
+config IRQ_LATENCY_STAT_TIME_US
+    int "monitor IRQ latency time value"
+    default 1000
+	depends on IRQ_LATENCY_STAT
+    help
+     monitor IRQ latency time value
+
+config IRQ_CPU_LOAD_DEBUG
+    bool "monitor IRQ cpu laod debug"
+    depends on IRQ_STAT
+    default n
+    help
+     monitor IRQ  use cpu time
+  

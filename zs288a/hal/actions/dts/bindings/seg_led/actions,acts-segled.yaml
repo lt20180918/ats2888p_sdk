@@ -1,0 +1,61 @@
+
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions Acts family SEGLED.
+
+compatible: "actions,acts-segled"
+
+properties:
+  reg:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      SEGLED controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      SEGLED controller reset bit in RMU Device module.   
+      
+  clock-source:
+    type: int
+    description:
+      SEGLED controller clock source, 0,RC32K; 1, HOSC.  
+      
+  clock-pre-div:
+    type: int
+    description:
+      SEGLED controller clock pre-div, 0, /1; 1, /512.      
+      
+  clock-div:
+    type: int
+    description:
+      SEGLED controller clock div, 0, /1; 1, /2; 2, /3; 3, /4; 4, /5; 5, /8; 6, /16; 7, /32;
+
+  bitmap-max:
+    type: int
+    description:
+      SEGLED controller support max led bitmap number.
+      
+  icons-number:
+    type: int
+    description:
+      SEGLED icons number. 
+
+  items-number:
+    type: int
+    description:
+      SEGLED number item count.     
+      
+  com-number:
+    type: int
+    description:
+      SEGLED common number.   
+
+  com-type:
+    type: int
+    description:
+      SEGLED is common cathode or anode. 0, common cathode; 1, common anode.

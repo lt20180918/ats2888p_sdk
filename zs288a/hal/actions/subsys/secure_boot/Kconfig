@@ -1,0 +1,17 @@
+# Kconfig - Firmware version options
+#
+# Copyright (c) 2019 Actions Semiconductor Co.,Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menu "Secure Boot"
+
+config ACTIONS_SECURE_BOOT
+	bool
+	prompt "Enable sign image and uuid"
+	default y
+	help
+	  This option enable sign image and uuid
+
+endmenu

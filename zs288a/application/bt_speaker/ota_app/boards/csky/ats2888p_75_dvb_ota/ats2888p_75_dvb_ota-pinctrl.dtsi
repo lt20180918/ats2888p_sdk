@@ -1,0 +1,658 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&pinctrl {
+	spi0_default: spi0_default {
+		group1 {
+			psels = <SOC_MFP_PSEL(SPI0_SS_0x1, 0, 0)>,
+				<SOC_MFP_PSEL(SPI0_MISO_0x1, 0, 1)>,
+				<SOC_MFP_PSEL(SPI0_CLK_0x1, 0, 2)>,
+				<SOC_MFP_PSEL(SPI0_MOSI_0x1, 0, 3)>;
+			acts,drive-mode = <3>;
+			acts,pull-mode = <0>;
+		};
+	};
+	
+	spi0_sleep: spi0_sleep {
+		group1 {
+			psels = <SOC_MFP_PSEL(SPI0_SS_0x1, 0, 0)>,
+				<SOC_MFP_PSEL(SPI0_MISO_0x1, 0, 1)>,
+				<SOC_MFP_PSEL(SPI0_CLK_0x1, 0, 2)>,
+				<SOC_MFP_PSEL(SPI0_MOSI_0x1, 0, 3)>;
+			acts,drive-mode = <3>;
+			acts,pull-mode = <0>;
+			low-power-enable;
+		};
+	};	
+
+spi2_default: spi2_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI2_MISO_0x1, 0, 28)>,
+        <SOC_MFP_PSEL(SPI2_MOSI_0x1, 0, 29)>,
+        <SOC_MFP_PSEL(SPI2_SS_0x1, 0, 30)>,
+        <SOC_MFP_PSEL(SPI2_CLK_0x1, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spi2_sleep: spi2_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI2_MISO_0x1, 0, 28)>,
+        <SOC_MFP_PSEL(SPI2_MOSI_0x1, 0, 29)>,
+        <SOC_MFP_PSEL(SPI2_SS_0x1, 0, 30)>,
+        <SOC_MFP_PSEL(SPI2_CLK_0x1, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spi3_default: spi3_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI3_MISO_0x2, 0, 28)>,
+        <SOC_MFP_PSEL(SPI3_MOSI_0x2, 0, 29)>,
+        <SOC_MFP_PSEL(SPI3_SS_0x2, 0, 30)>,
+        <SOC_MFP_PSEL(SPI3_CLK_0x2, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+spi3_sleep: spi3_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI3_MISO_0x2, 0, 28)>,
+        <SOC_MFP_PSEL(SPI3_MOSI_0x2, 0, 29)>,
+        <SOC_MFP_PSEL(SPI3_SS_0x2, 0, 30)>,
+        <SOC_MFP_PSEL(SPI3_CLK_0x2, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spi4_default: spi4_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI4_MISO_0x5, 0, 28)>,
+        <SOC_MFP_PSEL(SPI4_MOSI_0x5, 0, 29)>,
+        <SOC_MFP_PSEL(SPI4_SS_0x5, 0, 30)>,
+        <SOC_MFP_PSEL(SPI4_CLK_0x5, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spi4_sleep: spi4_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPI4_MISO_0x5, 0, 28)>,
+        <SOC_MFP_PSEL(SPI4_MOSI_0x5, 0, 29)>,
+        <SOC_MFP_PSEL(SPI4_SS_0x5, 0, 30)>,
+        <SOC_MFP_PSEL(SPI4_CLK_0x5, 0, 31)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+	uart0_default: uart0_default {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART0_TX_0x3, 0, 24)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART0_RX_0x3, 0, 25)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+		};		
+	};
+	
+	uart0_sleep: uart0_sleep {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART0_TX_0x3, 0, 24)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+			low-power-enable;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART0_RX_0x3, 0, 25)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+			low-power-enable;
+		};		
+	};	
+	uart1_default: uart1_default {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART1_TX_0x4, 0, 14)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART1_RX_0x4, 0, 15)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+		};
+	};
+	
+	uart1_sleep: uart1_sleep {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART1_TX_0x4, 0, 14)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+			low-power-enable;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART1_RX_0x4, 0, 15)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+			low-power-enable;
+		};		
+	};	
+	
+	uart2_default: uart2_default {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART2_TX_0x5, 1, 42-32)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART2_RX_0x5, 1, 43-32)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+		};		
+	};
+	
+	uart2_sleep: uart2_sleep {
+		group1 {
+			psels = <SOC_MFP_PSEL(UART2_TX_0x5, 1, 42-32)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <0>;
+			low-power-enable;
+		};
+		group2 {
+			psels = <SOC_MFP_PSEL(UART2_RX_0x5, 1, 43-32)>;
+			acts,drive-mode = <2>;
+			acts,pull-mode = <1>;
+			low-power-enable;
+		};		
+	};		
+
+  i2c1_default: i2c1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(TWI1_SCL_0x7, 0, 19)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <2>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(TWI1_SDA_0x7, 0, 20)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <2>;
+    };
+  };
+
+  i2c1_sleep: i2c1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(TWI1_SCL_0x7, 0, 19)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <2>;
+      low-power-enable;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(TWI1_SDA_0x7, 0, 20)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <2>;
+      low-power-enable;
+    };
+  };
+
+  adc_default: adc_default {
+    group1 {
+    psels = <SOC_MFP_PSEL(DMIC01_CLK_0x14, 0, 18)>,
+            <SOC_MFP_PSEL(DMIC01_DAT_0x14, 0, 15)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  adc_sleep: adc_sleep {
+    group1 {
+    psels = <SOC_MFP_PSEL(GPIO, 0, 24)>,
+            <SOC_MFP_PSEL(GPIO, 0, 25)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  lradc_default: lradc_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(LRADC_2_0x5, 4, 2)>;
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  lradc_sleep: lradc_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 4, 2)>;
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  lineindet_default: lineindet_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(LRADC_8_0x1A, 1, 21)>;      /*GPIO 53*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(LRADC_15_0x1A, 0, 23)>;     /*GPIO 23*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+  lineindet_sleep: lineindet_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 21)>;            
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 23)>;            
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  dipswitch_default: dipswitch_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(LRADC_4_0x1A, 1, 10)>;      /*GPIO 42*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+  dipswitch_sleep: dipswitch_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 10)>;             /*GPIO 42*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  anarotary_default: anarotary_default{
+    group1 {
+      psels = <SOC_MFP_PSEL(LRADC_12_0x1A, 0, 29)>;   /*GPIO 29*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(LRADC_13_0x1A, 0, 30)>;   /*GPIO 30*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group3 {
+      psels = <SOC_MFP_PSEL(LRADC_7_0x1A, 0, 31)>;    /*GPIO 31*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group4 {
+      psels = <SOC_MFP_PSEL(LRADC_14_0x1A, 1, 0)>;    /*GPIO 32*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  anarotary_sleep: anarotary_sleep{
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 29)>;    /*GPIO 29*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 30)>;    /*GPIO 30*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group3 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 31)>;    /*GPIO 31*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+    group4 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 0)>;    /*GPIO 32*/
+      acts,drive-mode = <0>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2stx0_default: i2stx0_default {
+    group1 {
+    psels = <SOC_MFP_PSEL(IISG0_BCLK_0xC, 0, 16)>,
+            <SOC_MFP_PSEL(IISG0_LRCLK_0xC, 0, 17)>,
+            <SOC_MFP_PSEL(IISG0_MCLK_0xC, 0, 18)>,
+            <SOC_MFP_PSEL(IIS0_DO0_0x10, 0, 19)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2stx0_sleep: i2stx0_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 17)>,
+              <SOC_MFP_PSEL(GPIO, 0, 23)>,
+              <SOC_MFP_PSEL(GPIO, 0, 22)>,
+              <SOC_MFP_PSEL(GPIO, 0, 19)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2stx1_default: i2stx1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(IISG0_BCLK_0xC, 0, 19)>,
+              <SOC_MFP_PSEL(IISG0_LRCLK_0xC, 0, 48)>,
+              <SOC_MFP_PSEL(IIS1_DO0_0x12, 0, 16)>,
+              <SOC_MFP_PSEL(IIS1_DO1_0x12, 0, 17)>,
+              <SOC_MFP_PSEL(IIS1_DO2_0x12, 0, 18)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2stx1_sleep: i2stx1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 19)>,
+              <SOC_MFP_PSEL(GPIO, 0, 48)>,
+              <SOC_MFP_PSEL(GPIO, 0, 16)>,
+              <SOC_MFP_PSEL(GPIO, 0, 17)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2srx0_default: i2srx0_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(IISG1_BCLK_0xD, 0, 52)>,
+              <SOC_MFP_PSEL(IISG1_LRCLK_0xD, 0, 20)>,
+              <SOC_MFP_PSEL(IIS0_DI0_0x11, 0, 45)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2srx0_sleep: i2srx0_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 52)>,
+              <SOC_MFP_PSEL(GPIO, 0, 20)>,
+              <SOC_MFP_PSEL(GPIO, 0, 45)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2srx1_default: i2srx1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(IISG1_BCLK_0xD, 0, 52)>,
+              <SOC_MFP_PSEL(IISG1_LRCLK_0xD, 0, 20)>,
+              <SOC_MFP_PSEL(IIS1_DI0_0x13, 0, 34)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  i2srx1_sleep: i2srx1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 23)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spdiftx_default: spdiftx_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPDIF_TX_0xB, 0, 52)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spdiftx_sleep: spdiftx_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 52)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spdifrx_default: spdifrx_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SPDIF_RX_0xB, 0, 45)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  spdifrx_sleep: spdifrx_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 45)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  mmc0_default: mmc0_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SD0_CLK_0x8, 0, 11)>;
+      acts,drive-mode = <1>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(SD0_CMD_0x8, 0, 10)>,
+              <SOC_MFP_PSEL(SD0_D0_0x8, 0, 12)>;
+      acts,drive-mode = <1>;
+      acts,pull-mode = <2>;
+    };
+  };
+
+  mmc0_sleep: mmc0_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(SD0_CLK_0x8, 0, 11)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(SD0_CMD_0x8, 0, 10)>,
+              <SOC_MFP_PSEL(SD0_D0_0x8, 0, 12)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  mmc1_default: mmc1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(SD1_CLK_0x9, 0, 9)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(SD1_CMD_0x9, 0, 8)>,
+              <SOC_MFP_PSEL(SD1_D0_0x9, 0, 6)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <2>;
+    };
+  };
+
+  mmc1_sleep: mmc1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(SD1_CLK_0x9, 0, 9)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+    group2 {
+      psels = <SOC_MFP_PSEL(SD1_CMD_0x9, 0, 8)>,
+              <SOC_MFP_PSEL(SD1_D0_0x9, 0, 6)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  usb_default: usb_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(DP0_0x1, 0, 4)>,
+              <SOC_MFP_PSEL(DM0_0x1, 0, 5)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  usb_sleep: usb_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 4)>,
+              <SOC_MFP_PSEL(GPIO, 0, 5)>;
+      acts,drive-mode = <1>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  usb1_default: usb1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(DP1_0x1, 0, 8)>,
+              <SOC_MFP_PSEL(DM1_0x1, 0, 9)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  usb1_sleep: usb1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 8)>,
+              <SOC_MFP_PSEL(GPIO, 0, 9)>;
+      acts,drive-mode = <1>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm0_default: pwm0_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(PWM0_3_0x15, 0, 18)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm0_sleep: pwm0_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 0, 18)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm2_default: pwm2_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(PWM2_0x15, 1, 15)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm2_sleep: pwm2_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 15)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm3_default: pwm3_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(PWM3_0x15, 1, 19)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  pwm3_sleep: pwm3_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 19)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  led0_default: led0_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(PWM2_0x15, 1, 15)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+  led0_sleep: led0_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 15)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  led1_default: led1_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(PWM3_0x15, 1, 19)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+  led1_sleep: led1_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(GPIO, 1, 19)>;
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  lcd_spi_default: lcd_spi_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(LCD_CSX_1F, 0, 21)>;
+      acts,drive-mode = <3>;
+      acts,pull-mode = <1>;
+    };
+
+    group2 {
+      psels = <SOC_MFP_PSEL(LCD_SCL_1F, 0, 24)>,
+              <SOC_MFP_PSEL(LCD_DCX_1F, 0, 18)>,
+              <SOC_MFP_PSEL(LCD_SDA_1F, 0, 17)>;
+
+      acts,drive-mode = <3>;
+      acts,pull-mode = <0>;
+    };
+  };
+  
+  segled_default: segled_default {
+    group1 {
+      psels = <SOC_MFP_PSEL(LED_SEG0_0x17, 1, 34-32)>,
+	          <SOC_MFP_PSEL(LED_SEG1_0x17, 1, 35-32)>,
+			  <SOC_MFP_PSEL(LED_SEG2_0x17, 1, 36-32)>,
+			  <SOC_MFP_PSEL(LED_SEG3_0x17, 1, 37-32)>,
+			  <SOC_MFP_PSEL(LED_SEG4_0x17, 1, 38-32)>,
+			  <SOC_MFP_PSEL(LED_SEG5_0x17, 1, 39-32)>,
+			  <SOC_MFP_PSEL(LED_SEG6_0x17, 1, 40-32)>;
+      	
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };
+
+  segled_sleep: segled_sleep {
+    group1 {
+      psels = <SOC_MFP_PSEL(LED_SEG0_0x17, 1, 34-32)>,
+	          <SOC_MFP_PSEL(LED_SEG1_0x17, 1, 35-32)>,
+			  <SOC_MFP_PSEL(LED_SEG2_0x17, 1, 36-32)>,
+			  <SOC_MFP_PSEL(LED_SEG3_0x17, 1, 37-32)>,
+			  <SOC_MFP_PSEL(LED_SEG4_0x17, 1, 38-32)>,
+			  <SOC_MFP_PSEL(LED_SEG5_0x17, 1, 39-32)>,
+			  <SOC_MFP_PSEL(LED_SEG6_0x17, 1, 40-32)>;
+      
+      acts,drive-mode = <2>;
+      acts,pull-mode = <0>;
+    };
+  };  
+};

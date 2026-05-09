@@ -1,0 +1,100 @@
+description: |
+  Actions Acts family SDHC.
+
+compatible: "actions,acts-sdhc"
+
+include: [sdhc.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      MMC controller clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    description:
+      MMC controller reset bit in RMU Device module.
+
+  clock-sel:
+    type: int
+    default: 0
+    description:
+      MMC controller chooses clock 0 or 1 to output mmc clk.
+    enum:
+      - 0
+      - 1
+
+  clock-max-hz:
+    type: int
+    default: 0
+    description:
+      MMC max transfer clock.
+
+  bus-width:
+    type: int
+    default: 1
+    description:
+      choose bus width for mmc communication.
+    enum:
+      - 1
+      - 4
+      - 8
+
+  data-reg-width:
+    type: int
+    default: 4
+    description:
+      choose data reg width 1 or 4 bytes.
+    enum:
+      - 1
+      - 4
+
+  use-dma:
+    type: boolean
+    description:
+      MMC transfer use dma or not.
+
+  dma-id:
+    type: int
+    description:
+      choose dma id according to DMACTL to MMC DMA transfer.
+
+  dma-chan:
+    type: int
+    description:
+      dma channel select, 255 means allocated by dma driver.
+
+  rdelay:
+    type: int
+    description:
+      set read delaychain from 0 to 0xf.
+
+  wdelay:
+    type: int
+    description:
+      set write delaychain from 0 to 0xf.
+
+  pwr-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of mmc power signal.
+
+  cd-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of mmc detect signal.
+
+  "#gpio-cells":
+    type: int
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

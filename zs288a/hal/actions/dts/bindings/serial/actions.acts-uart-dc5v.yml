@@ -1,0 +1,19 @@
+description: |
+  Actions DC5V Uart Driver.
+
+compatible: "actions,acts-uart-dc5v"
+
+properties:
+  uart-id:
+    type: int
+    description:
+      Id of uart for communication.
+
+      For example, 1 to use uart1.
+
+  enable-gpios:
+    type: phandle-array
+    description: |
+      An array of enable GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the enable gpio controls.

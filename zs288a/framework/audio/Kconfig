@@ -1,0 +1,78 @@
+# Kconfig - Actions audio
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig AUDIO
+	bool
+	prompt "Audio"
+	select VOLUME_MANAGER
+	select AUDIO_IN
+	select AUDIO_OUT
+	default n
+	help
+	This option enables actions audio
+	
+config VOLUME_MANAGER
+	bool
+	prompt "actions volume manager"
+	depends on AUDIO
+	default n
+	help
+	This option enables actions actions volume manager.
+
+config AUDIO_VOICE_HARDWARE_REFERENCE
+	bool
+	prompt "actions voice hardware reference"
+	depends on AUDIO
+	default n
+	help
+	This option enablesactions voice hardware reference.
+
+config SOFT_VOLUME
+	bool
+	prompt "enable soft volume"
+	depends on AUDIO
+	depends on VOLUME_MANAGER
+	default n
+	help
+	This option enable soft volume.
+
+config FIXED_48KHZ_AUDIO_OUTPUT
+	bool
+	prompt "enable fixed 48KHz audio output"
+	default n
+	help
+	This option enable fixed 48KHz audio output.
+
+config FIXED_96KHZ_AUDIO_OUTPUT
+	bool
+	prompt "enable fixed 96KHz audio output"
+	default n
+	help
+	This option enable fixed 96KHz audio output.
+
+config AUDIO_OUTPUT_FROM_DSP
+	bool
+	prompt "enable audio output from dsp"
+	default y
+	help
+	This option enable audio output from dsp.
+
+config SUPPORT_ENERGY
+    bool
+    prompt "support energy sample"
+    default n
+    help
+    This option enables energy sample
+
+config AUDIO_MULTI_CHANNEL_MODE
+	int
+	prompt "audio multi channel output mode, 0: 2.0, 1: 2.1, 2: 1.0, 3: 1.1"
+	depends on AUDIO
+	default 0
+	help
+	This option for audio multi channel output mode, 0: 2.0, 1: 2.1, 2: 1.0, 3: 1.1

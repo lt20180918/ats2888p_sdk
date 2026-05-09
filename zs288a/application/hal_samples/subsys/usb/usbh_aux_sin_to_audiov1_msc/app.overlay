@@ -1,0 +1,28 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&audioin {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
+
+&usb {
+	config-mode = <0>; 	/* USB_HOST = 0, USB_DEVICE = 1, USB_BOTH = 2 */
+	usbh-vbus-gpios = <&gpio1 18 GPIO_ACTIVE_LOW>;
+	usbdisk0 {
+		status = "okay";
+	};
+};
+
+&usb1 {
+	usbdisk1 {
+		status = "disabled";
+	};
+
+};

@@ -1,0 +1,26 @@
+description: |
+  Actions Acts family hosc temperature compensation.
+
+compatible: "actions,acts-tempcomp"
+
+properties:
+  tempcomp-level-num:
+    type: int
+    description:
+      temperature level number for hosc compensation.
+      
+  temp-level-array:
+    type: array
+    description:
+      temperature array for hosc compensation.
+      
+  comp-level-array:
+    type: array
+    description:
+      compensation for each level, cap offset multiply by 10.
+      
+  handle-interval:
+    type: int
+    description:
+      temperature compensation period, in ms.   
+   

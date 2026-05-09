@@ -1,0 +1,330 @@
+# Common fields for panel ports
+
+include: [base.yaml]
+
+description: |
+  Common ports settings for display panels. These settings can be added to
+  a panel under display-ports node. For example:
+
+  &lcdif {
+    display-ports {
+      compatible = "actions,panel-port";
+      interface = <PANEL_PORT_QSPI>;
+      margin = <0 0>;
+      cs-sel = <0>;
+      spi-cpha = <1>;
+      spi-cpol = <1>;
+      spi-dual-lane;
+      spi-ahb-clk-div = <2>;
+    };
+  };
+
+compatible: "actions,panel-port"
+
+properties:
+  margin:
+    type: array
+    description: |
+      Set panel margin from top-left corner.
+      Index 0 indicates the x offset.
+      Index 1 indicates the y offset.
+
+  interface:
+    type: int
+    required: true
+    description : |
+      Panel interface type.
+      See dt-bindings/display/actions-panel.h PANEL_PORT_* for a list.
+
+  cs-sel:
+    type: int
+    default: 0
+    description : |
+      Panel cs signal, for SPI and MCU interface.
+    enum:
+      - 0
+      - 1
+
+  lsb-first:
+    type: boolean
+    description : |
+      Set least sinificant type transfer first, for SPI and MCU interface.
+
+  mcu-clk-low-duration:
+    type: int
+    description : |
+      Set clock low duration multiple of the pixel clock, for MCU interface.
+
+  mcu-clk-high-duration:
+    type: int
+    description : |
+      Set clock high duration multiple of the pixel clock, for MCU interface.
+
+  spi-cpha:
+    type: int
+    description: |
+       Set to indicate phase starts with asserted half-phase (CPHA=1).
+       For this driver using this property requires also using cpol.
+    enum:
+      - 0
+      - 1
+
+  spi-cpol:
+    type: int
+    description: |
+      Set to indicate clock leading edge is falling (CPOL=1).
+      For this driver using this property requires also using cpha.
+    enum:
+      - 0
+      - 1
+
+  spi-dual-lane:
+    type: boolean
+    description: |
+      Set to indicate using dual lane, for SPI interface.
+
+  spi-dcp-mode:
+    type: boolean
+    description: |
+      Set to indicate using dcp mode, for SPI interface.
+
+  spi-rd-data-lane:
+    type: int
+    default: 0
+    description: |
+      Set to indicate which data lane to read data, for QSPI interface.
+    enum:
+      - 0
+      - 1
+      - 2
+      - 3
+
+  spi-rd-dummy-cycles:
+    type: int
+    default: 0
+    description: |
+      Set to indicate how many dummy cycles added between command and the following data.
+
+  spi-rd-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate read signal delay in ns.
+
+  spi-csx-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate csx signal delay in ns.
+
+  spi-scl-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate clock signal delay in ns.
+
+  spi-wr-d0-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate D0 signal write delay in ns.
+
+  spi-wr-d1-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate D1 signal write delay in ns.
+
+  spi-wr-d2-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate D2 signal write delay in ns.
+
+  spi-wr-d3-delay-ns:
+    type: int
+    default: 0
+    description: |
+      Set to indicate D3 signal write delay in ns.
+
+  spi-ahb-clk-div:
+    type: int
+    default: 2
+    description: |
+      Set to indicate the division of AHB clock to use in transfering commands.
+    enum:
+      - 1
+      - 2
+      - 4
+      - 8
+
+  trlcd-low-bit:
+    type: int
+    default: 0
+    description: |
+      Set to indicate the lowest bit of color for TR-LCD.
+
+  trlcd-hck-tail:
+    type: boolean
+    description: |
+      Set to enable hcs tail for TR-LCD.
+
+  trlcd-vck-on-xrst-low:
+    type: boolean
+    description: |
+      Set to output VCK on XRST Low for TR-LCD.
+
+  trlcd-vck-on-idle:
+    type: boolean
+    description: |
+      Set to output VCK on idle for TR-LCD.
+
+  trlcd-hck-on-idle:
+    type: boolean
+    description: |
+      Set to output HCK on idle for TR-LCD.
+
+  trlcd-partial-update:
+    type: boolean
+    description: |
+      Set to enable partial update for TR-LCD.
+
+  trlcd-frp-on:
+    type: boolean
+    description: |
+      Set to enable frame refresh pulse for TR-LCD.
+
+  trlcd-vcom-inverse:
+    type: boolean
+    description: |
+      Set to indicate VCOM output inverse for TR-LCD.
+
+  trlcd-frp-inverse:
+    type: boolean
+    description: |
+      Set to indicate FRP output inverse for TR-LCD.
+
+  trlcd-xfrp-inverse:
+    type: boolean
+    description: |
+      Set to indicate XFRP output inverse for TR-LCD.
+
+  trlcd-xrst-inverse:
+    type: boolean
+    description: |
+      Set to indicate XRST output inverse for TR-LCD.
+
+  trlcd-vst-inverse:
+    type: boolean
+    description: |
+      Set to indicate VST output inverse for TR-LCD.
+
+  trlcd-hst-inverse:
+    type: boolean
+    description: |
+      Set to indicate HST output inverse for TR-LCD.
+
+  trlcd-vck-inverse:
+    type: boolean
+    description: |
+      Set to indicate VCK output inverse for TR-LCD.
+
+  trlcd-hck-inverse:
+    type: boolean
+    description: |
+      Set to indicate HCK output inverse for TR-LCD.
+
+  trlcd-enb-inverse:
+    type: boolean
+    description: |
+      Set to indicate ENB output inverse for TR-LCD.
+
+  trlcd-tw-xrst:
+    type: int
+    description: |
+      Set to indicate the XRST Low width in us for TR-LCD.
+
+  trlcd-tw-vcom:
+    type: int
+    description: |
+      Set to indicate the VCOM Low and high width in us for TR-LCD.
+
+  trlcd-td-vst:
+    type: int
+    description: |
+      Set to indicate the VST delay time in us for TR-LCD.
+
+  trlcd-tw-vst:
+    type: int
+    description: |
+      Set to indicate the VST high width in us for TR-LCD.
+
+  trlcd-td-hst:
+    type: int
+    description: |
+      Set to indicate the HST delay time for TR-LCD.
+
+  trlcd-tw-hst:
+    type: int
+    description: |
+      Set to indicate the HST high width in us for TR-LCD.
+
+  trlcd-td-vck:
+    type: int
+    description: |
+      Set to indicate the VCK delay time for TR-LCD.
+
+  trlcd-tw-vck:
+    type: int
+    description: |
+      Set to indicate the VCK Low and high width for TR-LCD.
+
+  trlcd-tp-hck:
+    type: int
+    description: |
+      Set to indicate the HCK phase for TR-LCD.
+
+  trlcd-td-hck:
+    type: int
+    description: |
+      Set to indicate the HCK divisor by LCD_CLK (multiple of 4) for TR-LCD.
+
+  trlcd-ts-enb:
+    type: int
+    description: |
+      Set to indicate the ENB set-up time for TR-LCD.
+
+  trlcd-th-enb:
+    type: int
+    description: |
+      Set to indicate the ENB hold time for TR-LCD.
+
+  trlcd-td-data:
+    type: int
+    description: |
+      Set to indicate the DATA delay time for TR-LCD.
+
+  trlcd-td-enb:
+    type: int
+    description: |
+      Set to indicate the ENB delay time for TR-LCD.
+
+  trlcd-tw-enb:
+    type: int
+    description: |
+      Set to indicate the ENB high width for TR-LCD.
+
+  trlcd-tsm-enb:
+    type: int
+    description: |
+      Set to indicate the Minimum VCK set-up time in VCK/4 for TR-LCD.
+
+  trlcd-thm-enb:
+    type: int
+    description: |
+      Set to indicate the Minimum VCK hold time in VCK/4 for TR-LCD.
+
+  trlcd-twm-vck:
+    type: int
+    description: |
+      Set to indicate the Minimum VCK width in HCK for TR-LCD.

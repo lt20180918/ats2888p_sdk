@@ -1,0 +1,78 @@
+include: [uart-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  pinctrl-0:
+    required: true
+    
+  clock-id:
+    type: int
+    description:
+      Uart0 controller clock enable bit in CMU Device module.    
+      
+  reset-id:
+    type: int
+    description:
+      Uart0 controller reset bit in RMU Device module.  
+
+  use-tx-dma:
+    type: boolean
+    description:
+      Uart0 tx use dma or not.
+  
+  tx-dma-id:
+    type: int
+    description:
+      if use tx dma, dma destination select UART FIFO, refence DMACTL.
+
+  tx-dma-chan:
+    type: int
+    description:
+      if use tx dma, dma channel select, 255 means allocated by dma driver.
+      
+  use-rx-dma:
+    type: boolean
+    description:
+      Uart0 rx use dma or not.
+  
+  rx-dma-id:
+    type: int
+    description:
+      if use rx dma, dma source select UART FIFO, refence DMACTL.
+
+  rx-dma-chan:
+    type: int
+    description:
+      if use rx dma, dma channel select, 255 means allocated by dma driver.    
+    
+  current-speed:
+    description: |
+      Initial baud rate setting for UART. Only a fixed set of baud
+      rates are selectable on these devices.
+    enum:
+      - 1200
+      - 2400
+      - 4800
+      - 9600
+      - 14400
+      - 19200
+      - 28800
+      - 31250
+      - 38400
+      - 56000
+      - 57600
+      - 76800
+      - 115200
+      - 230400
+      - 250000
+      - 460800
+      - 921600
+      - 1000000
+      - 2000000
+      - 3000000
+      - 6000000

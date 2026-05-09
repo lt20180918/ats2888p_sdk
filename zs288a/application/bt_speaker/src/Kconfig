@@ -1,0 +1,47 @@
+# Kconfig - ACTIONS primitive options for sdk version 2.0
+# 
+# Copyright (c) 2023 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menu "bt_earphone App"
+
+config APP_PRIORITY
+    int
+    prompt "App Thread Priority"
+    default 10
+    help
+    This option set app thread priority
+
+config APP_STACKSIZE
+    int
+    prompt "App Thread Stack Size"
+    default 2048
+    help
+    This option set stack size for app thread
+
+config COMMON_RAM
+    bool
+    prompt "CPU Use common ram or not"
+    default n
+    help
+    This option is common ram use or not
+
+
+menu "App Configuration"
+
+rsource "main/Kconfig"
+rsource "tool/Kconfig"
+rsource "bt_player/Kconfig"
+#rsource "fcc/Kconfig"
+rsource "ota/Kconfig"
+#rsource "usound/Kconfig"
+#rsource "demo/Kconfig"
+rsource "libsrc/Kconfig"
+
+
+endmenu
+
+endmenu
+
+

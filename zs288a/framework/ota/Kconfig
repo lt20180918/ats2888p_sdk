@@ -1,0 +1,67 @@
+# Kconfig - Actions ota
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig OTA
+	bool
+	prompt "ota"
+	default n
+	help
+	This option enables actions ota
+
+config OTA_UPGRADE
+	bool "OTA Upgrade Support"
+	default n
+	select PARTITION
+	select FIRMWARE_VERSION
+	help
+	  This option enable OTA upgrade.
+
+if OTA_UPGRADE
+config OTA_RECOVERY
+	bool "OTA recovery firmware Support"
+	default n
+	depends on OTA_UPGRADE
+	help
+	  This option enable OTA recovery firmware.
+
+config OTA_RECOVERY_APP
+	bool "OTA recovery application Support"
+	default n
+	depends on OTA_RECOVERY
+	help
+	  This option enable OTA recovery application.
+
+config OTA_FILE_PATCH
+    bool "OTA file patch Support"
+    depends on !OTA_RECOVERY
+    default y
+    help
+      This option enables OTA file patch.
+
+config OTA_LZMA
+	bool "OTA lzma Support"
+	depends on OTA
+	default y
+	help
+	  This option enable OTA lzma.
+
+config OTA_RECOVERY_MOD_UPG_MBRC
+	bool "Upgrade the mbrec partition in recovery mode"
+	depends on OTA_UPGRADE
+	default n
+	help
+	  This option enable upgrade the mbrec partition in recovery mode.
+
+config OTA_RECOVERY_MOD_UPG_PAR
+	bool "Upgrade the param partition in recovery mode"
+	depends on OTA_UPGRADE
+	default n
+	help
+	  This option enable upgrade the param partition in recovery mode.
+
+endif

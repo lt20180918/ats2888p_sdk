@@ -1,0 +1,6 @@
+# General options signifying CPU capabilities of ARM SoCs
+
+# Copyright (c) 2018 Nordic Semiconductor ASA.
+# SPDX-License-Identifier: Apache-2.0
+
+orsource "./eagle/Kconfig.defconfig"

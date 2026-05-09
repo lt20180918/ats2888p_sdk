@@ -1,0 +1,25 @@
+description: |
+  Actions Acts family PMIO.
+
+compatible: "actions,acts-pmio"
+
+include: [base.yaml]
+
+properties:
+  baten-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of bat en signal.
+
+  vbus-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of vbus detect signal.
+
+  "#gpio-cells":
+    type: int
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

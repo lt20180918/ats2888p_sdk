@@ -1,0 +1,46 @@
+# Serial driver configuration options
+
+# Copyright (c) 2014-2015 Wind River Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig STUB_DEV
+	bool
+	prompt "IO STUB device drivers"
+	default y
+	help
+	  Enable IO STUB device drivers configuration
+
+if STUB_DEV
+
+comment "Capabilities"
+
+config STUB_DEV_USB
+	bool "Actions STUB_USB driver"
+	depends on SOC_FAMILY_ACTS
+	default n
+	help
+	  Enable support for Actions SoC stub usb driver.
+
+config STUB_DEV_USB_NAME
+	string "Device Name for Actions STUB_USB"
+	depends on SOC_FAMILY_ACTS
+	default "stub_usb"
+	help
+	  Device name for Actions STUB_DEV_USB.
+
+config STUB_DEV_UART
+	bool "Actions STUB_UART driver"
+	depends on SOC_FAMILY_ACTS
+	depends on UART_ACTS
+	default n
+	help
+	  Enable support for Actions SoC stub uart driver.
+
+config STUB_DEV_UART_NAME
+	string "Device Name for Actions STUB_UART"
+	depends on SOC_FAMILY_ACTS
+	default "stub_uart"
+	help
+	  Device name for Actions STUB_DEV_UART.
+
+endif #STUB_DEV

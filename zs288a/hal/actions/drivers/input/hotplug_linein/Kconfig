@@ -1,0 +1,44 @@
+# Kconfig - Input device configuration options
+#
+#
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config INPUT_DEV_ACTS_LINEIN_DET
+  bool "Actions SoC linein devices hotplug detection"
+  depends on SOC_FAMILY_ACTS
+  default n
+  help
+    Enable support for Actions SoC linein devices hotplug detection.
+
+config INPUT_DEV_ACTS_AUX
+  bool "Actions SoC device hotplug detection"
+  depends on INPUT_DEV_ACTS_LINEIN_DET
+  default y
+  help
+    Enable support for Actions SoC device aux hotplug detection. 0-disable, 1-gpio, 2-lradc
+
+config INPUT_DEV_ACTS_EARPHONE
+  bool "Actions SoC device hotplug detection"
+  depends on INPUT_DEV_ACTS_LINEIN_DET
+  default y
+  help
+    Enable support for Actions SoC device earphone hotplug detection. 0-disable, 1-gpio, 2-lradc
+
+config INPUT_DEV_ACTS_GUITAR
+  bool "Actions SoC device hotplug detection"
+  depends on INPUT_DEV_ACTS_LINEIN_DET
+  default y
+  help
+    Enable support for Actions SoC device guitar hotplug detection. 0-disable, 1-gpio, 2-lradc
+
+config INPUT_DEV_ACTS_MIC
+  bool "Actions SoC device hotplug detection"
+  depends on INPUT_DEV_ACTS_LINEIN_DET
+  default y
+  help
+    Enable support for Actions SoC device mic hotplug detection. 0-disable, 1-gpio, 2-lradc
+
+

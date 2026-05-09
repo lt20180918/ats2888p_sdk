@@ -1,0 +1,15 @@
+config USB_BUFFER_ALIGNMENT
+    int "USBH Msc Buffer Alignment"
+    default 4 if SOC_SERIES_FALCON
+    default 1 if SOC_SERIES_EAGLE
+
+config USB_HAL
+    bool "USB Hardware Abstraction Layer"
+    default y if SOC_SERIES_FALCON
+    default n if SOC_SERIES_EAGLE
+
+if USB_HAL
+    config USB_HAL_HOTPLUG
+    bool "USB Hardware Abstraction Layer Hot Plug"
+    default n
+endif

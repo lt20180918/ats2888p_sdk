@@ -1,0 +1,39 @@
+# Actions GPIO configuration options
+
+# Copyright (c) 2018 Justin Watson
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig GPIO_ACTS
+	bool "Actions acts GPIO (PORT) driver"
+	default y
+	help
+	  Enable support for the Actions  GPIO controllers.
+	  
+if GPIO_ACTS
+
+config GPIO_A
+	bool "Support for GPIO GroupA"
+	help
+	  This option enables the support for GPIO GroupA.
+	  
+config GPIO_B
+	bool "Support for GPIO GroupB"
+	help
+	  This option enables the support for GPIO GroupB.
+	  
+config GPIO_C
+	bool "Support for GPIO GroupC"
+	help
+	  This option enables the support for GPIO GroupC.
+	  
+config GPIO_D
+	bool "Support for GPIO GroupD"
+	help
+	  This option enables the support for GPIO GroupD.
+	  
+config WIO
+	bool "Support for WIO"
+	help
+	  This option enables the support for WIO.	 
+
+endif # GPIO_ACTS

@@ -1,0 +1,41 @@
+config DISKIO_CACHE
+	bool "disk io cache"
+	depends on FAT_FILESYSTEM_ELM
+	default n
+	help
+	enable disk io cache.
+
+config DISKIO_CACHE_TIMEOUT
+	int
+	prompt"disk io cache timeout"
+	depends on DISKIO_CACHE
+	default 3000
+	help
+	This option set diskio cache timeout.
+
+config DISKIO_CACHE_POOL_NUM
+	int
+	prompt"disk io cache pool num"
+	default 1
+	help
+	This option define diskio cache pool number.
+
+config DISKIO_CACHE_POOL_SIZE
+	int
+	prompt"disk io cache pool size"
+	default 2048
+	help
+	This option define diskio cache pool size.
+
+config DISKIO_CACHE_THREAD_EN
+	bool "new thread to handle medium load or flush"
+	default n
+	help
+	Create a low priority thread to handle medium load or flush
+
+config DISKIO_CACHE_STACK_SIZE
+	int
+	prompt"diskio cache thread stack size"
+	default 1536
+	help
+	This option define diskio cache thread stack size

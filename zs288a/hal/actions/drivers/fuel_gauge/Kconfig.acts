@@ -1,0 +1,10 @@
+# Fuel_gauge configuration options
+
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+config BATTERY_ACTS
+	bool "Actions acts battery driver"
+	default n
+	help
+	  Support the fuel_gauge functions for the Actions Acts chipset.	  

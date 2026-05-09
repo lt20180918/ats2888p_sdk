@@ -1,0 +1,5 @@
+# Build config
+BOARD=ats2888p_75_dvb
+APPLICATION=ota_app
+SUB_APP=
+APP_CONF=

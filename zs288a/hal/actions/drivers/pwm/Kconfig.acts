@@ -1,0 +1,13 @@
+# ACTIONS PWM configuration options
+
+# Copyright (c) 2016 Linaro Limited.
+# SPDX-License-Identifier: Apache-2.0
+
+config PWM_ACTS
+	bool "ACTIONS PWM driver"
+	default y
+	depends on DT_HAS_ACTIONS_ACTS_PWM_ENABLED
+	select PINCTRL
+	help
+	  This option enables the PWM driver for actions family of
+	  processors. Say y if you wish to use PWM port on ACTS.

@@ -1,0 +1,46 @@
+# Shell configuration options
+
+# Copyright (c) 2014-2015 Wind River Systems, Inc.
+# Copyright (c) 2016 Intel Corporation
+# Copyright (c) 2018 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig SHELL_DBG
+	bool
+	prompt "Shell DBG cmd"
+	select SHELL
+	help
+	  Enable shell dbg cmd.
+
+if SHELL_DBG
+
+config CMD_MEMORY
+	bool "Enable memory commands"
+	default y
+	help
+	  Memeory commands.
+	    mdw - memory display by word
+	    mdh - memory display by half-word
+	    mdb - memory display by byte
+	    mww - memory write (fill) by word
+	    mwh - memory write (fill) by half-word
+	    mwb - memory write (fill) by byte
+
+config CMD_SPINOR
+	bool "Enable SPI NOR TEST commands"
+	default y
+	help
+	  Memeory commands.
+	    snorr - nor display by sector
+	    snort - nor test read/write/erase speed
+
+config CMD_SPINAND
+	bool "Enable SPI NAND TEST commands"
+	default y
+	help
+	  Memeory commands.
+	    snandr - nand logical read by sector
+	    snandw - nand logical write by sector
+	    snandt - nand logical test read/write speed
+
+endif #SHELL_DBG

@@ -1,0 +1,85 @@
+description: |
+  Actions ACTS family PWM.
+
+compatible: "actions,acts-pwm"
+
+include: [base.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      PWM controller clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    description:
+      PWM controller reset bit in RMU Device module.
+
+  clock-source:
+    type: int
+    enum:
+      - 0
+      - 1
+      - 2
+    description: |
+      PWM clock source:
+      "0" - RC32K;
+      "1" - HOSC;
+      "2" - RC64M.
+
+  frequency:
+    type: int
+    description:
+      PWM clock cycles.
+
+  channels:
+    type: int
+    description:
+      Each PWM has multiple channels.
+
+  support-program-mode:
+    type: boolean
+    description:
+      support program mode or not.
+
+  support-breath-mode:
+    type: boolean
+    description:
+      support breath mode or not.
+
+  support-ir-mode:
+    type: boolean
+    description:
+      support ir mode or not.
+
+  use-program-mode:
+    type: boolean
+    description:
+      use program mode or not.
+
+  dma-id:
+    type: int
+    description:
+      if use program mode, need choose dma id according to DMACTL to PWM program mode.
+
+  dma-chan:
+    type: int
+    description:
+      if use program mode, need select dma channel, 255 means allocated by dma driver.
+
+  "#pwm-cells":
+    type: int
+
+pwm-cells:
+  - chan
+
+child-binding:
+  description: |
+    PWM controller clock nodes.

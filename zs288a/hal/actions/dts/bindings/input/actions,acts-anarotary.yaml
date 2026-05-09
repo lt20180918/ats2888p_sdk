@@ -1,0 +1,78 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-anarotary"
+
+properties:   
+  rotary-code-0:
+    type: int
+    description:
+      rotary code. 
+
+  rotary-code-1:
+    type: int
+    description:
+      rotary code. 
+
+  rotary-code-2:
+    type: int
+    description:
+      rotary code. 
+
+  rotary-code-3:
+    type: int
+    description:
+      rotary code. 
+
+  rotary-code-4:
+    type: int
+    description:
+      rotary code. 
+
+  rotary-code-5:
+    type: int
+    description:
+      rotary code.
+
+  rotary-code-6:
+    type: int
+    description:
+      rotary code.
+
+  rotary-code-array:
+    type: array
+    description:
+     ROTARY CODE array
+
+  rotary-num:
+    type: int
+    description:
+      number of analog rotary
+
+  poll-interval:
+    type: int  
+    description:
+      poll interval
+
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  lradc-chan-array:
+    type: array
+    description:
+      lradc channel array
+
+  pin-num-array:
+    type: array
+    description:
+      PIN number array
+
+  pin-mfp-array:
+    type: array
+    description:
+      PIN MFP array
+      

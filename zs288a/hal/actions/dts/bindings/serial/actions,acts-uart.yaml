@@ -1,0 +1,6 @@
+description: |
+  Actions Acts family UART.
+
+compatible: "actions,acts-uart"
+
+include: actions,acts-uart-common.yaml

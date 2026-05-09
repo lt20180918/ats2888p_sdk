@@ -1,0 +1,8 @@
+# EAGLE_FPGA board configuration
+
+# Copyright (c) 2023 Actions Ltd <liaotianyang@actions-semi.com>
+# SPDX-License-Identifier: Apache-2.0
+
+config HAL_BOARD_ATS2888P_DVB
+	bool "hal ats2888p dvb Development Board"
+	depends on SOC_EAGLE

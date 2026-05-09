@@ -1,0 +1,6 @@
+# Copyright (c) 2022 Google Inc
+# SPDX-License-Identifier: Apache-2.0
+
+config RESET_ACTS
+	bool "Actions Reset Controller Driver"
+	default y

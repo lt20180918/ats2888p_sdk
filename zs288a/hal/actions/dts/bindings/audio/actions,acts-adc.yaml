@@ -1,0 +1,545 @@
+
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions family AUDIO ADC.
+
+compatible: "actions,acts-adc"
+
+properties:
+  reg:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      AUDIO ADC controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      AUDIO ADC controller reset bit in RMU Device module.   
+
+  ch0-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 0 input mode.
+        func               val
+      ADC_CH_INPUT0N      :1 << 0
+      ADC_CH_INPUT0P      :1 << 1
+      ADC_CH_INPUT0NP_DIFF:ADC_CH_INPUT0N | ADC_CH_INPUT0P
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch1-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 1 input mode.
+        func               val
+      ADC_CH_INPUT1N      :1 << 2
+      ADC_CH_INPUT1P      :1 << 3
+      ADC_CH_INPUT1NP_DIFF:ADC_CH_INPUT1N | ADC_CH_INPUT1P
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch2-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 2 input mode.
+        func               val
+      ADC_CH_INPUT2N      :1 << 4
+      ADC_CH_INPUT2P      :1 << 5
+      ADC_CH_INPUT2NP_DIFF:ADC_CH_INPUT2N | ADC_CH_INPUT2P
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch3-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 3 input mode.
+        func               val
+      ADC_CH_INPUT3N      :1 << 6
+      ADC_CH_INPUT3P      :1 << 7
+      ADC_CH_INPUT3NP_DIFF:ADC_CH_INPUT3N | ADC_CH_INPUT3P
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch4-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 4 input mode.
+        func               val
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch5-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 5 input mode.
+        func               val
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch6-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 6 input mode.
+        func               val
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  ch7-input:
+    type: int
+    description:
+      AUDIO ADC controller channel 7 input mode.
+        func               val
+      ADC_CH_DISABLE      :0
+      ADC_CH_DMIC         :0xff
+
+  vmic0-use:
+    type: int
+    description:
+      AUDIO ADC out use vimc power0.
+        func               val
+        enable              1
+        disable             0
+
+  vmic1-use:
+    type: int
+    description:
+      AUDIO ADC out use vimc power1.
+        func               val
+        enable              1
+        disable             0
+
+  vmic2-use:
+    type: int
+    description:
+      AUDIO ADC out use vimc power2.
+        func               val
+        enable              1
+        disable             0
+
+  ch0float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 0 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch1float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 1 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch2float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 2 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch3float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 3 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch4float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 4 input mode.
+        func               val
+        enable              1
+        disable             0
+
+  ch5float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 5 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch6float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 6 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch7float-en:
+    type: int
+    description:
+      AUDIO ADC controller channel 7 input float.
+        func               val
+        enable              1
+        disable             0
+
+  ch0float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 0 input float.
+        func               val
+        normal              0
+        exponential         1
+
+  ch1float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 1 input mode.
+        func               val
+        normal              0
+        exponential         1
+
+  ch2float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 2 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  ch3float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 3 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  ch4float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 4 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  ch5float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 5 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  ch6float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 6 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  ch7float-format:
+    type: int
+    description:
+      AUDIO ADC controller channel 7 input float format.
+        func               val
+        normal              0
+        exponential         1
+
+  mdr0-en:
+    type: int
+    description:
+      AUDIO ADC controller mdr0 en
+        func               val
+        enable              1
+        disable             0
+
+  mdr1-en:
+    type: int
+    description:
+      AUDIO ADC controller mdr1 en.
+        func               val
+        enable              1
+        disable             0
+
+  mdr2-en:
+    type: int
+    description:
+      AUDIO ADC controller mdr2 en.
+        func               val
+        enable              1
+        disable             0
+
+  mdr3-en:
+    type: int
+    description:
+      AUDIO ADC controller mdr3 en.
+        func               val
+        enable              1
+        disable             0
+
+  mdr0-aux:
+    type: int
+    description:
+      AUDIO ADC controller mdr0 aux select.
+        func               val
+      adc0                0
+      adc1                1
+      adc2                2
+      adc3                3
+
+  mdr1-aux:
+    type: int
+    description:
+      AUDIO ADC controller mdr1 aux select.
+        func               val
+      adc0                0
+      adc1                1
+      adc2                2
+      adc3                3
+
+  mdr2-aux:
+    type: int
+    description:
+      AUDIO ADC controller mdr2 aux select.
+        func               val
+      adc0                0
+      adc1                1
+      adc2                2
+      adc3                3
+
+  mdr3-aux:
+    type: int
+    description:
+      AUDIO ADC controller mdr3 aux select.
+        func               val
+      adc0                0
+      adc1                1
+      adc2                2
+      adc3                3
+
+  dre0-en:
+    type: int
+    description:
+      AUDIO ADC controller dre0 en
+        func               val
+        enable              1
+        disable             0
+
+  dre1-en:
+    type: int
+    description:
+      AUDIO ADC controller dre1 en.
+        func               val
+        enable              1
+        disable             0
+
+  dre2-en:
+    type: int
+    description:
+      AUDIO ADC controller dre2 en.
+        func               val
+        enable              1
+        disable             0
+
+  dre3-en:
+    type: int
+    description:
+      AUDIO ADC controller dre3 en.
+        func               val
+        enable              1
+        disable             0
+
+  mce0-mode:
+    type: int
+    description:
+      AUDIO ADC0 controller mce mode
+        func               val
+        +adc0              0
+        +adc1              1
+        +adc2              2
+        +adc1+adc2         3
+        +adc3              4
+        +adc1+adc3         5
+        +adc2+adc3         6
+        +adc1+adc2+adc3    7
+
+  mce1-mode:
+    type: int
+    description:
+      AUDIO ADC1 controller mce mode.
+        func               val
+        +adc1              0
+        +adc0              1
+        +adc2              2
+        +adc0+adc2         3
+        +adc3              4
+        +adc0+adc3         5
+        +adc2+adc3         6
+        +adc0+adc2+adc3    7
+
+  mce2-mode:
+    type: int
+    description:
+      AUDIO ADC2 controller mce mode.
+        func               val
+        +adc2              0
+        +adc0              1
+        +adc1              2
+        +adc0+adc1         3
+        +adc3              4
+        +adc0+adc3         5
+        +adc1+adc3         6
+        +adc0+adc1+adc3    7
+
+  mce3-mode:
+    type: int
+    description:
+      AUDIO ADC3 controller mce mode.
+        func               val
+        +adc3              0
+        +adc0              1
+        +adc1              2
+        +adc0+adc1         3
+        +adc2              4
+        +adc0+adc2         5
+        +adc1+adc2         6
+        +adc0+adc1+adc2    7
+
+  adc0prsu-en:
+    type: int
+    description:
+      AUDIO ADC0 controller pseudo-differential en.
+        func               val
+        enable              1
+        disable             0
+
+  adc1prsu-en:
+    type: int
+    description:
+      AUDIO ADC1 controller pseudo-differential en.
+        func               val
+        enable              1
+        disable             0
+
+  adc2prsu-en:
+    type: int
+    description:
+      AUDIO ADC2 controller pseudo-differential en.
+        func               val
+        enable              1
+        disable             0
+  adc3prsu-en:
+    type: int
+    description:
+      AUDIO ADC3 controller pseudo-differential en.
+        func               val
+        enable              1
+        disable             0
+
+  adc0-data-src:
+    type: int
+    description:
+      AUDIO ADC0 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc1-data-src:
+    type: int
+    description:
+      AUDIO ADC1 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc2-data-src:
+    type: int
+    description:
+      AUDIO ADC2 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc3-data-src:
+    type: int
+    description:
+      AUDIO ADC3 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc4-data-src:
+    type: int
+    description:
+      AUDIO ADC4 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc5-data-src:
+    type: int
+    description:
+      AUDIO ADC5 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc6-data-src:
+    type: int
+    description:
+      AUDIO ADC6 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  adc7-data-src:
+    type: int
+    description:
+      AUDIO ADC7 data source selection.
+        func               val
+        0-ADC FIFO
+        1-ASRC0
+        2-ASRC1
+        3-ASRC2
+        4-ASRC3
+        Default-0
+  dmic01-flip:
+    type: boolean
+    description:
+      AUDIO ADC0/1 channel flip.
+  dmic23-flip:
+    type: boolean
+    description:
+      AUDIO ADC2/3 channel flip.
+  dmic45-flip:
+    type: boolean
+    description:
+      AUDIO ADC4/5 channel flip.
+  dmic67-flip:
+    type: boolean
+    description:
+      AUDIO ADC6/7 channel flip.

@@ -1,0 +1,55 @@
+
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions family AUDIO SPDIFRX.
+
+compatible: "actions,acts-spdifrx"
+
+properties:
+  reg:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      AUDIO spdifrx controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      AUDIO spdifrx controller reset bit in RMU Device module.   
+
+  srd-en:
+    type: int
+    description:
+      AUDIO spdifrx srd-en.
+
+  spdifrxclk-src:
+    type: int
+    description:
+      AUDIO spdifrx srd-en.
+
+  data-src:
+    type: int
+    description:
+      AUDIO spdiftx data source.
+      0-I2STX FIFO
+      1-ASRC0
+      2-ASRC1
+      3-ASRC2
+      4-ASRC3
+      Default-0
+
+  clk-src:
+    type: int
+    description:
+      AUDIO spdiftx clock source.
+      0-CLK_SRCTX_SPDTX_MCLK
+      1-CLK_SRCTX_DAC_256FS
+      2-CLK_SRCTX_I2SG0_MCLK
+      3-CLK_SRCTX_I2SG1_MCLK
+      4-CLK_SRCTX_I2SG2_MCLK
+      5-CLK_SRCTX_I2SG3_MCLK
+      6-CLK_SRCTX_I2SG4_MCLK
+      Default-0

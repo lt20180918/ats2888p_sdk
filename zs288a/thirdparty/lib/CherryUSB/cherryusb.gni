@@ -1,0 +1,144 @@
+# Copyright (c) 2025 Actions Corporation
+# Licensed under the Apache License, Version 2.0
+
+declare_args() {
+  cherryusb_device_enable = true
+  cherryusb_host_enable = true
+  
+  cherryusb_device_cdc_acm = true
+  cherryusb_device_hid = true
+  cherryusb_device_msc = true 
+  cherryusb_device_audio = false
+  cherryusb_device_dfu = false
+  
+  cherryusb_host_cdc_acm = 4
+  cherryusb_host_hid = 4
+  cherryusb_host_msc = 1
+  cherryusb_host_audio = 0
+
+  cherryusb_debug_level = 2        # 0:ERROR 1:WARN 2:INFO 3:DEBUG
+  
+  cherryusb_stack_size = 2048
+  cherryusb_task_priority = 5
+
+  cherryusb_host_max_rhports = 1        # 根集线器端口数
+  cherryusb_host_max_exthubs = 1        # 外部集线器数
+  cherryusb_host_max_ehports = 8        # EHCI端口数
+  cherryusb_host_max_devices = 16       # 最大设备数
+  cherryusb_max_endpoints = 16          # 最大端点数量
+  cherryusb_max_interfaces = 16         # 最大接口数量
+  cherryusb_request_buffer_size = 1024   # USB请求缓冲区大小
+
+  cherryusb_test_mode = false           # 测试模式
+  cherryusb_setup_log_print = false     # 打印Setup包日志
+}
+
+template("cherryusb_config_check") {
+  _has_device_class = cherryusb_device_cdc_acm || cherryusb_device_hid ||
+                  cherryusb_device_msc || cherryusb_device_audio || cherryusb_device_dfu
+  
+  _host_total = cherryusb_host_cdc_acm + cherryusb_host_hid + 
+                cherryusb_host_msc + cherryusb_host_audio
+  
+  if (_has_device_class) {
+    assert(cherryusb_device_enable, "cherryusb_device_enable must be true when device drivers are configured")
+  }
+  if (_host_total > 0) {
+    assert(cherryusb_host_enable, "cherryusb_host_enable must be true when host drivers are configured")
+  }
+}
+
+CHERRYUSB_SRCS = [
+    "osal/liteos_m/usb_osal_liteos_m.c",
+    "third_party/cherrymp/chry_mempool.c",
+    "third_party/cherryrb/chry_ringbuffer.c"
+  ]
+
+if (cherryusb_device_enable) {
+  CHERRYUSB_SRCS += [ "core/usbd_core.c" ]
+
+  if (cherryusb_device_cdc_acm) { CHERRYUSB_SRCS += [ "class/cdc/usbd_cdc_acm.c" ] }
+  if (cherryusb_device_hid) { CHERRYUSB_SRCS += [ "class/hid/usbd_hid.c" ] }
+  if (cherryusb_device_msc) { CHERRYUSB_SRCS += [ "class/msc/usbd_msc.c" ] }
+  if (cherryusb_device_audio) { CHERRYUSB_SRCS += [ "class/audio/usbd_audio.c" ] }
+  if (cherryusb_device_dfu) { CHERRYUSB_SRCS += [ "class/dfu/usbd_dfu.c" ] }
+}
+
+if (cherryusb_host_enable) {
+  
+  CHERRYUSB_SRCS += [ 
+    "core/usbh_core.c",
+    "class/hub/usbh_hub.c",
+  ]
+
+  if (cherryusb_host_cdc_acm > 0) { CHERRYUSB_SRCS += [ "class/cdc/usbh_cdc_acm.c" ] }
+  if (cherryusb_host_audio > 0) { CHERRYUSB_SRCS += [ "class/audio/usbh_audio.c" ] }
+  if (cherryusb_host_hid > 0) { CHERRYUSB_SRCS += [ "class/hid/usbh_hid.c" ] }
+  if (cherryusb_host_msc > 0) { CHERRYUSB_SRCS += [ "class/msc/usbh_msc.c" ] }
+}
+
+CHERRYUSB_INC_DIRS = [
+  "./osal/liteos_m",
+  "./common",
+  "./core",
+  "./class/hub",
+  "./third_party/cherryrb",
+  "./third_party/cherrymp",
+]
+
+CHERRYUSB_DEF = [
+  "CONFIG_USB_DBG_LEVEL=$cherryusb_debug_level"
+]
+
+if (cherryusb_device_enable) { CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE=1" ] }
+if (cherryusb_host_enable) { CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_HOST=1" ] }
+
+# Device Macro
+if (cherryusb_device_cdc_acm) { 
+  CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE_CDC_ACM=1" ] 
+  CHERRYUSB_INC_DIRS += ["class/cdc"]
+}
+if (cherryusb_device_hid) { 
+  CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE_HID=1" ] 
+  CHERRYUSB_INC_DIRS += ["class/hid"]
+}
+if (cherryusb_device_msc) { 
+  CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE_MSC=1" ] 
+  CHERRYUSB_INC_DIRS += ["class/msc"]
+}
+if (cherryusb_device_audio) { 
+  CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE_AUDIO=1" ] 
+  CHERRYUSB_INC_DIRS += ["class/audio"]
+}
+
+if (cherryusb_device_dfu) { 
+  CHERRYUSB_DEF += [ "CONFIG_CHERRYUSB_DEVICE_DFU=1" ] 
+  CHERRYUSB_INC_DIRS += ["class/dfu"]
+}
+
+# Host Macro
+if (cherryusb_host_cdc_acm > 0) {
+  CHERRYUSB_DEF += ["CONFIG_USBHOST_MAX_CDC_ACM_CLASS=$cherryusb_host_cdc_acm" ]
+  CHERRYUSB_INC_DIRS += ["class/cdc"]
+}
+if (cherryusb_host_hid > 0) {
+  CHERRYUSB_DEF += ["CONFIG_USBHOST_MAX_HID_CLASS=$cherryusb_host_hid" ]
+  CHERRYUSB_INC_DIRS += ["class/hid"]
+}
+if (cherryusb_host_msc > 0) {
+  CHERRYUSB_DEF += ["CONFIG_USBHOST_MAX_MSC_CLASS=$cherryusb_host_msc" ]
+  CHERRYUSB_INC_DIRS += ["class/msc"]
+}
+if (cherryusb_host_audio > 0) {
+  CHERRYUSB_DEF += ["CONFIG_USBHOST_MAX_AUDIO_CLASS=$cherryusb_host_audio" ]
+  CHERRYUSB_INC_DIRS += ["class/audio"]
+}
+
+  CHERRYUSB_DEF += [
+  "CONFIG_USBDEV_EP_NUM=$cherryusb_max_endpoints",
+  "CONFIG_USBHOST_MAX_INTERFACES=$cherryusb_max_interfaces",
+  "CONFIG_USB_ALIGN_SIZE=4",
+  "CONFIG_USBDEV_MAX_BUS=1",
+  "CONFIG_USBHOST_MAX_RHPORTS=1",
+  "CONFIG_USBHOST_MAX_EXTHUBS=2",
+]

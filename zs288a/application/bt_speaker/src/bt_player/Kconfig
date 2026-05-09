@@ -1,0 +1,29 @@
+# Kconfig - ACTIONS primitive options for sdk version 2.0
+# 
+# Copyright (c) 2023 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menu "bt_player Configuration"
+
+config SUPPORT_UAC_MIX
+    bool
+    prompt "enable uac mix"
+    default y
+    help
+    This option cofig enable uac mix
+
+rsource "audio_input/Kconfig"
+#rsource "btmusic/Kconfig"
+#rsource "btcall/Kconfig"
+rsource "local_player/Kconfig"
+rsource "lcmusic/Kconfig"
+
+rsource "usound/Kconfig"
+
+rsource "recorder/Kconfig"
+rsource "record/Kconfig"
+
+endmenu
+
+

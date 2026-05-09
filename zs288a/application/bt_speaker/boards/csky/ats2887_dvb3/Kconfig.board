@@ -1,0 +1,8 @@
+# ATS288X_DVB board configuration
+
+# Copyright (c) 2023 Actions Ltd <mikeyang@actions-semi.com>
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_ATS2887_DVB3
+	bool "ats2887 dvb3 Development Board"
+	depends on SOC_EAGLE

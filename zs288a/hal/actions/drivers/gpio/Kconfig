@@ -1,0 +1,74 @@
+# GPIO configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig GPIO
+	bool "General-Purpose Input/Output (GPIO) drivers"
+	help
+	  Include GPIO drivers in system config
+
+if GPIO
+
+module = GPIO
+module-str = gpio
+source "subsys/logging/Kconfig.template.log_config"
+
+config GPIO_SHELL
+	bool "GPIO Shell"
+	depends on SHELL
+	help
+	  Enable GPIO Shell for testing.
+
+config GPIO_INIT_PRIORITY
+	int "GPIO init priority"
+	default KERNEL_INIT_PRIORITY_DEFAULT
+	help
+	  GPIO driver device initialization priority.
+
+config GPIO_GET_DIRECTION
+	bool "Support for querying GPIO direction [EXPERIMENTAL]"
+	select EXPERIMENTAL
+	help
+	  Enable this option if the application does not maintain its own GPIO
+	  direction state.
+
+	  With this option enabled, the application may query GPIO direction
+	  via gpio_port_get_direction(), gpio_pin_is_input(), and
+	  gpio_pin_is_output().
+
+config GPIO_GET_CONFIG
+	bool "Support for get configuration function [EXPERIMENTAL]"
+	select EXPERIMENTAL
+	help
+	  This option enables the support for getting the current configurations
+	  of GPIOs. The driver must implement it to work.
+
+config GPIO_HOGS
+	bool "Support for GPIO hogs"
+	default $(dt_gpio_hogs_enabled)
+	help
+	  Enable support for GPIO hogs. GPIO hogging is a mechanism for providing
+	  automatic GPIO configuration via devicetree.
+
+config GPIO_HOGS_INIT_PRIORITY
+	int "GPIO hogs init priority"
+	default 41
+	depends on GPIO_HOGS
+	help
+	  GPIO hogs initialization priority. GPIO hogs must be initialized after the
+	  GPIO controller drivers.
+
+config GPIO_ENABLE_DISABLE_INTERRUPT
+	bool "Support for enable/disable interrupt without re-config [EXPERIMENTAL]"
+	select EXPERIMENTAL
+	help
+	  This option enables the support for enabling/disabling interrupt with
+	  previous configuration, and enabling/disabling the interrupt only turns
+	  on/off the interrupt signal without changing other registers, such as
+	  pending register, etc. The driver must implement it to work.
+
+
+rsource "./Kconfig.acts"
+
+endif # GPIO

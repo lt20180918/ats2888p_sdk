@@ -1,0 +1,20 @@
+# Copyright (c) 2016 Linaro Limited.
+# SPDX-License-Identifier: Apache-2.0
+
+#choice
+#	prompt "EAGLE MCU Selection"
+#	depends on SOC_SERIES_EAGLE
+
+config SOC_EAGLE
+	bool "EAGLE"
+	
+#endchoice
+ 
+if SOC_EAGLE
+config CPU_PWRGAT
+	bool
+	prompt "support cpu power gating"
+	default n
+	help
+	This option support cpu power gating
+endif

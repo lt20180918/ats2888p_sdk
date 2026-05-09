@@ -1,0 +1,35 @@
+description: |
+  Actions Acts family INPUT.
+
+compatible: "actions,acts-onoffkey-v1"
+
+properties:    
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+      
+  longpress-time:
+    type: int
+    description:
+      The time threshold in millisecond to estimate the on-off key press is a long time pressed.
+
+  volt-threshold:
+    type: int
+    description:
+      The voltage threshold config of onoffkey to indicate pression or not, below the volt th means press.
+
+  onoffkey-function:
+    type: int
+    description:
+      ON-OFF key function selection.
+
+  onoffrst-time:
+    type: int
+    description:
+      ON-OFF key send reset/restart time, 0 means 8S; 1 means 16S.

@@ -1,0 +1,6 @@
+description: |
+  Actions Falcon family I2C.
+
+compatible: "actions,acts-i2c"
+
+include: actions,acts-i2c-common.yaml

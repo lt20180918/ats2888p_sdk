@@ -1,0 +1,15 @@
+manifest:
+  projects:
+
+  - name: hal_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_HAL_SAMPLES
+    path: application/hal_samples
+
+  - name: security
+    url: ssh://192.168.4.4:29418/ZH/actions/CRYPTO_TOOLS
+    path: application/hal_samples/build/security
+
+  self:
+    path: zephyr
+    west-commands: scripts/west-commands.yml
+    import: west-acts-hal.yml

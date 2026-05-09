@@ -1,0 +1,55 @@
+# drivers configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Device Drivers"
+
+rsource "./drivers/Kconfig"
+rsource "./subsys/Kconfig"
+rsource "./lib/Kconfig"
+
+config PMU_ONOFF_SHORT_DETECT
+	bool
+	prompt "enable onoff short detect or not"
+	default y
+	help
+	  When enabled, indicates that support ON-OFF key short press detection function
+	  
+config PMU_ONOFF_REMOTE_SAME_WIO
+	bool
+	prompt "onoff key and remote use same wio or not"
+	default n
+	help
+	  When enabled, indicates that ON-OFF key and REMOTE key use the same WIO
+	  
+config PMU_IRQ_PRI
+	int
+	prompt "pmu irq priority config"
+	default 0
+	help
+	  config pmu irq priority.
+	  
+config PMUADC_NAME
+	string
+	prompt "Device Name for Actions PMUADC device"
+	default "PMUADC_0"
+	help
+	  This is the device name for pmuadc device.
+
+config SPI_XIP_READ
+	bool
+	prompt "enable spi xip read or not"
+	default y
+	help
+	  When enabled,indicates that support spi xip read.
+	  
+config SPI_XIP_VADDR
+	hex
+	prompt "spi xip read start vaddr"
+	default 0x12000000
+	depends on SPI_XIP_READ
+	help
+	  This option setup the spi xip read vaddr.
+	
+endmenu

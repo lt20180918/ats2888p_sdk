@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+zephyr_library_sources(sensor_common.c)
+zephyr_library_sources_ifdef(CONFIG_SENSOR_DRV_I2C_GPIO_SIMULATOR i2c_gpio.c)
+
+zephyr_library_sources_ifdef(CONFIG_SENSOR_DRV_WEAR_SPT5111 spt5111.c)
+zephyr_library_sources_ifdef(CONFIG_SENSOR_DRV_ALS_MT3211 als_mt3211.c)
+zephyr_library_sources_ifdef(CONFIG_SENSOR_DRV_PS_W2101 ps_w2101.c)

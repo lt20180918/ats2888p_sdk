@@ -1,0 +1,45 @@
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-digrotary"
+
+properties:   
+  rotary_code:
+    type: int
+    description:
+      DIGITAL ROTARY CODE.
+
+  pin-group:
+    type: int
+    description:
+      A,B pin belonging group.   
+      
+  pin-left-num:
+    type: int
+    description:
+      pin A GPIO num.
+      
+  pin-right-num:
+    type: int
+    description:
+      pin B GPIO num.
+
+  pin-left-mfp:
+    type: int
+    description:
+      pin A mfp value.
+
+  pin-right-mfp:
+    type: int
+    description:
+       pin B mfp value.
+
+  pin-left-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of left gpio irq signal.
+
+  pin-right-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of right gpio irq signal.

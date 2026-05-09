@@ -1,0 +1,23 @@
+# Debug configuration options
+
+# Copyright (c) 2015 Wind River Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+
+menu "Debugging Options"
+
+config ACTIONS_EXCEPTION
+	bool "actions exception handle"
+	default y if ARM
+	help
+	  enable actions exception routinue
+
+config MAGIC_SYSRQ
+	bool "Magic SysRq key"
+	default y
+	help
+	  If you say Y here, you will have some control over the system even
+	  if the system crashes for example during kernel debugging. Don't
+	  say Y unless you really know what this hack does.
+
+endmenu

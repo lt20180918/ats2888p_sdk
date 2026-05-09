@@ -1,0 +1,37 @@
+include: [base.yaml]
+
+description: |
+  Actions Falcon family SDMA for DMA2D-Lite.
+
+compatible: "actions,acts-sdma"
+
+properties:
+  label:
+    default: dma2d-lite
+    const: dma2d-lite
+
+  sdma-id:
+    type: int
+    required: true
+    description:
+      sdma id as DMA2D-Lite.
+    enum:
+      - 1
+      - 2
+      - 3
+      - 4
+
+  clock-id:
+    type: int
+    required: true
+    description:
+      clock enable bit in CMU Device module.
+
+  reset-id:
+    type: int
+    required: true
+    description:
+      reset bit in RMU Device module.
+
+  interrupts:
+    required: true

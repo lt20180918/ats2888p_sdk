@@ -1,0 +1,76 @@
+# ATS3231_DVB_EXT_NOR board configuration
+
+# Copyright (c) 2023 Actions Ltd <liaotianyang@actions-semi.com>
+# SPDX-License-Identifier: Apache-2.0
+
+if HAL_BOARD_ATS2888P_DVB
+
+config BOARD
+	default "hal_ats2888p_dvb"
+
+if LOG
+
+config LOG_BUFFER_SIZE
+	default 4096
+
+endif # LOG
+
+
+if SHELL_DBG
+
+config KERNEL_SHELL
+	default y
+
+config DEVICE_SHELL
+	default y
+
+#config POSIX_CLOCK
+#	default y
+
+config DATE_SHELL
+	default y
+
+config INIT_STACKS
+	default y
+
+config THREAD_STACK_INFO
+	default y
+
+config THREAD_MONITOR
+	default y
+
+config THREAD_NAME
+	default y
+
+if GPIO
+
+config GPIO_SHELL
+	default y
+
+endif # GPIO
+
+if FILE_SYSTEM
+
+config FILE_SYSTEM_SHELL
+	default y
+
+endif # FILE_SYSTEM
+
+if FLASH
+
+config FLASH_SHELL
+	default y
+
+endif # FLASH
+
+
+if FLASH_MAP
+
+config FLASH_MAP_SHELL
+	default y
+
+endif # FLASH_MAP
+
+endif # SHELL_DBG
+
+endif # HAL_BOARD_ATS2888P_DVB

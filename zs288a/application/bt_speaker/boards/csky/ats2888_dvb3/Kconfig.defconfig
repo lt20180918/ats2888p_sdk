@@ -1,0 +1,50 @@
+# ATS288X_DVB board configuration
+
+# Copyright (c) 2023 Actions Ltd <mikeyang@actions-semi.com>
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_ATS2888_DVB3
+
+config BOARD
+	default "ats2888_dvb3"
+
+if LOG
+
+config LOG_BUFFER_SIZE
+	default 4096
+
+endif # LOG
+
+
+if SHELL_DBG
+
+config KERNEL_SHELL
+	default y
+
+config DEVICE_SHELL
+	default y
+
+#config POSIX_CLOCK
+#	default y
+
+config DATE_SHELL
+	default y
+
+config INIT_STACKS
+	default y
+
+config THREAD_STACK_INFO
+	default y
+
+config THREAD_MONITOR
+	default y
+
+config THREAD_NAME
+	default y
+
+config ACTIONS_ARM_MPU
+	default n
+
+endif # SHELL_DBG
+
+endif # BOARD_ATS2888_DVB3

@@ -1,0 +1,12 @@
+
+include: base.yaml
+
+description: |
+  Actions Acts family PMUVDD.
+
+compatible: "actions,acts-pmuvdd-v1"
+
+properties:
+  reg:
+    required: true
+

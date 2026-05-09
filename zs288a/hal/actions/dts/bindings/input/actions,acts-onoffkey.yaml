@@ -1,0 +1,40 @@
+description: |
+  Actions Acts family INPUT.
+
+compatible: "actions,acts-onoffkey"
+
+properties:    
+  filter-dep:
+    type: int
+    description:
+      depth of the moving average filter (length of filter queue).
+
+  poll-interval:
+    type: int
+    description:
+      sample period, in ms.
+      
+  longpress-time:
+    type: int
+    description:
+      The time threshold in millisecond to estimate the on-off key press is a long time pressed.
+
+  onoff0key-function:
+    type: int
+    description:
+      ON-OFF0 key function selection.
+      
+  onoff1key-function:
+    type: int
+    description:
+      ON-OFF1 key function selection.   
+
+  onoff1rst-time:
+    type: int
+    description:
+      ON-OFF1 key send reset/restart time, 0 means 8S; 1 means 16S.    
+
+  onoffrst-lift:
+    type: boolean
+    description:
+      Wait ONOFF release to Send reset/restart. false means no need wait; true means need wait.        

@@ -1,0 +1,85 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2024 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig ACTDBG
+	bool
+	prompt "ActDebugger"
+	default n
+	help
+		This option enables actions debugger system
+
+if ACTDBG
+config ACTLOG2
+	bool "Enable actlog"
+	default n
+	help
+		This option enables actions log
+		
+config ACTDUMP
+	bool "Enable actdump"
+	default n
+	help
+		This option enables actions dump 
+
+config ACTTRACE
+	bool "Enable acttace"
+	default n
+	help
+		This option enables actions trace 
+
+config ACTDBG_STORAGE_NUM
+	int "Default actdbg support storage num"
+	default 4
+	help
+		Default actdump support storage num
+
+config ACTDBG_STREAM_NUM
+	int "Default actdbg support stream num"
+	default 3
+	help
+		Default actdump support storage num
+
+config ACTDBG_TRANSBUF_SIZE
+	int "Default actdbg line buf size"
+	default 256
+	help
+		Default actdbg line buf size
+
+config ACTDBG_DEBUG_SHELL  
+	bool "Enable actdbg shell to dump actlog"
+	default n
+	help
+	  Enable actlog shell to dump actlog
+
+config ACTDBG_REF
+	bool "Enable actdbg reference"
+	default n
+	help
+	  Enable actlog reference
+	  
+config ACTDBG_CRASH_DUMP
+	bool "Enable actdbg crash dump"
+	default n
+	help
+	  Enable actdbg crash dump
+	  
+endif
+
+if ACTLOG2
+#import kconfig template
+rsource "./Kconfig.actlog"
+endif	
+
+if ACTDUMP
+rsource "./Kconfig.actdump"
+endif
+
+if ACTTRACE
+rsource "./Kconfig.acttrace"
+endif
+

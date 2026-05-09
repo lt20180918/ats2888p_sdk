@@ -1,0 +1,38 @@
+include: [base.yaml]
+
+description: |
+  Actions Acts ext charger.
+
+compatible: "actions,acts-charger"
+
+properties:
+  i2c-bus:
+    type: int
+    description:
+      define charger use which i2c controller.
+
+  i2c-addr:
+      type: int
+      description:  
+        i2c dev addr of ext charger.
+
+  isr-gpios:
+    type: phandle-array
+    description:
+      pin num and active flags of isr.
+
+  charge-enable-gpios:
+    type: phandle-array
+    description:
+      pin num output to control charge enable.
+
+  default-charge-current:
+    type: int
+    description:
+      default charge current in uint ma.
+
+  max-charge-current:
+    type: int
+    description:
+      max charge current in uint ma, thie value determine by charger datasheet.
+

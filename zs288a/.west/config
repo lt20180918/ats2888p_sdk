@@ -1,0 +1,6 @@
+[manifest]
+path = zephyr
+file = west-zs288a.yml
+
+[zephyr]
+base = zephyr

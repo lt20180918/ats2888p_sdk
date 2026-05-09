@@ -1,0 +1,68 @@
+# Kconfig - SE configuration options
+
+#
+# Copyright (c) 2015 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig SE
+	bool "SE device drivers"
+	default n
+	help
+	  Enable input device driver configuration
+
+if SE
+config AES_ACTS
+	bool "Actions hardware aes"
+	default n
+	help
+	  Enable support for Actions hardware aes.
+
+config SHA_ACTS
+	bool "Actions hardware sha"
+	default n
+	help
+	  Enable support for Actions hardware sha.
+
+config TRNG_ACTS
+	bool "Actions hardware trng"
+	default n
+	select ENTROPY_GENERATOR
+	select ENTROPY_HAS_DRIVER
+	help
+	  Enable support for Actions hardware trng.
+
+if AES_ACTS
+	config AES_DMA
+	bool "AES encrypt by dma"
+	default n
+	help
+	  Enable DMA for hardware aes.
+endif # AES_ACTS
+
+if SHA_ACTS
+	config LOG_SHA_LEVEL
+	int "SHA log level"
+	default 3
+	help
+	  LOG level for SHA.
+
+	config SHA_CACHE_NSEG
+	int "SHA cache N segments"
+	default 16
+	help
+	  Segments for SHA cache.
+
+endif # LOG_SHA_LEVEL
+
+if TRNG_ACTS
+	config LOG_TRNG_LEVEL
+	int "TRNG log level"
+	default 3
+	help
+	  LOG level for TRNG.
+
+endif # LOG_TRNG_LEVEL
+
+endif # SE

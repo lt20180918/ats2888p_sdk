@@ -1,0 +1,17 @@
+# Kconfig - ACTIONS primitive options for sdk version 2.0
+# 
+# Copyright (c) 2023 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config RECORDER
+	bool
+	prompt "Background Recorder Support"
+	depends on  MEDIA_PLAYER
+	default y
+	select FILE_STREAM
+	select FAT_FILESYSTEM_ELM
+	help
+	This option enables or disable background recorder.
+
+

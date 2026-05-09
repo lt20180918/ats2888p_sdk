@@ -1,0 +1,29 @@
+# SEG_LED configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+#
+# SEG_LED options
+#
+menuconfig SEG_LED
+	bool "SEG LED drivers"
+	help
+	  Enable SEG LED driver configuration.
+
+if SEG_LED
+
+config SEG_LED_SHELL
+	bool "Enable SEG_LED Shell"
+	default n
+	depends on SHELL
+	help
+	  Enable SEG_LED Shell for testing.
+
+module = SEG_LED
+module-str = SEG_LED
+source "subsys/logging/Kconfig.template.log_config"
+
+rsource "./Kconfig.acts"
+
+endif # SEG_LED

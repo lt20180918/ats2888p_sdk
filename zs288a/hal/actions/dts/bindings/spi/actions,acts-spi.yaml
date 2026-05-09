@@ -1,0 +1,6 @@
+description: |
+  Actions family SPI.
+
+compatible: "actions,acts-spi"
+
+include: actions,acts-spi-common.yaml

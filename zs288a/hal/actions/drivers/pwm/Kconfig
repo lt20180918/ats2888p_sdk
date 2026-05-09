@@ -1,0 +1,38 @@
+# PWM configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig PWM
+	bool "Pulse Width Modulation (PWM) drivers"
+	help
+	  Enable config options for PWM drivers.
+
+if PWM
+
+module = PWM
+module-str = pwm
+source "subsys/logging/Kconfig.template.log_config"
+
+config PWM_INIT_PRIORITY
+	int "PWM initialization priority"
+	default KERNEL_INIT_PRIORITY_DEVICE
+	help
+	  System initialization priority for PWM drivers.
+
+config PWM_SHELL
+	bool "PWM shell"
+	default y
+	depends on SHELL
+	help
+	  Enable the PWM related shell commands.
+
+config PWM_CAPTURE
+	bool "Provide API for PWM capture"
+	help
+	  This option extends the Zephyr PWM API with the ability to capture PWM
+	  period/pulse widths.
+
+rsource "./Kconfig.acts"
+
+endif # PWM

@@ -1,0 +1,5 @@
+# Build config
+BOARD=ats3231_dvb_ext_nor
+APPLICATION=bt_earphone
+SUB_APP=
+APP_CONF=

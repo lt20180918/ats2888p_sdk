@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+
+menu "GPU"
+
+config LV_USE_GPU_ACTS
+	bool "Use Actions GPU"
+	depends on ACTIONS_FRAMEWORK_DISPLAY
+
+if LV_USE_GPU_ACTS
+
+config LV_USE_GPU_ACTS_DMA2D
+	bool "Use Actions DMA2D GPU"
+	depends on DMA2D_HAL
+	default y
+	help
+	  Must enable DMA2D on Actions platform.
+
+config LV_GPU_ACTS_DMA2D_SIZE_LIMIT
+	int "Minimum area (in pixels) for DMA2D processing."
+	depends on LV_USE_GPU_ACTS_DMA2D
+	default 32
+
+endif # LV_USE_GPU_ACTS
+
+endmenu

@@ -1,0 +1,34 @@
+# Kconfig - Power service configuration options
+#
+#
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig POWER_SERVICE
+    bool
+    prompt "Power service drivers"
+    default n
+    help
+      Enable power service drivers configuration
+
+if POWER_SERVICE
+
+module = POWER_SERVICE
+module-str = power_service
+source "subsys/logging/Kconfig.template.log_config"
+
+config MINI_CHARGER
+    bool "ext charger support mini charger"
+	default n
+    help
+        Support mini charger.
+
+config POWER_SERVICE_SHELL
+    bool "power service support shell"
+	default y
+    help
+        Support power service use shell.
+
+endif # POWER_SERVICE

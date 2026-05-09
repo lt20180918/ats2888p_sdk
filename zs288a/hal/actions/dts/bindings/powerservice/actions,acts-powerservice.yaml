@@ -1,0 +1,41 @@
+include: [base.yaml]
+
+description: |
+  Actions Acts power service.
+
+compatible: "actions,acts-powerservice"
+
+properties:
+  low-power-level:
+    type: int
+    description:
+      low-power-level in uint uv.
+
+  critical-power-level:
+    type: int
+    description:
+      critical-power-level in uint uv.
+
+  boot-power-level:
+    type: int
+    description:
+      boot-power-level in uint uv.
+
+  recharge-level:
+    type: int
+    description:
+      recharge-level in uint uv.
+
+  report-periods:
+    type: int
+    description:
+      report-periods in uint ms.
+
+  power-mode:
+    type: string
+    enum: ["dcdc", "ldo"]
+    description:
+      While dc5v > vbat, this item set to use which power-mode.
+      dcdc, Keep in dcdc mode, high efficiency, vbat must be powered at all time. Default power mode is dcdc mode.
+      ldo, Switch to ldo mode when DC5V supply is available, support battery hot-plugging. But need to take the heat generation into account.
+       

@@ -1,0 +1,29 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions Acts family battery.
+
+compatible: "actions,acts-battery"
+
+properties:
+  batv-chan:
+    type: int
+    required: true
+    description:
+      BATV/LRADC ADC chan.
+
+  bat-capacity-mah:
+    type: int
+    required: true
+    description:
+      Battery capacity in unit mah, determine by battery datasheet.
+
+  bat-level-array:
+    type: array
+    description:
+      Battery level array, each value(in uint mv) stand for 0% to 100%.
+
+  bat-cells:
+    type: int
+    description:
+      Battery contains how many cells.

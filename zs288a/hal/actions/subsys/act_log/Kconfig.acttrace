@@ -1,0 +1,61 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2024 Actions Semiconductor Co., Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config ACTTRACE_EVENT_WITH_LOG_FROM_ISR_ENABLED
+    bool "Enable acttrace from isr enable"
+      default y
+      help
+        Enable acttrace from isr enable
+
+config ACTTRACE_SHOW_TIMESTAMP
+	bool "Enable show timestamp in acttrace"
+	default n
+	help
+	  Enable show timestamp in acttrace 
+
+config ACTTRACE_LINEBUF_SIZE
+	int "Default acttrace line buf size"
+	default 512
+	help
+		Default acttrace line buf size
+
+config ACTTRACE_FMT_DATA_SIZE
+	int "Default acttrace vsnprintk max buf size"
+	default 256
+	help
+		Default acttrace vsnprintk max buf size	
+
+config ACTTRACE_PRINT_DROP_COUNT
+	bool "Enable acttrace output drop count"
+	default n
+	help
+	  Enable acttrace output drop count
+
+config ACTTRACE_DISABLE_USER_REASONS
+	bool "Default acttrace disable user reasons"
+	default n
+	help
+		Default acttrace disable user reasons
+
+config ACTTRACE_TEST
+    bool "Enable acttrace test"
+	depends on ACTDBG_REF
+    default n
+    help
+      Enable actdump test
+
+#import kconfig template
+
+#specify module name
+module = ACTTRACE
+
+#specify module name str
+module-str = logging_acttrace
+
+#import kconfig template
+rsource "./Kconfig.template.actlog_config"

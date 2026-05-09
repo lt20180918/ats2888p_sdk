@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+
+zephyr_library()
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_ADCKEY adckey_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_ONOFF_KEY onoff_key_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_GPIOKEY gpiokey_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_KEY_PAD mxkeypad_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_QUAD_DECODER quad_decoder_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_IR_CAPTURE irc_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_IR_CAPTURE irc_protocol.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_VBUS_DET vbus_det_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_DIP_SWITCH  dip_switch_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_LINE_IN line_in_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_KNOB knobencoder_acts.c)
+zephyr_library_sources_ifdef(CONFIG_INPUT_DEV_ACTS_IRKEY irkey_acts.c)
+
+add_subdirectory_ifdef(CONFIG_INPUT_DEV_ACTS_TP_KEY tpkey)
+add_subdirectory_ifdef(CONFIG_INPUT_DEV_ACTS_LINEIN_DET hotplug_linein)
+add_subdirectory(rotary)
+
+add_subdirectory_ifdef(CONFIG_CHERRYUSB_HOST_HID hid)

@@ -1,0 +1,43 @@
+# Kconfig - temperature compensation driver configuration options
+
+#
+# Copyright (c) 2016 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+#
+# temperature compensation driver
+#
+menuconfig TEMPCOMP
+	bool
+	prompt "support temperature compensation"
+	default n
+	select DVFS_DYNAMIC_LEVEL
+	help
+	  Enable support for hosc temperature compensation.
+
+config CALIB_HOSC
+	bool
+	prompt "actions hosc calibration"
+	depends on TEMPCOMP
+	default n
+	help
+	enable actions hosc calibration
+
+config CALIB_LOSC
+	bool
+	prompt "actions losc calibration"
+	depends on TEMPCOMP
+	default n
+	help
+	enable actions losc calibration
+
+config CALIB_RC32K
+	bool
+	prompt "actions rc32k calibration"
+	depends on TEMPCOMP
+	default n
+	help
+	enable actions rc32k calibration
+

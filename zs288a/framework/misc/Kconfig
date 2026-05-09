@@ -1,0 +1,26 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+if ACTIONS_FRAMEWORK
+
+menuconfig MISC
+	bool
+	prompt "misc"
+	default n
+	help
+	This option enables actions misc.
+
+if MISC
+rsource "sys_manager/Kconfig"
+rsource "streams/Kconfig"
+rsource "input/Kconfig"
+rsource "uac/Kconfig"
+rsource "uacv1/Kconfig"
+endif
+
+endif #ACTIONS_FRAMEWORK

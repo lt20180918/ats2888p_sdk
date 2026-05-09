@@ -1,0 +1,28 @@
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-gpiodet"
+
+include: pinctrl-device.yaml
+
+properties:
+
+  guitar-det-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of guitar gpio irq signal.
+
+  mic-det-gpios:
+    type: phandle-array
+    description:
+      Pin num and active flags of mic gpio irq signal.
+
+  det-switch:
+    type: int
+    description:
+      gpio detect stats switch.
+
+  poll-interval:
+    type: int
+    description:
+      poll interval.

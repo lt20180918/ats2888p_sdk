@@ -1,0 +1,16 @@
+# Kconfig - Actions system manager
+
+#
+# Copyright (c) 2016 Actions Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config MONKEY_TEST
+	bool
+	prompt "monkey test module compilation control"
+	default false
+	help
+	This option controls monkey test module's compilation
+
+

@@ -1,0 +1,10 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * File intentionally left blank. Will be used when there is no other
+ * higher-priority dts/csky/actions/override.dtsi file in use.
+ */

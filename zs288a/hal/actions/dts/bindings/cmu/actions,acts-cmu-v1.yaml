@@ -1,0 +1,32 @@
+
+include: base.yaml
+
+description: |
+  Actions Acts v1 family CMU.
+
+compatible: "actions,acts-cmu-v1"
+
+properties:
+  reg:
+    required: true
+
+  corepll-freq:
+    type: int
+    description:
+      corepll freq MHz, range is 64MHz to 640MHz.
+
+  core-clock:
+    type: int
+    description:
+      Core clock default, MHz.
+
+  nor-clock:
+    type: int
+    description:
+      spi nor flash clock default, MHz.
+
+  shareram-clock:
+    type: int
+    description:
+      share ram clock default, MHz.
+

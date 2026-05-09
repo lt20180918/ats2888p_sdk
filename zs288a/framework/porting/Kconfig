@@ -1,0 +1,18 @@
+# drivers configuration options
+
+# Copyright (c) 2020 Actions Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Framework Porting Drivers"
+
+rsource "osal/Kconfig"
+rsource "zephyr/Kconfig"
+
+
+config LOG_PRINT_FUNC_NAME
+	bool "syslog print function name"
+	default y
+	help
+	  This option log print func name
+
+endmenu

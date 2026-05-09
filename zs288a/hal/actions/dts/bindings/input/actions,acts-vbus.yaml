@@ -1,0 +1,11 @@
+description: |
+  Actions INPUT Driver.
+
+compatible: "actions,acts-vbus"
+
+properties:   
+
+  vbus-det-gpios:
+    type: phandle-array
+    description:
+      Vbus detect pin.

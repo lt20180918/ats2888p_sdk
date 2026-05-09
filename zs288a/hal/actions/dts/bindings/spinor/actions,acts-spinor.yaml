@@ -1,0 +1,55 @@
+include: [base.yaml]
+
+description: |
+  Actions Acts family spinor.
+
+compatible: "actions,acts-spinor"
+
+properties:
+  spi-bus:
+    type: int
+    required: true
+    description:
+      define spinor use which spi controller(0--3).
+
+  dma-chan:
+    type: int
+    required: true
+    description:
+      define spinor use which dma controller(0--9).
+
+  bus-width:
+    type: int
+    required: true
+    description:
+      define spinor use 1xIO(value=1) or 4xIO(value=4).
+
+  delay-chain:
+    type: int
+    required: true
+    description:
+      define spinor delaychain, spi0(0--63), spi3(0--31).
+
+  xip-read:
+    type: int
+    required: false
+    description:
+      define spinor use xip read or not.
+
+  xip-vaddr:
+    type: int
+    required: false
+    description:
+      define spinor xip vaddr.
+
+  chip-size:
+    type: int
+    required: true
+    description:
+      define spinor chip size.
+
+  clock-frequency:
+    type: int
+    required: true
+    description:
+      output clock frequency in Hz.

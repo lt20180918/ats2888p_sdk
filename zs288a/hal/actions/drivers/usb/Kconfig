@@ -1,0 +1,13 @@
+# Kconfig - USB configuration options
+
+#
+# Copyright (c) 2016 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+if CHERRYUSB
+rsource "cherryusb/Kconfig"
+rsource "cherryusb/aotg/Kconfig"
+rsource "cherryusb/dwc2/Kconfig"
+endif

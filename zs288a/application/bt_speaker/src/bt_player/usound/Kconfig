@@ -1,0 +1,11 @@
+# Kconfig - ACTIONS primitive options for sdk version 2.0
+#
+# Copyright (c) 2024 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+#
+config APP_USB_DEVICE_AUDIO
+	bool
+	prompt "enable USB audio device APP"
+	default n
+	help
+	  enable USB audio device APP.

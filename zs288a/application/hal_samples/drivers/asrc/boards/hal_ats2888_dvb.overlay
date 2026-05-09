@@ -1,0 +1,105 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&audioout {
+	status = "okay";
+};
+
+&audioin {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
+
+&dac {
+	status = "okay";
+};
+
+/*
+*The total number of enable mapping is equal to data line
+*/
+&i2stx0 {
+	status = "disabled";
+  line = <0>;
+  data-src= <1>;
+  d0-mapping= <1>;
+  d1-mapping= <0>;
+  d2-mapping= <0>;
+  d3-mapping= <0>;
+  d4-mapping= <0>;
+  d5-mapping= <0>;
+  d6-mapping= <0>;
+  d7-mapping= <0>;
+};
+
+/*
+*The total number of enable mapping is equal to data line
+*/
+&i2stx1 {
+  status = "okay";
+  mode = <1>;
+  line = <0>;
+  i2sclk-src = <0>;
+  data-src= <1>;
+  d0-mapping= <1>;
+  d1-mapping= <0>;
+  d2-mapping= <0>;
+  d3-mapping= <0>;
+  d4-mapping= <0>;
+  d5-mapping= <0>;
+  d6-mapping= <0>;
+  d7-mapping= <0>;
+};
+
+/*
+*The total number of enable mapping is equal to data line
+*/
+/*data-src= <2>;*/
+&i2srx0 {
+  status = "okay";
+  line = <0>;
+  i2sclk-src = <1>;
+  data-src= <2>;
+  d0-mapping= <1>;
+  d1-mapping= <0>;
+  d2-mapping= <0>;
+  d3-mapping= <0>;
+  d4-mapping= <0>;
+  d5-mapping= <0>;
+  d6-mapping= <0>;
+  d7-mapping= <0>;
+};
+
+/*
+*The total number of enable mapping is equal to data line
+*/
+&i2srx1 {
+	status = "disabled";
+  d0-mapping= <1>;
+  d1-mapping= <0>;
+  d2-mapping= <0>;
+  d3-mapping= <0>;
+  d4-mapping= <0>;
+  d5-mapping= <0>;
+  d6-mapping= <0>;
+  d7-mapping= <0>;
+};
+
+&spdiftx {
+	status = "okay";
+  data-src= <2>;
+};
+
+&spdifrx {
+	status = "okay";
+  data-src= <1>;
+};
+
+&cmu{
+  core-clock = <96>;
+};

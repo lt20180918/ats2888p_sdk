@@ -1,0 +1,13 @@
+# Configuration options for Actions INPUT YP DRIVERS
+
+# Copyright (c) 2020 Actions Technology Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+if INPUT_DEV_ACTS_TP_KEY
+
+config INPUT_DEV_ACTS_ZTW622_TP_KEY
+	bool "FocalTech ZTW622 TP key driver"
+	help
+	  Enable support for FocalTech ZTW622 TP key driver.
+
+endif # INPUT_DEV_ACTS_TP_KEY

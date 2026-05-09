@@ -1,0 +1,21 @@
+# Kconfig - asrc driver configuration options
+
+#
+# Copyright (c) 2016 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+#
+# asrc driver
+#
+menuconfig ASRC
+	bool
+	prompt "support ASRC"
+	default n
+	help
+	  Enable support asrc.
+
+if ASRC
+
+endif

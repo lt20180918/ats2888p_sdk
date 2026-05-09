@@ -1,0 +1,130 @@
+include: [base.yaml, pinctrl-device.yaml]
+
+description: |
+  Actions Falcon family LCD panel. For example:
+
+  &lcdif {
+    brightness = <255>;
+    aod-brightness = <128>;
+    esd-period = <3000>;
+
+    pinctrl-0 = <&lcd_qspi_default>;
+    pinctrl-1 = <&lcd_qspi_off>;
+    pinctrl-2 = <&lcd_qspi_idle>;
+    pinctrl-names = "active", "off", "idle";
+    power-gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+    reset-gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+    te-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+
+    display-ports {
+      compatible = "actions,panel-port";
+      margin = <0 0>;
+      interface = <PANEL_PORT_QSPI>;
+      cs-sel = <0>;
+      spi-cpha = <1>;
+      spi-cpol = <1>;
+      spi-dual-lane;
+      spi-ahb-clk-div = <2>;
+    };
+
+    display-timings {
+      compatible = "actions,panel-timing";
+      pixel-format = <PANEL_PIXEL_FORMAT_BGR_565>;
+      clock-frequency = <50000000>;
+      refresh-rate-hz = <60>;
+      te-scan-line = <300>;
+      hactive = <466>;
+      vactive = <466>;
+    };
+  };
+
+compatible: "actions,acts-panel"
+
+properties:
+  label:
+    default: lcd-panel
+    const: lcd-panel
+
+  rotation:
+    type: int
+    default: 0
+    enum:
+      - 0
+      - 90
+      - 180
+      - 270
+    description: |
+      Display rotation (CW) in degrees. Defaults to 0, display default.
+
+  round-shape:
+    type: boolean
+    description: |
+      Set to indicate screen round shape.
+
+  brightness:
+    type: int
+    default: 255
+    description: |
+      Initial panel brightness, range [0, 255].
+
+  aod-brightness:
+    type: int
+    default: 255
+    description: |
+      Panel brightness in AOD mode, range [0, 255].
+
+  draw-area:
+    type: array
+    description: |
+      Set the login draw area for application.
+      Index 0 indicates the X offset
+      Index 1 indicates the X offset
+      Index 2 indicates the width
+      Index 2 indicates the height
+
+  esd-period:
+    type: int
+    default: 0
+    description: |
+      Panel ESD check period in milliseconds.
+
+  pinctrl-0:
+    required: false
+
+  pinctrl-names:
+    required: false
+
+  power-gpios:
+    type: phandle-array
+    description: |
+      An array of power GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the power gpio controls.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      An array of reset GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the reset gpio controls.
+
+  te-gpios:
+    type: phandle-array
+    description: |
+      An array of TE GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the TE gpio controls.
+
+  backlight-gpios:
+    type: phandle-array
+    description: |
+      An array of backlight GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the backlight gpio controls.
+
+  pwms:
+    type: phandle-array
+    description: |
+      An array of backlight PWMs to use. Each element
+      in the array specifies a PWM. The index in the array
+      corresponds to the child node that the backlight PWM controls.

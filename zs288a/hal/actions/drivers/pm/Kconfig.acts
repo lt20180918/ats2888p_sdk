@@ -1,0 +1,107 @@
+# PMU configuration options
+
+# Copyright (c) 2021 Actions Semiconductor Co., Ltd
+# SPDX-License-Identifier: Apache-2.0
+
+config PMU_ACTS_FALCON
+	bool "Actions falcon PMU driver"
+	depends on SOC_FALCON
+	default y
+	help
+	  Support the PMU functions for the Actions Falcon chipset.	  
+
+config PMU_ACTS_EAGLE
+	bool "Actions eagle PMU driver"
+	depends on SOC_EAGLE
+	default y
+	help
+	  Support the PMU functions for the Actions Eagle chipset.
+
+config PMU_VDD_DCDC
+	bool "PMU VDD select DCDC"
+	depends on PMU_ACTS_FALCON || PMU_ACTS_EAGLE
+	default y
+	help
+	  VDD Select DCDC Mode Enable.
+	  
+config PMU_VC18_DCDC
+	bool "PMU VC18 select DCDC"
+	depends on PMU_ACTS_FALCON || PMU_ACTS_EAGLE
+	default y
+	help
+	  VC18 Select DCDC Mode Enable.	  
+	  
+config PMU_VD105_DCDC
+	bool "PMU VD105 select DCDC"
+	depends on PMU_ACTS_FALCON
+	default n
+	help
+	  VD105 Select DCDC Mode Enable.	
+	  
+config PMU_DC5V_OUT_DETECT
+	bool
+	prompt "enable dc5v out detect or not"
+	default y
+	help
+	  When enabled, indicates that support dc5v out detection function	  
+	  
+config PMU_DC5V_IN_DETECT
+	bool
+	prompt "enable dc5v in detect or not"
+	default y
+	help
+	  When enabled, indicates that support dc5v in detection function	
+
+config PMU_ONOFF_SHORT_DETECT
+	bool
+	prompt "enable onoff short detect or not"
+	default y
+	help
+	  When enabled, indicates that support ON-OFF key short press detection function
+	  
+config PMU_ONOFF_REMOTE_SAME_WIO
+	bool
+	prompt "onoff key and remote use same wio or not"
+	default n
+	help
+	  When enabled, indicates that ON-OFF key and REMOTE key use the same WIO
+
+config PMU_ONOFF_USE_WIO0
+	bool
+	depends on SOC_EAGLE
+	default y
+	help
+	  When enabled, indicates that ON-OFF key use WIO0 as detect key
+
+config PMU_IRQ_PRI
+	int
+	prompt "pmu irq priority config"
+	default 0
+	help
+	  config pmu irq priority.
+	  
+config PMU_COUNTER8HZ_SYNC_TIMEOUT_US
+	int
+	prompt "pmu counter8hz sync timeout us"
+	depends on PMU_ACTS_FALCON || PMU_ACTS_EAGLE
+	default 2000000
+
+config WIO1_USE_GPIO
+	bool "WIO1 used as GPIO"
+	depends on PMU_ACTS_EAGLE
+	default y
+	help
+	  Enable wio1 as gpio.
+
+config WIO1_OUTPUT_HIGH
+	bool "WIO1 outputs high in default"
+	depends on WIO1_USE_GPIO
+	default y
+	help
+	  WIO1 Outputs high in default.
+config PMU_VD105_CLOSE
+	bool "PMU VD105 disable"
+	depends on PMU_ACTS_FALCON
+	default n
+	help
+	  VD105 disable if PMU_VD105_CLOSE is y.

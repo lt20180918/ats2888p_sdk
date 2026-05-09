@@ -1,0 +1,31 @@
+# 配置字段定义 - 包含字段顺序和类型信息
+fields:
+  # 配置版本号
+  - name: version
+    type: u32
+    description: "配置版本号，用于兼容性检查"
+
+  # LED使用的GPIO引脚号
+  - name: led_gpio
+    type: u8
+    description: "控制LED的GPIO引脚号"
+
+  # LED亮灯时间
+  - name: on_time_ms
+    type: u16
+    description: "LED亮灯持续时间（毫秒）"
+
+  # LED灭灯时间
+  - name: off_time_ms
+    type: u16
+    description: "LED灭灯持续时间（毫秒）"
+
+  # 错误指示模式
+  - name: error_mode
+    type: u8
+    description: "错误指示模式：1=灭灯表示错误，2=常亮表示错误"
+
+  # 锁电功能使用的GPIO引脚号
+  - name: lock_power_gpio
+    type: u8
+    description: "锁电功能控制引脚, bit0-6表示gpio编号， bit7表示电平， 0xff表示不启用该功能"

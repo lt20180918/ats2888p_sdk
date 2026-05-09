@@ -1,0 +1,14 @@
+# Kconfig - USB dwc2 configuration options
+
+#
+# Copyright (c) 2025
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config USB_BOTH_ROLE_ENABLE
+    bool
+    prompt "USB can be both a device and a host, using time-sharing multiplexing."
+    default n
+    help
+        USB can be both a device and a host, using time-sharing multiplexing..

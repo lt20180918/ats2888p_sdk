@@ -1,0 +1,78 @@
+description: |
+  Actions Sensor Driver.
+
+compatible: "actions,acts-sensor"
+
+properties:
+  bus:
+    type: phandle
+    description:
+      Bus handle, like I2C or SPI bus.
+
+  addr:
+    type: int
+    description:
+      Bus address, like I2C slave address.
+
+  bus-id:
+    type: int
+    description:
+      Bus id, like I2C bus id.
+
+      For example, I2C1, then bus-id = 1.
+
+  trig-id:
+    type: int
+    description:
+      Bus task trigger id.
+
+      For example, I2C-MT or SPI-MT task trigger id.
+
+  i2c-read-restart:
+    type: boolean
+    description: |
+      Indicate restart bit is required during I2C read between slave address
+      and the following data.
+
+  i2c-gpios:
+    type: phandle-array
+    description: |
+      An array of I2C GPIOs to use to simulate the I2C protocol.
+      Each element in the array specifies a GPIO.
+      The first GPIO is used for SCL and the second GPIO is used for SDA.
+
+      For example, SCL gpio is gpio2-24 and SDA gpio is gpio2-23, then
+      i2c-gpios = <&gpio2 24 0>, <&gpio2 23 0>;
+
+  int-gpios:
+    type: phandle-array
+    description: |
+      An array of interrupt GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the interrupt gpio controls.
+
+  power-gpios:
+    type: phandle-array
+    description: |
+      An array of power GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the power gpio controls.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      An array of reset GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the reset gpio controls.
+
+  reset-pulse-width:
+    type: int
+    default: 0
+    description: |
+      Reset pulse duration in milliseconds.
+
+  reset-complete-time:
+    type: int
+    default: 0
+    description: |
+      Reset complete time in milliseconds.

@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) 2023 Actions Semiconductor Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pinctrl/eagle-pinctrl.h>
+#include <zephyr/dt-bindings/display/actions-panel.h>
+
+#include <freq.h>
+#include <csky/actions/override.dtsi>
+
+/*
+ * This value can be overridden at the board level or in an application specific
+ * dts/arm/actions/override.dtsi file.
+ */
+#ifndef EAGLE_DEFAULT_IRQ_PRIORITY
+#define EAGLE_DEFAULT_IRQ_PRIORITY 0
+#endif
+
+&systick {
+	status = "disabled";
+};

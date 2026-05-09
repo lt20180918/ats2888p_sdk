@@ -1,0 +1,3 @@
+
+add_subdirectory(hidparser)
+zephyr_library_sources_ifdef(CONFIG_CHERRYUSB_HOST_HID usbh_hid_input.c)

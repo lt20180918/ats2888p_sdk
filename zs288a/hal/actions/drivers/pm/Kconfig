@@ -1,0 +1,29 @@
+# PMU configuration options
+
+# Copyright (c) 2015 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+#
+# PMU options
+#
+menuconfig PMU
+	bool "PMU drivers"
+	help
+	  Enable PMU (Power Manager Unit) driver configuration.
+
+if PMU
+
+config PMU_SHELL
+	bool "Enable PMU Shell"
+	default n
+	depends on SHELL
+	help
+	  Enable PMU Shell for testing.
+
+module = PMU
+module-str = PMU
+source "subsys/logging/Kconfig.template.log_config"
+
+rsource "./Kconfig.acts"
+
+endif # PMU

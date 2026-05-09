@@ -1,0 +1,24 @@
+# Subsystem configuration options
+
+# Copyright (c) 2016-2017 Intel Corporation
+# Copyright (c) 2021 Nordic Semiconductor
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Sub Systems and OS Services"
+
+rsource "./trace/Kconfig"
+rsource "./tracing/Kconfig"
+rsource "./debug/Kconfig"
+rsource "./shell/Kconfig"
+rsource "./partition/Kconfig"
+rsource "./fw_version/Kconfig"
+#rsource  "./disk/Kconfig"
+rsource  "./sd/Kconfig"
+rsource "./sdfs/Kconfig"
+#rsource "./fs/Kconfig"
+rsource "./section_overlay/Kconfig"
+rsource "./cpuload/Kconfig"
+rsource "./log/Kconfig"
+rsource "./dsp/Kconfig"
+rsource "./secure_boot/Kconfig"
+endmenu

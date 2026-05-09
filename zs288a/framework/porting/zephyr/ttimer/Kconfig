@@ -1,0 +1,15 @@
+# Kernel configuration options
+
+# Copyright (c) 2014-2015 Wind River Systems, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+module = TTIMER
+module-str = ttimer
+source "subsys/logging/Kconfig.template.log_config"
+
+config THREAD_TIMER
+	bool
+	prompt "Thread timer"
+	default n
+	help
+	  This option enable thread timer support.

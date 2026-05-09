@@ -1,0 +1,17 @@
+# Kconfig - Firmware version options
+#
+# Copyright (c) 2019 Actions Semiconductor Co.,Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menu "cpuload stat"
+
+config CPULOAD_STAT
+	bool
+	prompt "Enable cpuload stat"
+	default y
+	help
+	  This option enable cpuload stat
+
+endmenu

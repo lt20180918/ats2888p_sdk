@@ -1,0 +1,23 @@
+# Kconfig - Audio configuration options
+#
+#
+# Copyright (c) 2017 Actions Semiconductor Co.,Ltd
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+menuconfig AUDIO_PA
+	bool "Audio Amplifier"
+	help
+	  Enable options for audio amplifier.
+
+if AUDIO_PA
+
+config AUDIO_PA_AW8166
+	bool "Awinic AW8166"
+	depends on AUDIO_OUT_I2STX_SUPPORT
+	depends on I2C
+	help
+	  Awinic AW8166 smart PA with I2S input.
+
+endif # AUDIO_PA

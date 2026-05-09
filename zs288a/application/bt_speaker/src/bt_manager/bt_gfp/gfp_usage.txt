@@ -1,0 +1,20 @@
+1.model id和private key替换
+将申请到的model id和private key替换到
+.\framework\bluetooth\bt_manager\bt_gfp\impl\actions_impl.c里面
+const uint8 MODEL_ID_ATS3019_WHITE[3];
+const uint8 PRIVATE_ANTI_SPOOFING_KEY_ATS3019_WHITE[32];
+
+2.测试中需要使用到的操作
+进入配对模式(比如双击VOL+键) 和 恢复出厂设置(长按MODE键)。
+
+3.调整BLE tx power和ADV power完成弹窗距离测试，修改位置如下:
+a. BLE tx power通过配置工具修改BLE TX POWER；
+b. ADV power值#define GFP_BLE_ADV_POWER. (代码位置在.\application\bt_earphone\src\main\system_ble_advertise.c)
+
+4. 查找设备tts的播报在 .\framework\bluetooth\bt_manager\bt_gfp\spp_connect\gfp_connect\gfp_connect.c里面增加
+static void ring_handset(uint8 onoff)函数里面增加；
+
+
+5. 打开CONFIG_GFP_PROFILE=y和CONFIG_BT_BLE=y
+
+6. LE广播的控制放在main应用，代码位置在.\application\bt_earphone\src\main\system_ble_advertise.c

@@ -1,0 +1,42 @@
+
+include: base.yaml
+
+description: |
+  Actions Acts family PMUADC.
+
+compatible: "actions,acts-pmuadc-v1"
+
+properties:
+  reg:
+    required: true
+
+  clock-id:
+    type: int
+    description:
+      PMUADC controller clock enable bit in CMU Device module.
+      
+  reset-id:
+    type: int
+    description:
+      PMUADC controller reset bit in RMU Device module.   
+      
+  clock-source:
+    type: int
+    description:
+      PMUADC clock source, 0,RC32K; 1, CK32K768; 2, RC4M/16; 3, HOSC/96.  
+      
+  clock-div:
+    type: int
+    description:
+      PMUADC clock div, 0, /1; 1, /2; 2, /4; 3, /8.
+
+  chans-vcc-pu:
+    type: array
+    description:
+      Define lradc sample channels pulled up to vcc.
+
+  chans-svcc-pu:
+    type: array
+    description:
+      Define lradc sample channels pulled up to svcc.
+

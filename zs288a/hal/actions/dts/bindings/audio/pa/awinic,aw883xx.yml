@@ -1,0 +1,68 @@
+description: |
+  Awinic AW883XX Driver.
+
+compatible: "awinic,aw883xx"
+
+properties:
+  i2c-bus:
+    type: phandle
+    required: true
+    description:
+      I2C bus handle.
+
+  i2c-addr:
+    type: array
+    required: true
+    description:
+      I2C bus address array if multiple PA are used. Should be arraged in
+      channel order, first left channel, then right channel.
+
+      For example, 1st PA is 0x34, 2nd PA is 0x35,
+      then addr = <0x34 0x35>
+
+  i2s-busid:
+    type: int
+    required: true
+    description:
+      I2S bus ID, must be consistent with "i2s-bus"
+
+      For example,
+      0 means i2stx0
+      1 means i2stx1
+      2 means i2stx2
+      3 means i2stx3
+      4 means i2stx4
+      5 means i2stx5
+
+  int-gpios:
+    type: phandle-array
+    description: |
+      An array of interrupt GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the interrupt gpio controls.
+
+  power-gpios:
+    type: phandle-array
+    description: |
+      An array of power GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the power gpio controls.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      An array of reset GPIOs to use. Each element
+      in the array specifies a GPIO. The index in the array
+      corresponds to the child node that the reset gpio controls.
+
+  reset-pulse-width:
+    type: int
+    default: 0
+    description: |
+      Reset pulse duration in milliseconds.
+
+  reset-complete-time:
+    type: int
+    default: 0
+    description: |
+      Reset complete time in milliseconds.

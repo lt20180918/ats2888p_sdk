@@ -1,0 +1,8 @@
+[submodule "bt_stack/libbt_stack"]
+	path = bt_stack/libbt_stack
+	url = ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_BTSTACK
+	branch = BF1__TAG_ZS288A_3700_250429
+[submodule "bt_service/libbt_service"]
+	path = bt_service/libbt_service
+	url = ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_BTSERVICE
+	branch = BF1__TAG_ZS288A_3700_250429

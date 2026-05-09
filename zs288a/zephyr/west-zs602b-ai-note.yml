@@ -1,0 +1,105 @@
+manifest:
+  projects:
+
+  - name: base
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_FRAMEWORK_BASE
+    revision: ZS602B_dev
+    path: framework/base
+
+  - name: ota
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_OTA
+    revision: ZS602B_dev
+    path: framework/ota
+
+  - name: audio
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_AUDIO
+    revision: ZS602B_dev
+    path: framework/audio
+
+  - name: media
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_MEDIA_BASE
+    revision: ZS602B_dev
+    path: framework/media
+
+  - name: bluetooth
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_BLUETOOTH
+    revision: ZS602B_dev
+    path: framework/bluetooth
+
+  - name: display
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_DISPLAY
+    revision: ZS602B_dev
+    path: framework/display
+
+  - name: misc
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_MISC
+    revision: ZS602B_dev
+    path: framework/misc
+
+  - name: porting
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_PORTING
+    revision: ZS602B_dev
+    path: framework/porting
+
+  - name: sensor
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_SENSOR
+    revision: ZS602B_dev
+    path: framework/sensor
+
+  - name: bt_manager_for_bt_glasses
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_LIB_BT_MANAGER
+    revision: ZS602B_dev
+    path: framework/bluetooth/bt_manager
+
+  - name: bt_glasses
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_BT_GLASSES
+    revision: ZS602B_dev
+    path: application/bt_glasses
+
+  - name: ai_note
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_AI_NOTE
+    revision: ZS602B_dev
+    path: application/ai_note
+
+  - name: security_for_ai_note
+    url: ssh://192.168.4.4:29418/ZH/actions/CRYPTO_TOOLS
+    path: application/ai_note/build/security
+
+  - name: app_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_DEMO
+    revision: ZS602B_dev
+    path: application/app_samples
+
+  - name: security_for_app_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/CRYPTO_TOOLS
+    path: application/app_samples/build/security
+
+  - name: hal_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/ZSDK_APPLICATION_HAL_SAMPLES
+    revision: DEV_BU2
+    path: application/hal_samples
+
+  - name: security_for_hal_samples
+    url: ssh://192.168.4.4:29418/ZH/actions/CRYPTO_TOOLS
+    path: application/hal_samples/build/security
+
+  - name: 3rd_network
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_3RD_NETWORK
+    revision: master
+    path: thirdparty/network
+
+  - name: net
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_LIB_NET
+    revision: master
+    path: framework/net
+
+  - name: network
+    url: ssh://192.168.4.4:29418/CD/actions/ZSDK_APPLICATION_NETWORK
+    revision: master
+    path: application/network
+
+  self:
+    path: zephyr
+    west-commands: scripts/west-commands.yml
+    import:
+      - west-acts-hal-zs602b-ai-note.yml

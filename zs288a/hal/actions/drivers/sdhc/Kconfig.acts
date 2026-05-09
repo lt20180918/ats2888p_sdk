@@ -1,0 +1,11 @@
+# Copyright (c) 2024, Actions
+# SPDX -License-Identifier: Apache-2.0
+
+config SDHC_ACTS
+	bool "ACTS SDHC Driver"
+	default y
+	depends on DT_HAS_ACTIONS_ACTS_SDHC_ENABLED
+	select SDHC_SUPPORTS_NATIVE_MODE
+	select PINCTRL
+	help
+	  Enable the ACTIONS MMC/SD Host controller driver

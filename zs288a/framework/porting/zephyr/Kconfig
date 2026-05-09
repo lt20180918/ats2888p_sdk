@@ -1,0 +1,20 @@
+# drivers configuration options
+
+# Copyright (c) 2020 Actions Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Framework Porting Zephyr Drivers"
+
+rsource "audio/Kconfig"
+rsource "display/Kconfig"
+rsource "jpeg/Kconfig"
+rsource "key/Kconfig"
+rsource "led/Kconfig"
+rsource "memory/Kconfig"
+rsource "misc/Kconfig"
+rsource "sensor/Kconfig"
+rsource "ttimer/Kconfig"
+rsource "ttimer/Kconfig"
+#rsource "watchdog/Kconfig"
+
+endmenu
