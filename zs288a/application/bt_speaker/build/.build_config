@@ -1,0 +1,5 @@
+# Build config
+BOARD=ats2888p_dvb3
+APPLICATION=bt_speaker
+SUB_APP=
+APP_CONF=default_conf
