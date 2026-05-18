@@ -29,6 +29,7 @@ static void _key_func_delay_process_handle(struct thread_timer *ttimer, void *ex
 							mode == BTPLAYER_MODE_SDCARD_PLAYER ||
 							mode == BTPLAYER_MODE_USB_PLAYER||
 							mode == BTPLAYER_MODE_LINE_IN||
+							mode == BTPLAYER_MODE_SPDIF||
 							mode == BTPLAYER_MODE_USOUND)
 						{
 							SYS_LOG_INF("BTPLAYER MODE(%d)\n", mode);

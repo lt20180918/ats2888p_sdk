@@ -417,7 +417,7 @@
 };
 
 &spdifrx {
-  status = "disabled";
+  status = "okay";
   pinctrl-0 = <&spdifrx_default>;
   pinctrl-1 = <&spdifrx_sleep>;
   pinctrl-names = "default", "sleep";

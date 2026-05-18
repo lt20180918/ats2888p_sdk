@@ -246,3 +246,44 @@ struct audio_input_app_t *audio_input_get_app(void)
 
 BTPLAYER_MODE_DEFINE(BTPLAYER_MODE_LINE_IN, BTPLAYER_LINE_IN_PRIORITY, _audio_input_init, _audio_input_exit, _audio_input_proc_msg, _audio_input_get_state);
 
+
+static int _audio_spdif_input_init(void)
+{
+	if (p_audio_input)
+		return 0;
+
+	p_audio_input = app_mem_malloc(sizeof(struct audio_input_app_t));
+	if (!p_audio_input) {
+		SYS_LOG_ERR("malloc failed!\n");
+		return -ENOMEM;
+	}
+	
+	memset(p_audio_input, 0, sizeof(struct audio_input_app_t));
+
+#if 1
+	p_audio_input->audio_input_mode = AUDIO_INPUT_MODE_SPDIF;
+#endif
+
+	p_audio_input->sample_rate_khz = SAMPLE_RATE_INPUT;
+
+    if(p_audio_input->audio_input_mode == AUDIO_INPUT_MODE_SPDIF) {
+    	hal_ain_set_contrl_callback(AUDIO_CHANNEL_SPDIFRX, audio_input_spdif_srd_callback);
+    } else if(p_audio_input->audio_input_mode == AUDIO_INPUT_MODE_I2SRX) {
+        hal_ain_set_contrl_callback(AUDIO_CHANNEL_I2SRX, audio_input_i2srx_srd_callback);
+    } else if(p_audio_input->audio_input_mode == AUDIO_INPUT_MODE_I2SRX1) {
+        hal_ain_set_contrl_callback(AUDIO_CHANNEL_I2SRX1, audio_input_i2srx_srd_callback);
+    }
+
+	_audio_input_restore_play_state(BTPLAYER_STATE_PLAYING); 
+
+#ifdef CONFIG_TOOL
+	thread_timer_init(&p_audio_input->sys_cmd_process_timer, _audio_input_sys_cmd_process_handler, NULL);
+	thread_timer_start(&p_audio_input->sys_cmd_process_timer, 200, 50);
+#endif
+	thread_timer_init(&p_audio_input->broadcast_switch_timer, _audio_input_auracast_switch_handler, NULL);
+	SYS_LOG_INF("ok\n");
+	return 0;
+}
+
+BTPLAYER_MODE_DEFINE(BTPLAYER_MODE_SPDIF, BTPLAYER_SPDIF_PRIORITY, _audio_spdif_input_init, _audio_input_exit, _audio_input_proc_msg, _audio_input_get_state);
+

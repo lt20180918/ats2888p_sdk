@@ -122,6 +122,7 @@ typedef enum{
 #define BTPLAYER_RECORD_PRIORITY		 1
 #define BTPLAYER_BMS_PRIORITY	 	     1
 #define BTPLAYER_BMR_PRIORITY 		     1
+#define BTPLAYER_SPDIF_PRIORITY 		 1
 
 #define BTPLAYER_NONE_PRIORITY			 0
 

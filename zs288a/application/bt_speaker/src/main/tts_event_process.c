@@ -156,6 +156,10 @@ __unused static int _select_stream_type(int mode)
 			stream_type = AUDIO_STREAM_LOCAL_MUSIC;
 			break;
 
+		case BTPLAYER_MODE_SPDIF:
+			stream_type = AUDIO_STREAM_SPDIF_RX;
+			break;
+
 		default:
 			stream_type = AUDIO_STREAM_DEFAULT;
 			break;

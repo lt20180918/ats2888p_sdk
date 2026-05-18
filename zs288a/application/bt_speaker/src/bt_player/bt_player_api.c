@@ -201,6 +201,10 @@ int btplayer_get_vol(void)
 			stream_type = AUDIO_STREAM_USOUND;
 			break;
 
+		case BTPLAYER_MODE_SPDIF:
+			stream_type = AUDIO_STREAM_SPDIF_RX;
+			break;
+
 		default:
 			stream_type = AUDIO_STREAM_DEFAULT;
 			SYS_LOG_INF("audio type default");

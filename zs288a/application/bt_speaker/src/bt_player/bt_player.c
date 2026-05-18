@@ -336,6 +336,9 @@ static void app_print(btplayer_mode_e mode)
     case BTPLAYER_MODE_AURACAST_BMR:
 	app_name = "aura_bmr";
 	break;
+	case BTPLAYER_MODE_SPDIF:
+	app_name = "spdif_rx";
+	break;
     default:
 	break;
     }

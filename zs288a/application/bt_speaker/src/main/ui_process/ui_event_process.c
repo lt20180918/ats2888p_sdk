@@ -121,6 +121,11 @@ static void _segled_display_icon(uint32_t btplayer_event)
 
 				break;
 			}
+			case BTPLAYER_MODE_SPDIF:
+			{
+
+				break;
+			}
 			default:
 			{
 				SYS_LOG_INF("invalid btplayer_mode\n");
@@ -206,6 +211,13 @@ static void _segled_display_string(uint32_t btplayer_mode)
 			char mode[] = "BMR";
 			segled_display_number_string(ui_context.segled_dev, 0, mode, true);
 			SYS_LOG_INF("segled display BMR\n");
+			break;
+		}
+		case BTPLAYER_MODE_SPDIF:
+		{
+			char mode[] = "SPF";
+			segled_display_number_string(ui_context.segled_dev, 0, mode, true);
+			SYS_LOG_INF("segled display SPF\n");
 			break;
 		}
 		default:
@@ -304,7 +316,8 @@ void ui_event_process(struct app_msg *msg)
 				ui_context.led1_state = LED_STATE_FLASH;
 			}
 			break;
-		}
+		}
+
 #endif
 
 		default:

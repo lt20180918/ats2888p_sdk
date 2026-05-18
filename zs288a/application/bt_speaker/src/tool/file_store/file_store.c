@@ -207,6 +207,8 @@ __unused static aadt_name_map_t aadt_name_map[] =
 	//{BTPLAYER_MODE_BR_CALL, "bt_call.adt"},
 	{BTPLAYER_MODE_LE_AUDIO, "leaudio.adt"},
 	{BTPLAYER_MODE_USOUND, "usound.adt"},
+	{BTPLAYER_MODE_SPDIF, "spdif.adt"},
+
 };
 
 /*erase temp partition*/

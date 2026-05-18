@@ -165,7 +165,10 @@ static void _switch_mode_event_handle(btplayer_mode_e mode)
 		case BTPLAYER_MODE_USB_PLAYER:
             p_tts = "usbh_p.act";
 			break;
-		
+		case BTPLAYER_MODE_SPDIF:
+			p_tts = "spdif.act";
+			break;
+
 		default:
 			break;
 	}
@@ -417,6 +420,7 @@ int launch_btplayer(void)
 	k_mutex_init(&mutex);
 
 	//btplayer_set_mode(BTPLAYER_MODE_LINE_IN);
+	mode_list_insert_mode(BTPLAYER_MODE_SPDIF);	//默认增加SPDIF应用;
 	btplayer_set_mode(BTPLAYER_MODE_BR_MUSIC);
 
 	return 0;
