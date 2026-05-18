@@ -78,7 +78,7 @@ static mic_param_t guitar_param = {0};
 static record_config_t record_config[MAX_RECORD_CONFIGS];
 
 static struct audio_policy_t system_audio_policy = {
-	.audio_out_channel = AUDIO_CHANNEL_DAC,
+	.audio_out_channel = AUDIO_CHANNEL_DAC | AUDIO_CHANNEL_I2STX1,
 	.audio_monitor_channel = 0,
 	.audio_lineout_channel = 0, //should be zero or same to audio_monitor_channel
 	.i2stx1_use_dac_fifo = 0,
