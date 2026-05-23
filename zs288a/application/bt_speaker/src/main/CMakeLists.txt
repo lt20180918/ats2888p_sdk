@@ -10,6 +10,7 @@ add_subdirectory(ui_process)
 add_subdirectory(tws_process)
 add_subdirectory(auracast_process)
 add_subdirectory(dc5v_uart)
+add_subdirectory(hbwz_ui)
 
 target_sources(app PRIVATE system_event_process.c)
 target_sources(app PRIVATE tts_event_process.c)

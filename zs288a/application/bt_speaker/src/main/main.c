@@ -28,6 +28,7 @@
 #include <sys_monitor.h>
 #include <drivers/mpu_acts.h>
 #include "karaoke.h"
+#include "hbwz_ui/hbwz_ui_port.h"
 
 static main_context_t main_context = {0}; 
 
@@ -347,6 +348,7 @@ static void _scene_normal(void)
 static void _scene_power_on(void)
 {
 	system_init();
+    hbwz_ui_init();
 
 #ifdef CONFIG_AUDIO_WEAVER
 	tool_init(0); // 0-uart, 1-stub
